@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Échange 45 · Le salon des nuances · Le Salon</title>
+<meta name="description" content="Échange 45 from the Swiss French School course: seven 15-minute lessons on pronominal verbs, questions, time expressions, noun suffixes, the senses, weather and animal idioms, argot and politics.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/echange-45/kit.css">
+<script src="/french/salon.js" defer></script>
+<style>
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
+.stats div{background:rgba(255,248,236,.08);border-radius:14px;padding:10px 16px}
+.stats b{display:block;font:800 30px/1 var(--display);color:var(--gold)}
+.stats span{font-size:13px;opacity:.8}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ls{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s}
+.ls:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px rgba(29,43,79,.55)}
+.ls .band{height:96px;background:var(--c1);position:relative;overflow:hidden;padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between}
+.ls .no{font:800 15px/1 var(--body);background:var(--paper);border-radius:999px;padding:6px 11px}
+.ls .big{position:absolute;right:12px;bottom:-14px;font:italic 800 66px/1 var(--display);color:var(--c2);letter-spacing:-.04em}
+.ls .bd{padding:14px 16px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ls h3{margin:0;font-size:24px}
+.ls p{margin:0;font-size:15.5px;color:var(--ink-2)}
+.ls .meta{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);gap:8px;align-items:center}
+.due{font-weight:700;color:var(--red);background:var(--red-soft);border-radius:999px;padding:3px 10px;font-size:13px}
+.due.zero{color:var(--green);background:var(--green-soft)}
+.ls.rec{outline:3px solid var(--gold);outline-offset:2px}
+.ls .recb{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--ink);font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px;z-index:1}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.plan .card{margin:0}
+.plan .ic{font-size:28px}
+.threads td:first-child{font-weight:700;font-family:var(--display)}
+.reco{margin-top:6px}
+</style>
+</head>
+<body data-store="e45-hub" data-slug="">
+
+<header class="hdr" data-big="45">
+  <div class="in" style="padding-bottom:24px">
+    <div class="crumbs"><span><a href="/french/">← Le Salon</a></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Swiss French School · Échange 45</p>
+    <h1>Le salon <em>des nuances</em></h1>
+    <p class="lede" lang="en">A small word that changes everything (<i>se</i>), a question to ask properly, time words, nouns to build, the senses, the sky and its animals, and a detour via the bistrot and the backrooms of politics. Seven lessons of about fifteen minutes each.</p>
+    <div class="stats" lang="en">
+      <div><b id="sDue">0</b><span>cards to review</span></div>
+      <div><b id="sSeen">0/7</b><span>lessons opened</span></div>
+      <div><b id="sXp">0</b><span>XP in this unit</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2>Échauffement : où commencer ?</h2>
+  <p class="lead" lang="en">12 quick questions, one or two per lesson. Your mistakes show where to start, and your first review cards land in each lesson's Révision.</p>
+  <div data-set="diag"></div>
+  <div id="reco" class="reco"></div>
+
+  <h2 style="margin-top:1.4em">Les sept leçons</h2>
+  <div class="lessons" id="lessons"></div>
+
+  <h2 style="margin-top:1.4em">Le plan de la semaine</h2>
+  <p class="lead" lang="en">Short and often beats long and rare. Here's how to fit the unit into a normal week.</p>
+  <div class="plan" lang="en">
+    <div class="card"><div class="ic">🖥️</div><h4>15 min at your desk</h4><p>One lesson per weekday: read the sheet (5 min), then Exercices (10 min). Don't try to do everything.</p></div>
+    <div class="card"><div class="ic">🚗</div><h4>On the road</h4><p>The <b>Parler</b> tab, <b>Mode trajet</b> button: it reads the situation, leaves you time to answer out loud, then reads the model. Hands-free.</p></div>
+    <div class="card"><div class="ic">🏋️</div><h4>At the gym</h4><p>Listening only: the article in lesson 7, the timeline examples in lesson 3, the idioms in lesson 5 (▶ buttons).</p></div>
+    <div class="card"><div class="ic">☕</div><h4>Weekend, 30–45 min</h4><p>Révision in every lesson (the red badges), then two 60-second challenges. Try to beat your records.</p></div>
+  </div>
+
+  <h2 style="margin-top:1.4em">Les fils rouges</h2>
+  <p class="lead" lang="en">The same three traps come back in several lessons. That's deliberate: seeing a rule in different contexts (interleaving) is what makes it stick.</p>
+  <div class="card tw"><table class="threads">
+    <thead><tr><th>Fil rouge</th><th lang="en">Where it comes back</th></tr></thead>
+    <tbody>
+      <tr><td>Verbes en se</td><td>1 (the whole lesson) · 5 (<i>se sentir</i>, <i>se faire la main</i>) · 6 (<i>s'affoler</i>, <i>se faner</i>) · 7 (<i>se frotter les mains</i>)</td></tr>
+      <tr><td>Partie du corps → pas d'accord</td><td>1 (<i>se serrer la main</i>) · 5 (<i>se casser le nez</i>) · 7 (<i>se frotter les mains</i>)</td></tr>
+      <tr><td>La préposition qui voyage</td><td>1 (<i>s'attendre à</i>) · 2 (<i>à quoi ? duquel ?</i>) · 4 (<i>son inaptitude à…</i>)</td></tr>
+      <tr><td>Registres</td><td>2 (oral / neutre / soutenu) · 6 (weather idioms) · 7 (bistrot vs réunion)</td></tr>
+      <tr><td>Ponts slaves 🇺🇦🇵🇱</td><td lang="en">In every lesson: wherever Ukrainian or Polish works like French, use it as a shortcut.</td></tr>
+    </tbody></table></div>
+</main>
+
+<script src="/french/echange-45/kit.js"></script>
+<script>
+(function(){
+var L=Kit.LESSONS;
+var META={
+ "se-ou-pas-se":{d:"30 verbs whose meaning changes with se, and the trial of past participle agreement.",big:"se",c1:"#f5e8f6",c2:"#8a3f8f"},
+ "questions":{d:"Qui, que, quoi with prepositions in front, and lequel / auquel / duquel. Plus the « j'ai mal entendu » game.",big:"?",c1:"#e7eefc",c2:"#2f5fc4"},
+ "le-temps-qui-passe":{d:"Pendant, depuis, pour, en, dans, d'ici… 12 expressions on animated timelines.",big:"⏳",c1:"#e0f3f2",c2:"#1f8a8a"},
+ "fabrique-a-noms":{d:"Six suffixes for turning adjectives into nouns, with gender and the son/sa trap.",big:"-ité",c1:"#fdf1dc",c2:"#c97a14"},
+ "sens-et-corps":{d:"Senses, organs, passive and active verbs, plus 28 nose and hand idioms.",big:"👃",c1:"#fbe9e6",c2:"#c8433a"},
+ "meteo-betes-fleurs":{d:"Weather intensity scales, animal idioms, the language of flowers and the coast.",big:"🌦",c1:"#e2f2e9",c2:"#2d8059"},
+ "bistrot-et-coulisses":{d:"Bistrot argot and the vocabulary of political scandal, with a newspaper article to read.",big:"🍷",c1:"#f1ece2",c2:"#5b3b2a"}
+};
+var salon=Kit.get("salon-v1",{})||{}; var last=salon.last||{};
+function due(store){var w=Kit.get(store,{})||{},c=Kit.get(store+"-cards",{})||{},n=0;for(var k in w)if(w[k]>0&&c[k])n++;return n;}
+function ago(ts){if(!ts)return "Pas encore ouverte";var d=Math.floor((Date.now()-ts)/864e5);return d<1?"Ouverte aujourd'hui":d<2?"Ouverte hier":"Il y a "+d+" jours";}
+var total=0,seen=0;
+function draw(rec){
+  total=0;seen=0;
+  document.getElementById("lessons").innerHTML=L.map(function(l,i){
+    var m=META[l.slug],n=due(l.store),ts=last["echange-45-"+l.slug];total+=n;if(ts)seen++;
+    var isRec=rec&&rec.indexOf(l.slug)===0;
+    return '<a class="ls'+(rec&&rec.indexOf(l.slug)>-1?" rec":"")+'" href="'+l.href+'" style="--c1:'+m.c1+';--c2:'+m.c2+'">'+(isRec?'<span class="recb">Commencez ici</span>':'')+
+      '<div class="band"><span class="no">Leçon '+(i+1)+'</span><span class="big" aria-hidden="true">'+m.big+'</span></div>'+
+      '<div class="bd"><h3>'+l.t+'</h3><p class="mini">'+l.s+'</p><p lang="en">'+m.d+'</p><div class="meta"><span>'+ago(ts)+'</span><span class="due'+(n?'':' zero')+'">'+(n?n+" à revoir":"À jour")+'</span></div></div></a>';
+  }).join("");
+  document.getElementById("sDue").textContent=total;
+  document.getElementById("sSeen").textContent=seen+"/7";
+  document.getElementById("sXp").textContent=Kit.get("e45-xp",0);
+}
+draw(null);
+
+/* the warm-up: each item belongs to a lesson; misses are filed into that lesson's review deck */
+function D(l,q,o,a,n){return {l:l,q:q,o:o,a:a,n:n};}
+var ITEMS=[
+ D("se-ou-pas-se","Je ne ___ pas à une telle réaction !",["m'attendais","attendais"],"m'attendais","s'attendre à = to expect."),
+ D("se-ou-pas-se","Elles se sont ___ au téléphone pendant une heure.",["parlé","parlées"],"parlé","parler à qqn → no agreement."),
+ D("questions","Je pense à mon projet. → ___ est-ce que tu penses ?",["À quoi","Qu'est-ce que","À qui"],"À quoi"),
+ D("questions","J'ai parlé à un client. — ___ ?",["Auquel","Lequel","Duquel"],"Auquel","parler à + le client → auquel."),
+ D("le-temps-qui-passe","J'habite à Lausanne ___ trois ans.",["depuis","pendant","il y a"],"depuis","Still true → depuis + présent."),
+ D("le-temps-qui-passe","Le train part ___ dix minutes.",["dans","en","d'ici"],"dans"),
+ D("fabrique-a-noms","Son mari est jaloux : ___ jalousie est ridicule.",["sa","son"],"sa","la jalousie → sa, even for a man."),
+ D("fabrique-a-noms","doux → ___",["la douceur","la doucité","le doux"],"la douceur"),
+ D("sens-et-corps","Le sommelier ___ le vin avant de le goûter.",["hume","entend","palpe"],"hume"),
+ D("sens-et-corps","Il a réussi l'examen les doigts dans le ___.",["nez","sac","pâte"],"nez","les doigts dans le nez = with ease."),
+ D("meteo-betes-fleurs","Brrr, il fait un froid de ___ !",["canard","loup","cochon"],"canard"),
+ D("bistrot-et-coulisses","T'as ___ ? (= tu as compris ?)",["pigé","flanqué","magouillé"],"pigé")
+];
+Kit.mount({diag:{type:"choice",title:"Échauffement",instr:"Answer quickly: no peeking, no dictionary.",items:ITEMS,keep:false,done:function(res){
+  var bad={};res.forEach(function(r){if(!r.ok){bad[r.it.l]=(bad[r.it.l]||0)+1;
+    /* file the miss in the lesson's own review deck */
+    var st="e45-"+r.it.l,w=Kit.get(st,{}),c=Kit.get(st+"-cards",{}),k="diag:"+ITEMS.indexOf(r.it);
+    w[k]=(w[k]||0)+1;c[k]={q:Kit.plain(r.it.q),a:r.it.a,n:r.it.n||""};Kit.put(st,w);Kit.put(st+"-cards",c);}});
+  var order=L.map(function(l){return l.slug;}).filter(function(s){return bad[s];});
+  var box=document.getElementById("reco");
+  if(!order.length){box.innerHTML='<div class="callout green" lang="en"><span class="tip-t">12/12. Impressive.</span>Go straight to the <b>Défis</b> and <b>Parler</b> tabs in each lesson: your next step is speed and speaking.</div>';}
+  else{box.innerHTML='<div class="callout" lang="en"><span class="tip-t">Your route</span>Start with '+order.map(function(s){var l=L.filter(function(x){return x.slug===s;})[0];return '<a href="'+l.href+'"><b>'+l.t+'</b></a>';}).join(", then ")+'. Your mistakes are waiting in their Révision tabs.</div>';}
+  draw(order);
+}}});
+})();
+</script>
+</body>
+</html>

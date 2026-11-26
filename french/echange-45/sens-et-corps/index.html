@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les cinq sens et le corps · Échange 45 · Le Salon</title>
+<meta name="description" content="The five senses: organs, verbs and adjectives, plus nose and hand idioms. Échange 45, lesson 5.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/echange-45/kit.css">
+<script src="/french/salon.js" defer></script>
+<style>
+.map{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.body-svg{width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.body-svg .hot{cursor:pointer;transition:opacity .15s,filter .15s}
+.body-svg .hot:hover,.body-svg .hot:focus{filter:brightness(1.12) drop-shadow(0 0 6px rgba(232,163,61,.9));outline:none}
+.body-svg .hot.on{filter:drop-shadow(0 0 8px rgba(232,163,61,1))}
+.sense-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sense-btns button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px}
+.sense-btns button.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.panel .sn{font:800 clamp(30px,4vw,40px)/1 var(--display)}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0}
+.panel dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;padding-top:3px}
+.panel dd{margin:0}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.idi .card{margin:0}
+.idi .ex2{font-size:15px;color:var(--ink-2);font-style:italic;margin-top:4px}
+.idi .src2{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
+@media (max-width:760px){.map{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-store="e45-sens-et-corps" data-slug="sens-et-corps">
+
+<header class="hdr" data-big="👃">
+  <div class="in">
+    <div class="crumbs"><span><a href="/french/">Le Salon</a> / <a href="/french/echange-45/">Échange 45</a></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Leçon 5 · ça te pendait au nez</p>
+    <h1>Les cinq sens <em>et le corps</em></h1>
+    <p class="lede" lang="en">The senses, their organs, their verbs (passive vs active), their adjectives, plus the idioms the French build from the nose and the hands. This is the vocabulary for describing a dish, a place or a moment, which is exactly what you need to sound natural when telling a story.</p>
+    <nav class="tabs" aria-label="Sections de la leçon">
+      <a href="#sens">Les cinq sens</a>
+      <a href="#corps">Le corps parle</a>
+      <a href="#exercices">Exercices</a>
+      <a href="#defis">Défis</a>
+      <a href="#parler">Parler</a>
+      <a href="#revision">Révision <span class="badge" data-review-badge hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view" id="sens">
+  <h2>La carte des sens</h2>
+  <p class="lead" lang="en">Tap part of the face or the hand. For each sense: the organ, the verbs (what <b>happens to you</b> vs what <b>you choose to do</b>), the adjective and the idioms.</p>
+  <div class="map">
+    <svg class="body-svg" viewBox="0 0 320 340" role="group" aria-label="Visage et main">
+      <ellipse cx="130" cy="150" rx="88" ry="108" fill="#f6dcc4" stroke="#1d2b4f" stroke-width="3"/>
+      <path d="M48 120 Q60 30 130 34 Q205 30 214 118 Q196 70 130 68 Q70 70 48 120Z" fill="#5b3b2a"/>
+      <g class="hot" data-s="ouie" tabindex="0" role="button" aria-label="L'ouïe : les oreilles"><ellipse cx="40" cy="155" rx="15" ry="26" fill="#f0c9a8" stroke="#1d2b4f" stroke-width="3"/><ellipse cx="220" cy="155" rx="15" ry="26" fill="#f0c9a8" stroke="#1d2b4f" stroke-width="3"/></g>
+      <g class="hot" data-s="vue" tabindex="0" role="button" aria-label="La vue : les yeux"><ellipse cx="98" cy="135" rx="20" ry="13" fill="#fff" stroke="#1d2b4f" stroke-width="3"/><circle cx="101" cy="136" r="7" fill="#2f5fc4"/><ellipse cx="162" cy="135" rx="20" ry="13" fill="#fff" stroke="#1d2b4f" stroke-width="3"/><circle cx="165" cy="136" r="7" fill="#2f5fc4"/></g>
+      <g class="hot" data-s="odorat" tabindex="0" role="button" aria-label="L'odorat : le nez"><path d="M130 140 L112 192 Q130 202 148 192 Z" fill="#eebd98" stroke="#1d2b4f" stroke-width="3" stroke-linejoin="round"/></g>
+      <g class="hot" data-s="gout" tabindex="0" role="button" aria-label="Le goût : la langue"><path d="M96 218 Q130 248 164 218 Q130 230 96 218Z" fill="#a8323a" stroke="#1d2b4f" stroke-width="3"/><ellipse cx="130" cy="232" rx="13" ry="8" fill="#e9707b"/></g>
+      <g class="hot" data-s="toucher" tabindex="0" role="button" aria-label="Le toucher : la main">
+        <rect x="236" y="232" width="62" height="70" rx="18" fill="#f6dcc4" stroke="#1d2b4f" stroke-width="3"/>
+        <rect x="238" y="186" width="13" height="56" rx="6.5" fill="#f6dcc4" stroke="#1d2b4f" stroke-width="3"/>
+        <rect x="253" y="176" width="13" height="64" rx="6.5" fill="#f6dcc4" stroke="#1d2b4f" stroke-width="3"/>
+        <rect x="268" y="180" width="13" height="60" rx="6.5" fill="#f6dcc4" stroke="#1d2b4f" stroke-width="3"/>
+        <rect x="283" y="192" width="12" height="50" rx="6" fill="#f6dcc4" stroke="#1d2b4f" stroke-width="3"/>
+        <rect x="214" y="254" width="40" height="14" rx="7" fill="#f6dcc4" stroke="#1d2b4f" stroke-width="3" transform="rotate(-28 234 261)"/>
+      </g>
+      <text x="160" y="328" text-anchor="middle" font-size="14" fill="#6a6f86" font-family="Atkinson Hyperlegible,system-ui,sans-serif">Touchez un organe</text>
+    </svg>
+    <div class="card panel" style="margin:0">
+      <div class="sense-btns" id="sbtn"></div>
+      <div id="panel"></div>
+    </div>
+  </div>
+
+  <h3>Passif ou actif ? 🧲</h3>
+  <p lang="en">Same split as бачити/дивитися and чути/слухати. A passive verb is something that <b>happens to you</b>; an active one is something <b>you choose to do</b>.</p>
+  <div class="card tw"><table>
+    <thead><tr><th>Sens</th><th>Ça m'arrive (passif)</th><th>Je le fais exprès (actif)</th></tr></thead>
+    <tbody>
+      <tr><td>la vue</td><td><span class="tts">voir</span>, apercevoir, remarquer</td><td><span class="tts">regarder</span>, observer, examiner, fixer, contempler, admirer</td></tr>
+      <tr><td>l'ouïe</td><td><span class="tts">entendre</span>, percevoir</td><td><span class="tts">écouter</span>, tendre l'oreille</td></tr>
+      <tr><td>l'odorat</td><td><span class="tts">sentir</span> (une odeur)</td><td><span class="tts">humer</span>, respirer, renifler, flairer <span class="mini">(animals)</span></td></tr>
+      <tr><td>le goût</td><td>sentir (le goût de…)</td><td><span class="tts">goûter</span>, déguster, savourer</td></tr>
+      <tr><td>le toucher</td><td>sentir (le froid, une main)</td><td><span class="tts">toucher</span>, caresser, palper, tâter, soupeser, effleurer</td></tr>
+    </tbody></table></div>
+  <div class="grid g2">
+    <div class="callout" lang="en"><span class="tip-t">🎯 <i>Sentir</i>, the verb that does three senses</span>
+      <i>Ça <b>sent</b> la lavande</i> (smell) · <i>Je <b>sens</b> le froid</i> (touch) · <i>On <b>sent</b> l'ail dans la sauce</i> (taste). And with <i>se</i>: <i>Je <b>me sens</b> bien</i> (a state), which links back to lesson 1.</div>
+    <div class="callout red" lang="en"><span class="tip-t">⚠️ <i>J'entends</i> vs <i>j'écoute</i></span>
+      <i>J'<b>entends</b> de la musique</i>: it reaches you. <i>J'<b>écoute</b> de la musique</i>: you're choosing to. "Tu m'écoutes ?" is what an annoyed partner says, never "tu m'entends ?" (unless the phone line is bad).</div>
+  </div>
+  <div class="callout blue" lang="en"><span class="tip-t">🔤 Spelling and sound</span> <i>l'ouïe</i> takes a tréma: you say both vowels, [lwi]. <i>le goût</i> keeps its circumflex. <i>un œil → des yeux</i>: the most irregular plural in French.</div>
+</section>
+
+<section class="view" id="corps">
+  <h2>Le corps parle</h2>
+  <p class="lead" lang="en">The nose and the hands feature in dozens of everyday idioms. Course ones first, then the ones you'll hear tomorrow at the office.</p>
+  <h3>👃 Le nez</h3>
+  <div class="idi" id="nez"></div>
+  <h3>✋ Les mains</h3>
+  <div class="idi" id="mains"></div>
+  <div class="callout plum" lang="en"><span class="tip-t">Bridges</span><span class="bridge">
+    <i>ça me sort par les trous de nez</i> = <b>mam tego po dziurki w nosie</b> (Polish uses the nose too!) · <i>à vue de nez</i> = <b>na oko / на око</b> (French guesses with the nose, Slavic languages with the eye) · <i>avoir sous la main</i> = <b>мати під рукою / mieć pod ręką</b> · <i>changer de mains</i> = <b>переходити з рук у руки</b> · <i>avoir la main heureuse</i> = <b>mieć szczęśliwą rękę</b></span></div>
+  <div class="callout red" lang="en"><span class="tip-t">🪤 The agreement trap again</span> <i>Il s'est cass<b>é</b> le nez</i> · <i>Elle s'est lav<b>é</b> les mains</i>: a body part after the verb means no agreement. See lesson 1, Le tribunal.</div>
+</section>
+
+<section class="view" id="exercices">
+  <h2>Exercices</h2>
+  <div data-set="sensCours"></div>
+  <div data-set="organes"></div>
+  <div data-set="nuance"></div>
+  <div data-set="adj"></div>
+  <div data-set="nezCours"></div>
+  <div data-set="mainsCours"></div>
+</section>
+
+<section class="view" id="defis">
+  <h2>Défis</h2>
+  <div data-set="quelSens"></div>
+  <div data-set="passif"></div>
+  <div data-set="cartes"></div>
+</section>
+
+<section class="view" id="parler">
+  <h2>Parler : les cinq sens en action</h2>
+  <p class="lead" lang="en">Describing with your senses is what makes a story come alive. Use at least three senses in each answer.</p>
+  <div data-set="oral"></div>
+</section>
+
+<section class="view" id="revision">
+  <h2>Révision</h2>
+  <div data-review></div>
+</section>
+</main>
+
+<script src="/french/echange-45/kit.js"></script>
+<script>
+(function(){
+var S={
+ vue:{n:"la vue",org:"les yeux (un œil), la paupière, la pupille, les cils, le regard",p:"voir, apercevoir, remarquer",a:"regarder, observer, examiner, fixer, contempler, admirer, jeter un coup d'œil",adj:"visuel",x:"<b>avoir l'œil</b> (to have a sharp eye) · <b>coûter les yeux de la tête</b> (to cost an arm and a leg) · <b>Mon œil !</b> (my foot!)",e:"J'ai aperçu un chevreuil, alors je l'ai observé en silence."},
+ ouie:{n:"l'ouïe",org:"les oreilles, le tympan, le lobe",p:"entendre, percevoir",a:"écouter, tendre l'oreille",adj:"auditif",x:"<b>dresser l'oreille</b> (to prick up one's ears) · <b>faire la sourde oreille</b> (to turn a deaf ear) · <b>avoir l'oreille fine</b>",e:"J'ai entendu un bruit, alors j'ai tendu l'oreille."},
+ odorat:{n:"l'odorat",org:"le nez, les narines",p:"sentir (une odeur)",a:"humer, respirer, renifler, flairer",adj:"olfactif",x:"<b>avoir du nez</b> (good instinct) · <b>ça sent le roussi</b> (trouble is coming) · <b>ne pas pouvoir sentir qqn</b> (to be unable to stand someone)",e:"Le sommelier hume le vin avant de le goûter."},
+ gout:{n:"le goût",org:"la langue, la bouche, le palais, les papilles",p:"sentir (le goût de…)",a:"goûter, déguster, savourer, croquer, mâcher, avaler",adj:"gustatif",x:"<b>avoir bon goût</b> · <b>mettre l'eau à la bouche</b> (to make one's mouth water) · <b>avoir un goût de reviens-y</b> (moreish)",e:"On a dégusté une raclette en savourant chaque bouchée."},
+ toucher:{n:"le toucher",org:"la peau, les mains, les doigts, le bout des doigts",p:"sentir (le froid, une main)",a:"toucher, caresser, palper, tâter, soupeser, effleurer, frôler",adj:"tactile",x:"<b>toucher du bois</b> (to knock on wood) · <b>garder le contact</b> · <b>avoir le cœur sur la main</b>",e:"Elle soupèse le melon, puis le palpe pour voir s'il est mûr."}
+};
+var FEM={visuel:"visuelle",auditif:"auditive",olfactif:"olfactive",gustatif:"gustative",tactile:"tactile"};
+var order=["vue","ouie","odorat","gout","toucher"], sb=document.getElementById("sbtn"), panel=document.getElementById("panel");
+function show(k){
+  var s=S[k];
+  panel.innerHTML='<div class="sn">'+s.n+' '+Kit.sayBtn(s.n)+'</div><dl>'+
+   '<dt>Organes</dt><dd>'+s.org+'</dd><dt>Passif</dt><dd>'+s.p+'</dd><dt>Actif</dt><dd>'+s.a+'</dd>'+
+   '<dt>Adjectif</dt><dd><b>'+s.adj+'</b> · '+FEM[s.adj]+' <span class="mini">(la mémoire '+FEM[s.adj]+')</span></dd>'+
+   '<dt>Expressions</dt><dd>'+s.x+'</dd><dt>Exemple</dt><dd class="ex">'+s.e+' '+Kit.sayBtn(s.e)+'</dd></dl>';
+  sb.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k);b.setAttribute("aria-pressed",b.dataset.s===k);});
+  document.querySelectorAll(".body-svg .hot").forEach(function(h){h.classList.toggle("on",h.dataset.s===k);});
+}
+order.forEach(function(k){var b=document.createElement("button");b.type="button";b.dataset.s=k;b.textContent=S[k].n;b.onclick=function(){show(k)};sb.appendChild(b);});
+document.querySelectorAll(".body-svg .hot").forEach(function(h){
+  h.addEventListener("click",function(){show(h.dataset.s);Kit.say(S[h.dataset.s].n);});
+  h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(h.dataset.s);}});
+});
+show("vue");
+
+var NEZ=[
+ ["mettre le nez dehors","to step outside","Il pleut, je ne mets pas le nez dehors.","cours"],
+ ["mener qqn par le bout du nez","to lead someone by the nose","Il se laisse mener par le bout du nez.","cours"],
+ ["se casser le nez","to find nobody home; to fail","Je suis passé chez Pierre, je me suis cassé le nez.","cours"],
+ ["ça me sort par les trous de nez","I'm sick of it (fam.)","Ces réunions me sortent par les trous de nez.","cours"],
+ ["à vue de nez","at a rough guess","À vue de nez, il y a trois cents personnes.","cours"],
+ ["nez à nez (avec)","face to face, by surprise","Je me suis retrouvé nez à nez avec mon chef.","cours"],
+ ["ça te pendait au nez","you had it coming","Une amende ? Ça te pendait au nez.","cours"],
+ ["les doigts dans le nez","with ease, hands down","Il a réussi l'examen les doigts dans le nez.","bonus"],
+ ["avoir du nez","to have good instinct","Elle a eu du nez d'acheter ces actions.","bonus"],
+ ["fourrer son nez partout","to be nosy","Arrête de fourrer ton nez partout !","bonus"],
+ ["ne pas voir plus loin que le bout de son nez","to be short-sighted","Ce politicien ne voit pas plus loin que le bout de son nez.","bonus"],
+ ["avoir qqn dans le nez","to be unable to stand someone","Mon voisin m'a dans le nez.","bonus"],
+ ["au nez et à la barbe de qqn","right under someone's nose","Ils sont partis au nez et à la barbe des gardiens.","bonus"]
+];
+var MAINS=[
+ ["avoir sous la main","to have within reach","Tu as un stylo sous la main ?","cours"],
+ ["perdre la main","to lose one's touch","Je n'ai pas skié depuis 5 ans, j'ai perdu la main.","cours"],
+ ["mettre la main à la pâte","to pitch in","Le chef met lui-même la main à la pâte.","cours"],
+ ["tendre la main","to offer help","Il m'a tendu la main quand j'en avais besoin.","cours"],
+ ["avoir la main heureuse","to make lucky choices","Tu as eu la main heureuse avec ce vin !","cours"],
+ ["changer de mains","to change hands","L'entreprise a changé de mains.","cours"],
+ ["ne pas y aller de main morte","to not hold back","Il n'y est pas allé de main morte !","cours"],
+ ["à pleines mains","lavishly","Il dépense l'argent à pleines mains.","cours"],
+ ["donner un coup de main","to give a hand","Tu peux me donner un coup de main ?","cours"],
+ ["se faire la main","to get the hang of it","Commence par un petit projet pour te faire la main.","bonus"],
+ ["haut la main","hands down, easily","Elle a gagné haut la main.","bonus"],
+ ["avoir le cœur sur la main","to be very generous","Ma grand-mère a le cœur sur la main.","bonus"],
+ ["remettre en mains propres","to hand-deliver","Le courrier doit être remis en mains propres.","bonus"],
+ ["de seconde main","second-hand","J'ai acheté un vélo de seconde main.","bonus"],
+ ["prendre qqn la main dans le sac","to catch someone red-handed","Le voleur a été pris la main dans le sac.","bonus"]
+];
+function idi(id,L){document.getElementById(id).innerHTML=L.map(function(r){return '<div class="card"><span class="src2">'+(r[3]==="cours"?"Cours":"Bonus")+'</span><div class="fr" style="font-size:19px"><span class="tts">'+r[0]+'</span></div><div lang="en">'+r[1]+'</div><div class="ex2">'+r[2]+'</div></div>';}).join("");}
+idi("nez",NEZ); idi("mains",MAINS);
+
+var SENSES=["la vue","l'ouïe","l'odorat","le goût","le toucher","plusieurs sens"];
+function v(q,a,n){return {q:"<b>"+q+"</b>",o:SENSES,a:a,keep:true,n:n};}
+Kit.mount({
+ sensCours:{type:"choice",src:"Cours · Échange 45",title:"Quel sens ?",instr:"Which sense does each verb belong to?",items:[
+  v("goûter","le goût"),v("observer","la vue"),v("humer","l'odorat","humer = to breathe in deeply to smell (wine, bread)."),v("caresser","le toucher"),
+  v("entendre","l'ouïe"),v("soupeser","le toucher","soupeser = to weigh in the hand."),v("admirer","la vue"),v("déguster","le goût"),
+  v("sentir","plusieurs sens","Smell, taste and touch: ça sent bon / je sens le sel / je sens le froid."),v("palper","le toucher"),
+  v("respirer","l'odorat"),v("écouter","l'ouïe"),v("contempler","la vue","contempler = to gaze at for a long time.")
+ ]},
+ organes:{type:"match",title:"Organes et sens",instr:"Match each body part to its sense.",per:6,pairs:[
+  ["les papilles","le goût"],["les narines","l'odorat"],["le tympan","l'ouïe"],["la pupille","la vue"],["le bout des doigts","le toucher"],["le palais","le goût"],
+  ["la peau","le toucher"],["les paupières","la vue"],["le lobe de l'oreille","l'ouïe"],["le nez","l'odorat"]
+ ]},
+ nuance:{type:"choice",title:"Le bon verbe",instr:"Passive or active? Fine nuance?",items:[
+  {q:"Le sommelier ___ le vin avant de le goûter.",o:["hume","respire","renifle"],a:"hume",n:"humer = to smell carefully, with pleasure."},
+  {q:"Le médecin ___ le ventre du patient.",o:["palpe","caresse","effleure"],a:"palpe"},
+  {q:"J'___ du bruit dans la cuisine. Il y a quelqu'un ?",o:["entends","écoute"],a:"entends",n:"It reaches you → entendre."},
+  {q:"Tu m'___ quand je te parle ?",o:["écoutes","entends"],a:"écoutes"},
+  {q:"Elle ___ le melon pour savoir s'il est lourd.",o:["soupèse","palpe","caresse"],a:"soupèse"},
+  {q:"J'ai ___ un renard au bord de la route.",o:["aperçu","regardé","contemplé"],a:"aperçu",n:"Quick and unplanned → apercevoir."},
+  {q:"On a ___ le coucher de soleil sur le Léman pendant une heure.",o:["contemplé","aperçu","vu"],a:"contemplé"},
+  {q:"Le chien ___ la piste du lièvre.",o:["flaire","hume","sent"],a:"flaire",n:"flairer: mostly for animals, or « flairer une bonne affaire »."},
+  {q:"Mmm, ça ___ bon ici !",o:["sent","se sent","goûte"],a:"sent"},
+  {q:"Après le sport, je me ___ en pleine forme.",o:["sens","sent","sentir"],a:"sens",n:"se sentir + a state."},
+  {q:"Prenez le temps de ___ ce chocolat : il est exceptionnel.",o:["déguster","avaler","goûter"],a:"déguster",n:"déguster = to taste slowly, appreciatively. goûter = to try."},
+  {q:"Sa main a ___ la mienne : un frisson !",o:["effleuré","palpé","soupesé"],a:"effleuré",n:"effleurer = to brush lightly."}
+ ]},
+ adj:{type:"fill",title:"Les adjectifs des sens",instr:"Give the adjective. Agreement counts!",items:[
+  {q:"un écran ___ <span class='mini'>(toucher)</span>",a:["tactile"]},
+  {q:"les papilles ___ <span class='mini'>(goût)</span>",a:["gustatives"]},
+  {q:"la mémoire ___ <span class='mini'>(odorat)</span>",a:["olfactive"]},
+  {q:"un support ___ <span class='mini'>(vue)</span>",a:["visuel"]},
+  {q:"des troubles ___ <span class='mini'>(ouïe)</span>",a:["auditifs"]},
+  {q:"une présentation très ___ <span class='mini'>(vue)</span>",a:["visuelle"]}
+ ]},
+ nezCours:{type:"choice",src:"Cours · Échange 45",title:"Le langage du nez",instr:"Complete with the right idiom.",items:[
+  {q:"Tu ne veux pas ___, j'en ai marre de rester enfermée.",o:["mettre le nez dehors","te casser le nez","nez à nez"],a:"mettre le nez dehors"},
+  {q:"Si tu crois que tu peux me ___, tu te trompes.",o:["mener par le bout du nez","sortir par les trous de nez","mettre le nez dehors"],a:"mener par le bout du nez"},
+  {q:"Ne va pas chez Pierre, il n'est pas rentré, tu vas ___.",o:["te casser le nez","mettre le nez dehors","mener par le bout du nez"],a:"te casser le nez"},
+  {q:"Ces exercices commencent à me ___.",o:["sortir par les trous de nez","casser le nez","mener par le bout du nez"],a:"sortir par les trous de nez"},
+  {q:"___, on est encore à 300 km de Marseille.",o:["À vue de nez","Nez à nez","Les doigts dans le nez"],a:"À vue de nez"},
+  {q:"Ce matin, je me suis retrouvé ___ avec Brigitte Bardot !",o:["nez à nez","à vue de nez","les doigts dans le nez"],a:"nez à nez"}
+ ]},
+ mainsCours:{type:"match",src:"Cours · Échange 45",title:"Le langage des mains",instr:"Find what each expression means.",per:5,pairs:[
+  ["avoir sous la main","à sa portée"],["perdre la main","perdre son habileté"],["mettre la main à la pâte","aider soi-même à un travail"],
+  ["tendre la main","offrir de l'aide"],["avoir la main heureuse","réussir souvent"],["changer de mains","changer de personne"],
+  ["ne pas y aller de main morte","agir brutalement"],["à pleines mains","largement"],["donner un coup de main","aider"]
+ ]},
+ quelSens:{type:"stream",title:"⚡ Quel sens ?",instr:"Keys 1 to 5. More verbs than in the course.",buckets:["vue","ouïe","odorat","goût","toucher"],items:[
+  {t:"regarder",b:0},{t:"écouter",b:1},{t:"humer",b:2},{t:"savourer",b:3},{t:"caresser",b:4},{t:"apercevoir",b:0},{t:"tendre l'oreille",b:1},
+  {t:"renifler",b:2},{t:"mâcher",b:3},{t:"effleurer",b:4},{t:"fixer",b:0},{t:"percevoir un son",b:1},{t:"flairer",b:2},{t:"croquer",b:3},
+  {t:"tâter",b:4},{t:"jeter un coup d'œil",b:0},{t:"dresser l'oreille",b:1},{t:"respirer le parfum",b:2},{t:"déguster",b:3},{t:"soupeser",b:4},
+  {t:"contempler",b:0},{t:"palper",b:4},{t:"goûter",b:3},{t:"observer",b:0}
+ ]},
+ passif:{type:"stream",title:"🧲 Ça m'arrive ou je le fais exprès ?",instr:"Passive perception or a deliberate action?",buckets:["passif","actif"],items:[
+  {t:"voir",b:0},{t:"regarder",b:1},{t:"entendre",b:0},{t:"écouter",b:1},{t:"sentir une odeur",b:0},{t:"humer",b:1},
+  {t:"apercevoir",b:0},{t:"observer",b:1},{t:"remarquer",b:0},{t:"examiner",b:1},{t:"percevoir",b:0},{t:"renifler",b:1},
+  {t:"sentir le froid",b:0},{t:"palper",b:1},{t:"tendre l'oreille",b:1},{t:"admirer",b:1}
+ ]},
+ cartes:{type:"flash",title:"Cartes : nez et mains",instr:"Front: the idiom. Back: the meaning. Say the idiom out loud before you flip.",cards:NEZ.concat(MAINS).map(function(r){return {f:r[0],b:r[1],x:r[2]};})},
+ oral:{type:"speak",title:"Avec tous vos sens",instr:"At least three senses per answer.",gap:12,items:[
+  {p:"Décrivez votre plat préféré avec au moins trois sens.",m:"La fondue, on la sent avant de la voir : l'odeur du fromage chaud. Puis on entend le pain qui craque, et on savoure.",t:"sentir, voir, entendre, savourer."},
+  {p:"Décrivez le marché de Lausanne un samedi matin.",m:"On entend les marchands, on hume le pain frais, on regarde les étals de fruits, et on goûte un peu de fromage.",t:"entendre / humer / regarder / goûter."},
+  {p:"Racontez un moment au bord du lac.",m:"J'ai contemplé le coucher de soleil, j'ai respiré l'air frais et j'ai écouté les vagues.",t:"contempler, respirer, écouter."},
+  {p:"Vous achetez un melon. Expliquez comment vous le choisissez.",m:"Je le soupèse, je le palpe un peu, et je le sens : s'il sent bon, il est mûr.",t:"soupeser, palper, sentir."},
+  {p:"Un collègue ne vous écoute pas. Réagissez (avec une expression du nez ou de la main).",m:"Tu m'écoutes ? J'ai l'impression que tu ne vois pas plus loin que le bout de ton nez.",t:"Provocateur, mais idiomatique !"},
+  {p:"Proposez votre aide pour un déménagement.",m:"Si tu veux, je peux te donner un coup de main samedi.",t:"donner un coup de main."},
+  {p:"Félicitez quelqu'un qui a réussi facilement un examen.",m:"Bravo, tu l'as eu les doigts dans le nez !",t:"Also: haut la main."},
+  {p:"Estimez à vue de nez le nombre de personnes à une conférence.",m:"À vue de nez, il y a environ deux cents personnes dans la salle.",t:"à vue de nez = at a rough guess."}
+ ]}
+});
+})();
+</script>
+</body>
+</html>

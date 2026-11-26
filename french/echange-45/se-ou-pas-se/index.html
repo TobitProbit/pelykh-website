@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Se ou pas se ? · Échange 45 · Le Salon</title>
+<meta name="description" content="Verbs whose meaning changes with se, and past participle agreement with pronominal verbs. Échange 45, lesson 1.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/echange-45/kit.css">
+<script src="/french/salon.js" defer></script>
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.pair > div{padding:12px 14px}
+.pair .wo{background:var(--paper)} .pair .wi{background:var(--plum-soft)}
+.pair .v{font:700 19px/1.2 var(--display)} .pair .m{font-size:15px;color:var(--ink-2)} .pair .e{font-size:14px;color:var(--muted);font-style:italic;margin-top:4px}
+.pair .wi .v{color:var(--plum)}
+.fam-h{display:flex;align-items:center;gap:10px;margin:26px 0 10px}
+.fam-h h3{margin:0}
+.court{display:grid;gap:12px;counter-reset:q}
+.court .st{display:grid;grid-template-columns:54px 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+.court .st::before{counter-increment:q;content:counter(q);font:800 34px/1 var(--display);color:var(--red);text-align:center}
+.court .st b.qq{font-family:var(--display);font-size:19px;display:block;margin-bottom:4px}
+.verdict{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.verdict span{border-radius:10px;padding:5px 10px;font-size:15px}
+.vy{background:var(--green-soft)} .vn{background:var(--red-soft)}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}.lists{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-store="e45-se-ou-pas-se" data-slug="se-ou-pas-se">
+
+<header class="hdr" data-big="se">
+  <div class="in">
+    <div class="crumbs"><span><a href="/french/">Le Salon</a> / <a href="/french/echange-45/">Échange 45</a></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Leçon 1 · un petit mot qui change tout</p>
+    <h1>Se ou <em>pas se</em> ?</h1>
+    <p class="lede" lang="en">Add <i>se</i> and <i>rendre</i> stops meaning "give back" and starts meaning "go". Then the past participle has to decide whether it agrees. This lesson sorts both out.</p>
+    <nav class="tabs" aria-label="Sections de la leçon">
+      <a href="#comprendre">Comprendre</a>
+      <a href="#tribunal">Le tribunal de l'accord</a>
+      <a href="#exercices">Exercices</a>
+      <a href="#defis">Défis</a>
+      <a href="#parler">Parler</a>
+      <a href="#revision">Révision <span class="badge" data-review-badge hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= COMPRENDRE ================= -->
+<section class="view" id="comprendre">
+  <h2>Même verbe, deux vies</h2>
+  <p class="lead" lang="en">Some verbs aren't "the same action done to yourself" when they take <i>se</i>. They become a different verb. Learn them in pairs, never alone.</p>
+  <div class="goal" lang="en"><span>🎯 30 verb pairs</span><span>🧲 the preposition that comes with <i>se</i></span><span>⚠️ 4 classic traps</span></div>
+
+  <div class="callout plum" lang="en">
+    <span class="tip-t">You already know this from Ukrainian and Polish</span>
+    <span class="bridge"><b>вчити</b> (to teach) ≠ <b>вчитися</b> (to learn) · <b>uczyć</b> ≠ <b>uczyć się</b>. French does the same thing: <i>douter</i> (to doubt) ≠ <i>se douter</i> (to suspect). Polish even has <b>spodziewać się</b>, which is always reflexive, just like <i>s'attendre à</i>.</span>
+  </div>
+
+  <div class="fam-h"><h3>🧭 Aller, être, commencer</h3></div>
+  <div class="grid g2" id="famA"></div>
+  <div class="fam-h"><h3>🧠 Penser, savoir, se rendre compte</h3></div>
+  <div class="grid g2" id="famB"></div>
+  <div class="fam-h"><h3>🤝 Les autres et soi</h3></div>
+  <div class="grid g2" id="famC"></div>
+
+  <div class="grid g2" style="margin-top:22px">
+    <div class="callout blue" lang="en">
+      <span class="tip-t">🧲 The preposition comes with the <i>se</i></span>
+      <i>s'attendre <b>à</b></i>, <i>se mettre <b>à</b></i>, <i>se décider <b>à</b></i> · <i>se servir <b>de</b></i>, <i>se douter <b>de</b></i>, <i>s'apercevoir <b>de</b></i>, <i>s'occuper <b>de</b></i>, <i>se passer <b>de</b></i>, <i>il s'agit <b>de</b></i>. Learn each verb with its preposition, as one block.
+    </div>
+    <div class="callout red" lang="en">
+      <span class="tip-t">⚠️ Trap: <i>raffoler</i> is NOT a <i>se</i> verb</span>
+      <i>Je raffole du chocolat</i> (I'm crazy about it). The lookalike is <i>s'affoler</i> (to panic). Say both: <span class="tts">je raffole</span> / <span class="tts">je m'affole</span>.
+    </div>
+    <div class="callout" lang="en">
+      <span class="tip-t">📌 <i>se rappeler</i> vs <i>se souvenir de</i></span>
+      <i>Je me rappelle <b>le</b> code</i> (no <i>de</i>) · <i>Je me souviens <b>du</b> code</i>. "Je me rappelle du code" is everywhere in speech, but it's marked wrong in formal writing. Test it with a question: <i>Qu'est-ce que tu te rappelles ?</i> / <i>De quoi tu te souviens ?</i>
+    </div>
+    <div class="callout green" lang="en">
+      <span class="tip-t">🎩 Register</span>
+      <i>se rendre</i> (office, court, embassy) and <i>s'entretenir</i> (jurors, ministers) are formal. Between friends: <i>aller</i>, <i>discuter</i>. Same idea, different suit.
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRIBUNAL ================= -->
+<section class="view" id="tribunal">
+  <h2>Le tribunal de l'accord</h2>
+  <p class="lead" lang="en">Pronominal verbs take <i>être</i> in the passé composé. That doesn't mean they always agree with the subject. Each participle stands trial: three questions, in this order, and the first one that settles the case wins.</p>
+
+  <div class="court">
+    <div class="st"><div><b class="qq">Does the verb only exist with <i>se</i>?</b>
+      <span lang="en">se souvenir, s'évanouir, s'enfuir, se méfier, se moquer, s'absenter, se battre (as in "to fight")…</span>
+      <div class="verdict"><span class="vy">→ Agreement with the subject: <i>Elle s'est souven<b>ue</b>.</i></span></div></div></div>
+    <div class="st"><div><b class="qq">Is there a noun right after the participle, with no preposition?</b>
+      <span lang="en">That noun is the real direct object. The <i>se</i> only says "for whom".</span>
+      <div class="verdict"><span class="vn">→ No agreement: <i>Elle s'est lav<b>é</b> les mains.</i> · <i>Ils se sont serr<b>é</b> la main.</i> · <i>Elle s'est rend<b>u</b> compte.</i></span></div></div></div>
+    <div class="st"><div><b class="qq">Drop the <i>se</i>: is it verb + quelqu'un, or verb + <b>à</b> quelqu'un?</b>
+      <span lang="en">Ask <b>qui ?</b> (direct) or <b>à qui ?</b> (indirect).</span>
+      <div class="verdict"><span class="vy">voir <b>qui</b> ? → <i>Elles se sont v<b>ues</b>.</i></span><span class="vn">parler <b>à qui</b> ? → <i>Elles se sont parl<b>é</b>.</i></span></div></div></div>
+  </div>
+
+  <div class="lists" style="margin-top:18px">
+    <div class="card"><h4 style="margin-top:0">✅ Direct: agreement</h4>
+      <p>se voir, s'aimer, se saluer, s'embrasser, se rencontrer, se connaître, se quitter, s'encourager, s'attaquer, se tromper, se rendre (à), se laver, se réveiller, s'apercevoir</p>
+      <p class="ex">Ils se sont salués. Nous nous sommes embrassés. Les chiens se sont attaqués.</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ Indirect (+ à): no agreement</h4>
+      <p>se parler, se sourire, se téléphoner, s'écrire, se répondre, se dire, se demander, se raconter, se mentir, se ressembler, se succéder, se nuire, <b>se plaire / se déplaire</b>, <b>se manquer</b> (= manquer à)</p>
+      <p class="ex">Ils se sont souri. Mes parents se sont téléphoné. Elles se sont plu.</p></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="callout red" lang="en"><span class="tip-t">🪤 <i>manquer</i> has two meanings</span>
+      <i>Tu <b>me</b> manques</i> = I miss you (manquer <b>à</b>, like Polish <b>brakuje mi ciebie</b>: the person who feels the gap is the indirect object). So <i>Ils se sont <b>manqué</b></i> means they missed each other emotionally. But <i>Ils se sont <b>manqués</b> à la gare</i> means they failed to meet: manquer <b>qqn</b>, so it agrees.</div>
+    <div class="callout plum" lang="en"><span class="tip-t">🎓 Advanced: the direct object placed before</span>
+      <i>Les lettres <b>qu'</b>ils se sont écrit<b>es</b></i>: here <i>que</i> = les lettres, a feminine plural direct object placed before the verb, so it agrees. Same as <i>avoir</i>: <i>les lettres qu'il a écrites</i>.</div>
+  </div>
+  <p><a href="#defis" data-go="defis" class="btn solid">Aller au procès : 60 secondes →</a></p>
+</section>
+
+<!-- ================= EXERCICES ================= -->
+<section class="view" id="exercices">
+  <h2>Exercices</h2>
+  <p class="lead" lang="en">Course exercises first, then new ones. Every mistake goes to Révision.</p>
+  <div data-set="c1"></div>
+  <div data-set="conj"></div>
+  <div data-set="c2"></div>
+  <div data-set="pp"></div>
+</section>
+
+<!-- ================= DÉFIS ================= -->
+<section class="view" id="defis">
+  <h2>Défis</h2>
+  <p class="lead" lang="en">Fast decisions build automatic grammar. Practise first, then try the 60-second challenge and beat your record.</p>
+  <div data-set="tribunal"></div>
+  <div data-set="avecSans"></div>
+  <div data-set="paires"></div>
+</section>
+
+<!-- ================= PARLER ================= -->
+<section class="view" id="parler">
+  <h2>Parler</h2>
+  <p class="lead" lang="en">Real situations from work and family life. Say your answer out loud <b>before</b> revealing the model, then repeat the model twice. In the car, use <b>Mode trajet</b>.</p>
+  <div data-set="oral"></div>
+</section>
+
+<!-- ================= RÉVISION ================= -->
+<section class="view" id="revision">
+  <h2>Révision</h2>
+  <p class="lead" lang="en">Everything you missed in this lesson. A card leaves once you get it right.</p>
+  <div data-review></div>
+</section>
+</main>
+
+<script src="/french/echange-45/kit.js"></script>
+<script>
+(function(){
+var FAM={
+ famA:[
+  ["rendre","to give back","Je dois rendre les livres.","se rendre (à)","to go to (formal)","Rendez-vous au bureau 3C."],
+  ["aller","to go","Je vais au marché.","s'en aller","to leave","Il est tard, je m'en vais."],
+  ["passer","to pass, to spend (time)","J'ai passé le week-end à Zermatt.","se passer / se passer de","to happen / to do without","Je ne peux pas me passer de café."],
+  ["trouver","to find","J'ai trouvé tes clés.","se trouver","to be located","Le bureau se trouve au 2e étage."],
+  ["mettre","to put","Mets le pain sur la table.","se mettre à","to start (doing)","Il s'est mis à pleuvoir."],
+  ["tenir","to hold","Tiens-moi la porte.","se tenir","to take place / to behave","La réunion se tiendra à Berne."],
+  ["décider","to decide","On a décidé la date.","se décider à","to make up one's mind","Il s'est enfin décidé à partir."],
+  ["agir","to act","Il faut agir vite.","il s'agit de","it's about (impersonal)","Dans ce film, il s'agit d'un espion."]
+ ],
+ famB:[
+  ["apercevoir","to glimpse","J'ai aperçu un renard.","s'apercevoir de / que","to realise","Il s'est aperçu qu'il avait oublié son passeport."],
+  ["attendre","to wait (for)","J'attends le bus.","s'attendre à","to expect","Je ne m'attendais pas à ça !"],
+  ["douter de","to doubt","Je doute de sa sincérité.","se douter de / que","to suspect","Je me doutais qu'il serait en retard."],
+  ["rappeler","to call back, to remind","Rappelle-moi ce soir.","se rappeler","to remember","Je me rappelle son visage."],
+  ["demander","to ask","Demande l'heure.","se demander","to wonder","Je me demande s'il viendra."],
+  ["tromper","to deceive, to cheat on","Son mari l'a trompée.","se tromper","to be mistaken","Tu t'es trompé de numéro."],
+  ["rendre compte de","to report on","Il rend compte de la réunion.","se rendre compte","to realise","Elle s'est rendu compte de son erreur."],
+  ["sentir","to smell, to feel (sth)","Ça sent la lavande.","se sentir","to feel (a state)","Je me sens bien ici."]
+ ],
+ famC:[
+  ["entendre","to hear","J'entends de la musique.","s'entendre (avec)","to get along","Ils s'entendent comme chat et chien."],
+  ["entretenir","to maintain, to look after","Il entretient ses cheveux.","s'entretenir (avec)","to confer, to talk (formal)","Les jurés vont s'entretenir."],
+  ["servir","to serve","Je sers la soupe.","se servir de","to use","Je me sers de ton ordinateur."],
+  ["plaindre","to pity","Je te plains !","se plaindre","to complain","Il se plaint tout le temps."],
+  ["occuper","to occupy","Ce dossier m'occupe.","s'occuper de","to take care of","Qui s'occupe du chien ?"],
+  ["ennuyer","to bore, to bother","Ce film m'ennuie.","s'ennuyer","to be bored","Les enfants s'ennuient."],
+  ["affoler","to frighten","La nouvelle l'a affolé.","s'affoler","to panic","Ne t'affole pas !"],
+  ["conduire","to drive","Je conduis jusqu'à Berne.","se conduire","to behave","Il s'est mal conduit."],
+  ["débrouiller","to untangle","Débrouille ces fils.","se débrouiller","to manage, to cope","Je me débrouille en français."],
+  ["faire","to do, to make","Je fais un gâteau.","s'en faire","to worry","Ne t'en fais pas !"]
+ ]
+};
+Object.keys(FAM).forEach(function(id){
+  var box=document.getElementById(id);
+  box.innerHTML=FAM[id].map(function(r){
+    return '<div class="pair"><div class="wo"><div class="v"><span class="tts">'+r[0]+'</span></div><div class="m" lang="en">'+r[1]+'</div><div class="e">'+r[2]+'</div></div>'+
+           '<div class="wi"><div class="v"><span class="tts" data-t="'+r[3].replace(/ \/.*/,"")+'">'+r[3]+'</span></div><div class="m" lang="en">'+r[4]+'</div><div class="e">'+r[5]+'</div></div></div>';
+  }).join("");
+});
+
+var mini=function(s){return ' <span class="mini">('+s+')</span>'};
+Kit.mount({
+ c1:{type:"choice",src:"Cours · Échange 45",title:"Avec ou sans pronom ?",instr:"Choisissez la forme qui convient.",items:[
+  {q:"Pour valider le formulaire, vous devez ___ au bureau 3C au deuxième étage.",o:["vous rendre","rendre"],a:"vous rendre",n:"se rendre à = aller à, formal."},
+  {q:"Il a de magnifiques cheveux mais tu n'imagines pas le temps qu'il passe à les ___.",o:["entretenir","s'entretenir"],a:"entretenir",n:"entretenir qqch = to look after something."},
+  {q:"Avec ses frères et sœurs, c'est normal de ___ comme chat et chien.",o:["s'entendre","entendre"],a:"s'entendre",n:"s'entendre comme chat et chien = to fight all the time."},
+  {q:"Tu feras attention, il y a trois chemins, il ne faut pas ___.",o:["te tromper","tromper"],a:"te tromper",n:"se tromper = to make a mistake. The pronoun matches <i>tu</i>."},
+  {q:"Je n'arrive pas à ___ du digicode.",o:["me rappeler","rappeler"],a:"me rappeler",n:"Course answer. Strictly: <i>me rappeler <b>le</b> digicode</i> or <i>me souvenir <b>du</b> digicode</i>."},
+  {q:"Pendant le procès, les jurés vont ___ pour décider si l'accusée est coupable ou innocente.",o:["s'entretenir","entretenir"],a:"s'entretenir",n:"s'entretenir = to confer."},
+  {q:"J'ai fini les livres, je dois les ___ à la bibliothèque.",o:["rendre","me rendre"],a:"rendre",n:"rendre qqch = to give back."},
+  {q:"Son mari l'a ___ avec la voisine. Elle a bien fait de le quitter !",o:["trompée","trompé"],a:"trompée",n:"With <i>avoir</i>, the participle agrees with the direct object placed before it: l' = elle."},
+  {q:"Ils n'ont pas pu ___ le bruit de l'explosion, ils étaient trop loin.",o:["entendre","s'entendre"],a:"entendre"},
+  {q:"« N'oubliez pas de ___ aux candidats de venir à 08h00. »",o:["rappeler","vous rappeler"],a:"rappeler",n:"rappeler à qqn de faire qqch = to remind someone to do something."}
+ ]},
+ conj:{type:"fill",title:"Avec ou sans se ? Conjuguez",instr:"Decide whether you need <i>se</i>, then conjugate in the tense shown. Pronominal verbs take <i>être</i> in the passé composé.",items:[
+  {q:"Je ne ___ pas à une telle réponse."+mini("attendre · présent"),a:["m'attends"],n:"s'attendre à = to expect."},
+  {q:"Il ___ trop tard qu'il avait oublié son passeport."+mini("apercevoir · passé composé"),a:["s'est aperçu"],n:"s'apercevoir que = to realise."},
+  {q:"Tu peux ___ de mon ordinateur si tu veux."+mini("servir · infinitif"),a:["te servir"],n:"se servir de = to use."},
+  {q:"Qu'est-ce qui ___ hier soir ?"+mini("passer · passé composé"),a:["s'est passé"],n:"se passer = to happen."},
+  {q:"Elle ___ de numéro."+mini("tromper · passé composé"),a:["s'est trompée"],n:"se tromper de + noun with no article. It agrees: se = COD."},
+  {q:"Je ___ bien qu'il serait en retard."+mini("douter · imparfait"),a:["me doutais"],n:"se douter que = to suspect."},
+  {q:"Dans ce film, il ___ d'un espion russe."+mini("agir · présent"),a:["s'agit"],n:"il s'agit de: only ever with <i>il</i>."},
+  {q:"Nous ___ à Genève demain matin."+mini("rendre · futur"),a:["nous rendrons"]},
+  {q:"Mon fils ___ très bien avec ses cousins."+mini("entendre · présent"),a:["s'entend"]},
+  {q:"Après le dîner, ils ___ à chanter."+mini("mettre · passé composé"),a:["se sont mis"],n:"se mettre à = to start."},
+  {q:"Je ___ s'il viendra."+mini("demander · présent"),a:["me demande"]},
+  {q:"Je ne peux pas ___ de café le matin."+mini("passer · infinitif"),a:["me passer"],n:"se passer de = to do without."},
+  {q:"Ne ___ pas, on a encore le temps !"+mini("affoler · impératif, tu"),a:["t'affole"],n:"Negative imperative: the pronoun stays in front."},
+  {q:"Le congrès ___ à Lausanne en mars."+mini("tenir · futur"),a:["se tiendra"],n:"se tenir = to take place."},
+  {q:"Elle ___ compte de son erreur trop tard."+mini("rendre · passé composé"),a:["s'est rendu"],n:"No agreement: <i>compte</i> is the direct object."},
+  {q:"Qui ___ du chien pendant ton voyage ?"+mini("occuper · futur"),a:["s'occupera"]}
+ ]},
+ c2:{type:"choice",src:"Cours · Échange 45",title:"Avec ou sans accord ?",instr:"Pronominal verbs in the passé composé.",items:[
+  {q:"Ils se sont ___.",o:["manqué","manqués"],a:"manqué",n:"manquer <b>à</b> qqn (to be missed by): se is the indirect object, so no agreement. (<i>Ils se sont manqués à la gare</i> = they failed to meet: manquer qqn, which agrees.)"},
+  {q:"Ils se sont ___ pour gagner la course.",o:["encouragés","encouragé"],a:"encouragés",n:"encourager qqn → se is the direct object → agreement."},
+  {q:"Elles se sont ___ des conseils.",o:["échangé","échangées"],a:"échangé",n:"The direct object <i>des conseils</i> comes after the verb → no agreement."},
+  {q:"Les chiens se sont ___ dans le parc.",o:["attaqués","attaqué"],a:"attaqués",n:"attaquer qqn → agreement."},
+  {q:"Elle s'est ___ dans le miroir.",o:["souri","sourie"],a:"souri",n:"sourire <b>à</b> qqn → no agreement."},
+  {q:"Ils se sont ___ la main.",o:["serré","serrés"],a:"serré",n:"<i>la main</i> = the direct object, placed after the verb → no agreement."},
+  {q:"Elles se sont ___ les dents.",o:["brossé","brossées"],a:"brossé",n:"<i>les dents</i> = the direct object → no agreement."},
+  {q:"Ils se sont ___ hier soir.",o:["téléphoné","téléphonés"],a:"téléphoné",n:"téléphoner <b>à</b> qqn → no agreement."}
+ ]},
+ pp:{type:"fill",title:"Le participe, accordé ou pas ?",instr:"Write the past participle, with agreement if needed. Run the three steps from Le tribunal each time.",items:[
+  {q:"Marie et Paul se sont ___ à Lausanne."+mini("rencontrer"),a:["rencontrés"],n:"rencontrer qqn → agreement."},
+  {q:"Elles se sont ___ pendant dix ans."+mini("écrire"),a:["écrit"],n:"écrire <b>à</b> qqn → no agreement."},
+  {q:"Les lettres qu'elles se sont ___ sont magnifiques."+mini("écrire"),a:["écrites"],n:"Direct object <i>que</i> (= les lettres) placed before → agreement."},
+  {q:"Elle s'est ___ les cheveux."+mini("laver"),a:["lavé"],n:"<i>les cheveux</i> comes after → no agreement."},
+  {q:"Elle s'est ___ avant de sortir."+mini("laver"),a:["lavée"]},
+  {q:"Ils se sont ___ tout de suite."+mini("plaire"),a:["plu"],n:"se plaire is always invariable (plaire à)."},
+  {q:"Elle s'est ___ compte de son erreur."+mini("rendre"),a:["rendu"],n:"<i>compte</i> is the direct object."},
+  {q:"Elle s'est ___ au bureau 3C."+mini("rendre"),a:["rendue"]},
+  {q:"Anna et moi, nous nous sommes ___ pourquoi."+mini("demander"),a:["demandé"],n:"demander à soi → no agreement."},
+  {q:"Elles se sont ___ de la bagarre."+mini("souvenir"),a:["souvenues"],n:"se souvenir only exists with se → agrees with the subject."},
+  {q:"Ma grand-mère s'est ___ le nez."+mini("casser"),a:["cassé"],n:"<i>le nez</i> comes after → no agreement."},
+  {q:"Les deux ministres se sont ___ à ce poste."+mini("succéder"),a:["succédé"],n:"succéder <b>à</b> → no agreement."},
+  {q:"Elle s'est ___ de train."+mini("tromper"),a:["trompée"]},
+  {q:"Ils se sont ___ au revoir."+mini("dire"),a:["dit"],n:"dire au revoir <b>à</b> qqn."}
+ ]},
+ tribunal:{type:"stream",title:"⚖️ Le tribunal : accordé ou acquitté ?",instr:"Each participle stands trial. Does it take agreement?",buckets:["Accord","Pas d'accord"],items:[
+  {t:"Ils se sont <b>salu…</b>",s:"saluer",b:0,n:"saluer qqn → salués."},
+  {t:"Nous nous sommes <b>embrass…</b>",s:"embrasser",b:0,n:"embrasser qqn → embrassés."},
+  {t:"Elles se sont <b>parl…</b>",s:"parler",b:1,n:"parler à qqn → parlé."},
+  {t:"Ils se sont <b>souri…</b>",s:"sourire",b:1,n:"sourire à → souri."},
+  {t:"Mes parents se sont <b>téléphon…</b>",s:"téléphoner",b:1,n:"téléphoner à → téléphoné."},
+  {t:"Elles se sont <b>v…</b>",s:"voir",b:0,n:"voir qqn → vues."},
+  {t:"Elle s'est <b>battu…</b>",s:"se battre",b:0,n:"agrees with the subject → battue."},
+  {t:"Ils se sont <b>manqu…</b> (ils se manquent)",s:"manquer à",b:1,n:"manquer à qqn → manqué."},
+  {t:"Ils se sont <b>encourag…</b>",s:"encourager",b:0,n:"encouragés."},
+  {t:"Elles se sont <b>échang…</b> des conseils",s:"échanger",b:1,n:"des conseils comes after → échangé."},
+  {t:"Ils se sont <b>serr…</b> la main",s:"serrer",b:1,n:"la main comes after → serré."},
+  {t:"Elle s'est <b>lav…</b>",s:"laver",b:0,n:"lavée."},
+  {t:"Elle s'est <b>lav…</b> les mains",s:"laver",b:1,n:"les mains comes after → lavé."},
+  {t:"Elle s'est <b>rendu…</b> compte",s:"se rendre compte",b:1,n:"compte = the direct object → rendu."},
+  {t:"Elle s'est <b>rendu…</b> à Genève",s:"se rendre",b:0,n:"rendue."},
+  {t:"Ils se sont <b>plu…</b>",s:"se plaire",b:1,n:"plaire à → plu, always."},
+  {t:"Elles se sont <b>souven…</b>",s:"se souvenir",b:0,n:"only exists with se → souvenues."},
+  {t:"Elle s'est <b>demand…</b> pourquoi",s:"se demander",b:1,n:"demander à soi → demandé."},
+  {t:"Elle s'est <b>tromp…</b> de salle",s:"se tromper",b:0,n:"trompée."},
+  {t:"Ils se sont <b>écri…</b>",s:"s'écrire",b:1,n:"écrire à → écrit."},
+  {t:"Les lettres qu'ils se sont <b>écri…</b>",s:"s'écrire",b:0,n:"que = les lettres, placed before → écrites."},
+  {t:"Elle s'est <b>cass…</b> le bras",s:"se casser",b:1,n:"le bras comes after → cassé."},
+  {t:"Ils se sont <b>ment…</b>",s:"se mentir",b:1,n:"mentir à → menti."},
+  {t:"Elles se sont <b>aim…</b>",s:"s'aimer",b:0,n:"aimées."},
+  {t:"Ils se sont <b>ressembl…</b>",s:"se ressembler",b:1,n:"ressembler à → ressemblé."},
+  {t:"Elle s'est <b>évanou…</b>",s:"s'évanouir",b:0,n:"only exists with se → évanouie."},
+  {t:"Elles se sont <b>dit…</b> bonjour",s:"se dire",b:1,n:"dire à → dit."},
+  {t:"Elles se sont <b>quitt…</b>",s:"se quitter",b:0,n:"quitter qqn → quittées."}
+ ]},
+ avecSans:{type:"stream",title:"Avec ou sans se ?",instr:"Here's the meaning in English. Does the French verb need <i>se</i>?",buckets:["sans se","avec se"],items:[
+  {t:"to wait for the bus",s:"attendre",b:0},{t:"to expect bad news",s:"attendre",b:1,n:"s'attendre à de mauvaises nouvelles."},
+  {t:"to realise (that…)",s:"apercevoir",b:1,n:"s'apercevoir que."},{t:"to glimpse a fox",s:"apercevoir",b:0},
+  {t:"to use a tool",s:"servir",b:1,n:"se servir d'un outil."},{t:"to serve the soup",s:"servir",b:0},
+  {t:"to go to the office (formal)",s:"rendre",b:1,n:"se rendre au bureau."},{t:"to give back the keys",s:"rendre",b:0},
+  {t:"to get along with someone",s:"entendre",b:1},{t:"to hear a noise",s:"entendre",b:0},
+  {t:"to remember a code",s:"rappeler",b:1,n:"se rappeler le code."},{t:"to call someone back",s:"rappeler",b:0},
+  {t:"to be wrong",s:"tromper",b:1},{t:"to cheat on one's partner",s:"tromper",b:0},
+  {t:"to wonder",s:"demander",b:1},{t:"to ask a question",s:"demander",b:0},
+  {t:"to complain",s:"plaindre",b:1},{t:"to pity someone",s:"plaindre",b:0},
+  {t:"to happen",s:"passer",b:1},{t:"to spend a weekend",s:"passer",b:0},
+  {t:"to panic",s:"affoler",b:1},{t:"to be crazy about chocolate",s:"raffoler",b:0,n:"raffoler de: never with se!"},
+  {t:"it's about (a film)",s:"agir",b:1,n:"il s'agit de."},{t:"to act quickly",s:"agir",b:0},
+  {t:"to look after one's hair",s:"entretenir",b:0},{t:"to confer (jurors)",s:"entretenir",b:1},
+  {t:"to feel tired",s:"sentir",b:1,n:"se sentir fatigué."},{t:"to smell lavender",s:"sentir",b:0},
+  {t:"to be bored",s:"ennuyer",b:1},{t:"to bother someone",s:"ennuyer",b:0},
+  {t:"to suspect",s:"douter",b:1,n:"se douter de / que."},{t:"to doubt",s:"douter",b:0},
+  {t:"to start (doing)",s:"mettre",b:1,n:"se mettre à."},{t:"to worry",s:"faire",b:1,n:"s'en faire."}
+ ]},
+ paires:{type:"match",title:"Les paires",instr:"Match each French verb to its meaning. Watch the pairs carefully.",per:6,pairs:[
+  ["attendre","to wait"],["s'attendre à","to expect"],["apercevoir","to glimpse"],["s'apercevoir de","to realise"],
+  ["douter de","to doubt"],["se douter de","to suspect"],["servir","to serve"],["se servir de","to use"],
+  ["plaindre","to pity"],["se plaindre","to complain"],["entretenir","to maintain"],["s'entretenir","to confer"],
+  ["rendre","to give back"],["se rendre","to go to"],["tromper","to cheat on"],["se tromper","to be wrong"],
+  ["passer","to spend (time)"],["se passer de","to do without"],["mettre","to put"],["se mettre à","to start"],
+  ["demander","to ask"],["se demander","to wonder"],["affoler","to frighten"],["s'affoler","to panic"]
+ ]},
+ oral:{type:"speak",title:"Situations",instr:"Say it out loud, then compare.",items:[
+  {p:"Vous entrez dans la mauvaise salle de réunion. Excusez-vous.",m:"Oh pardon, je me suis trompé de salle !",t:"se tromper de + noun with no article."},
+  {p:"Un collègue demande comment vous allez à Genève demain.",m:"Je m'y rends en train, c'est plus simple.",t:"se rendre à → s'y rendre."},
+  {p:"Dites que vous ne vous attendiez pas à cette réaction du client.",m:"Honnêtement, je ne m'attendais pas à une telle réaction.",t:"s'attendre à."},
+  {p:"Dites que vous vous entendez bien avec votre équipe.",m:"Je m'entends très bien avec mon équipe.",t:""},
+  {p:"Racontez que vous vous êtes rendu compte d'une erreur dans le budget.",m:"Je me suis rendu compte qu'il y avait une erreur dans le budget.",t:"rendu: never any agreement here."},
+  {p:"Demandez à votre ado de quoi parle le film.",m:"Il s'agit de quoi, ce film ?",t:"Formal: De quoi s'agit-il ?"},
+  {p:"Avouez que vous ne pouvez pas vous passer de café le matin.",m:"Je ne peux pas me passer de café le matin.",t:"se passer de."},
+  {p:"Rassurez un collègue qui panique avant sa présentation.",m:"Ne t'affole pas, tout va bien se passer.",t:"s'affoler / se passer."},
+  {p:"Racontez que vos enfants se sont disputés, puis réconciliés.",m:"Ils se sont disputés, puis ils se sont réconciliés.",t:"Both agree with the subject."},
+  {p:"Dites que vous vous demandez si le projet sera prêt à temps.",m:"Je me demande si le projet sera prêt à temps.",t:"se demander si…"},
+  {p:"Expliquez que vous vous êtes mis à la course à pied cet automne.",m:"Je me suis mis à la course à pied cet automne.",t:"se mettre à."},
+  {p:"Résumez la réunion : les deux directeurs se sont parlé et se sont mis d'accord.",m:"Les deux directeurs se sont parlé, et ils se sont mis d'accord.",t:"parlé: no agreement (parler à). mis d'accord: agrees with the subject."}
+ ]}
+});
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Salon · French practice · Pelykh</title>
-<meta name="description" content="Le Salon: interactive French practice from the Pelykh family. The subjunctive, pronouns, verbs for work and cooking, and everyday idioms, with lines to say out loud.">
+<meta name="description" content="Le Salon: interactive French practice from the Pelykh family. The subjunctive, pronouns, pronominal verbs, questions, time expressions, verbs for work and cooking, and everyday idioms, with lines to say out loud.">
 <meta name="theme-color" content="#1d2b4f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,6 +97,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .due.zero{color:var(--green);background:var(--green-soft)}
 .src{font-size:12px;color:var(--muted)}
 
+/* unit banner */
+.unit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;background:var(--ink);color:var(--cream);text-decoration:none;border-radius:20px;padding:20px 22px;margin-bottom:18px;position:relative;overflow:hidden;transition:transform .18s}
+.unit:hover{transform:translateY(-3px)}
+.unit::after{content:"45";position:absolute;right:120px;bottom:-40px;font:italic 800 150px/1 var(--display);color:rgba(255,248,236,.07);pointer-events:none}
+.u-tag{grid-column:1;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+.u-t{grid-column:1;font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.05}
+.u-d{grid-column:1;color:#d4dbec;max-width:70ch;font-size:16px}
+.u-go{grid-column:2;grid-row:1/4;background:var(--gold);color:var(--ink);font-weight:800;border-radius:999px;padding:12px 18px;white-space:nowrap;position:relative;z-index:1}
+@media (max-width:640px){.unit{grid-template-columns:1fr}.u-go{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+
 /* ---------- how ---------- */
 .how{margin:clamp(56px,8vw,96px) 0 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px)}
 .how h2{font-size:clamp(34px,5vw,54px);font-weight:800}
@@ -177,7 +187,14 @@ footer .reset{background:none;border:0;color:var(--cream);opacity:.6;text-decora
       <button class="chip" type="button" data-f="grammaire" aria-pressed="false">Grammaire</button>
       <button class="chip" type="button" data-f="vocabulaire" aria-pressed="false">Vocabulaire</button>
       <button class="chip" type="button" data-f="expressions" aria-pressed="false">Expressions</button>
+      <button class="chip" type="button" data-f="e45" aria-pressed="false">Échange 45</button>
     </div>
+    <a class="unit" href="/french/echange-45/">
+      <span class="u-tag">Nouveau · Échange 45</span>
+      <span class="u-t">Le salon des nuances</span>
+      <span class="u-d" lang="en">Seven lessons: <i>se</i> or not, asking questions, time expressions, noun suffixes, the senses, weather and animals, argot and politics. Start with the 12-question warm-up: it tells you where to begin.</span>
+      <span class="u-go">L'échauffement →</span>
+    </a>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -228,7 +245,35 @@ var MODULES=[
   {slug:"expressions-fruitees",href:"/french/expressions-fruitees/",cat:"expressions",type:"Expressions · Idiomes",title:"Expressions fruitées",
    desc:"30 fruit and vegetable idioms, from avoir la pêche to raconter des salades, sorted by theme and practised in context.",
    feat:["Glossaire","Situations","Phrases à trous","À l'oral"],big:"pêche",c1:"#f6e7f3",c2:"#a3417f",
-   src:"Cours de français",store:"expressions-fruitees-v1",kind:"weak"}
+   src:"Cours de français",store:"expressions-fruitees-v1",kind:"weak"},
+  {slug:"echange-45-se-ou-pas-se",href:"/french/echange-45/se-ou-pas-se/",cat:"grammaire",unit:"e45",type:"Grammaire · Échange 45",title:"Se ou pas se ?",
+   desc:"30 verbs whose meaning changes with se (rendre / se rendre…) and the trial of past participle agreement.",
+   feat:["30 paires","Le tribunal de l'accord","Défi 60 s","Mode trajet"],big:"se",c1:"#f5e8f6",c2:"#8a3f8f",
+   src:"Échange 45 · Leçon 1",store:"e45-se-ou-pas-se",kind:"weak"},
+  {slug:"echange-45-questions",href:"/french/echange-45/questions/",cat:"grammaire",unit:"e45",type:"Grammaire · Échange 45",title:"Pardon ?",
+   desc:"Questions with est-ce que, the preposition in front (à quoi, de qui…) and lequel, auquel, duquel.",
+   feat:["Qui / que / quoi","Lequel","J'ai mal entendu","3 registres"],big:"?",c1:"#e7eefc",c2:"#2f5fc4",
+   src:"Échange 45 · Leçon 2",store:"e45-questions",kind:"weak"},
+  {slug:"echange-45-le-temps-qui-passe",href:"/french/echange-45/le-temps-qui-passe/",cat:"grammaire",unit:"e45",type:"Grammaire · Échange 45",title:"Le temps qui passe",
+   desc:"Pendant, depuis, pour, en, dans, d'ici, au bout de… twelve time expressions, each with its own animated timeline.",
+   feat:["Frises animées","for / in","Depuis = ça fait…","Votre frise à l'oral"],big:"⏳",c1:"#e0f3f2",c2:"#1f8a8a",
+   src:"Échange 45 · Leçon 3",store:"e45-le-temps-qui-passe",kind:"weak"},
+  {slug:"echange-45-fabrique-a-noms",href:"/french/echange-45/fabrique-a-noms/",cat:"vocabulaire",unit:"e45",type:"Vocabulaire · Échange 45",title:"La fabrique à noms",
+   desc:"Adjective → noun with -ise, -ie, -rie, -itude, -isme and -eur. Gender, son/sa, and the hidden agreement.",
+   feat:["6 suffixes","Le ou la ?","Son ou sa ?","Portraits"],big:"-ité",c1:"#fdf1dc",c2:"#c97a14",
+   src:"Échange 45 · Leçon 4",store:"e45-fabrique-a-noms",kind:"weak"},
+  {slug:"echange-45-sens-et-corps",href:"/french/echange-45/sens-et-corps/",cat:"expressions",unit:"e45",type:"Expressions · Échange 45",title:"Les cinq sens et le corps",
+   desc:"Senses, organs, passive vs active verbs (voir / regarder), plus 28 nose and hand idioms.",
+   feat:["Carte du visage","Passif / actif","Nez et mains","5 sens à l'oral"],big:"nez",c1:"#fbe9e6",c2:"#c8433a",
+   src:"Échange 45 · Leçon 5",store:"e45-sens-et-corps",kind:"weak"},
+  {slug:"echange-45-meteo-betes-fleurs",href:"/french/echange-45/meteo-betes-fleurs/",cat:"expressions",unit:"e45",type:"Expressions · Échange 45",title:"Météo, bêtes et fleurs",
+   desc:"From la bruine to le déluge, idioms about animals and the weather, the language of flowers and the coast.",
+   feat:["Échelles d'intensité","Animaux","Fleurs","Vrai ou faux"],big:"pluie",c1:"#e2f2e9",c2:"#2d8059",
+   src:"Échange 45 · Leçon 6",store:"e45-meteo-betes-fleurs",kind:"weak"},
+  {slug:"echange-45-bistrot-et-coulisses",href:"/french/echange-45/bistrot-et-coulisses/",cat:"vocabulaire",unit:"e45",type:"Vocabulaire · Échange 45",title:"Du bistrot aux coulisses",
+   desc:"Bistrot argot (piger, la trouille, la magouille) and the vocabulary of political scandal, with a made-up newspaper article.",
+   feat:["Échelle des registres","Le journal","Maire / mer / mère","Réunion ou bistrot ?"],big:"argot",c1:"#f1ece2",c2:"#5b3b2a",
+   src:"Échange 45 · Leçon 7",store:"e45-bistrot-et-coulisses",kind:"weak"}
 ];
 
 var MOTS=[
@@ -259,7 +304,23 @@ var MOTS=[
   ["émincer","to slice thinly","Émincez les oignons.","verbes-de-cuisine"],
   ["hacher","to chop finely, to mince","Hachez le persil.","verbes-de-cuisine"],
   ["saupoudrer","to sprinkle, to dust","Saupoudrez de sucre glace.","verbes-de-cuisine"],
-  ["laisser mijoter","to let simmer","Laissez mijoter vingt minutes.","verbes-de-cuisine"]
+  ["laisser mijoter","to let simmer","Laissez mijoter vingt minutes.","verbes-de-cuisine"],
+  ["s'attendre à","to expect","Je ne m'attendais pas à ça !","echange-45-se-ou-pas-se"],
+  ["se rendre compte","to realise","Elle s'est rendu compte de son erreur.","echange-45-se-ou-pas-se"],
+  ["s'entendre comme chat et chien","to fight all the time","Mes enfants s'entendent comme chat et chien.","echange-45-se-ou-pas-se"],
+  ["de quoi est-ce que tu parles ?","what are you talking about?","De quoi est-ce que tu parles ? Je n'ai rien suivi.","echange-45-questions"],
+  ["auquel ?","which one? (à + lequel)","Tu as parlé à un client ? Auquel ?","echange-45-questions"],
+  ["d'ici la fin de l'année","by the end of the year","D'ici la fin de l'année, je présente mon projet en français.","echange-45-le-temps-qui-passe"],
+  ["ça fait trois ans que…","it's been three years since… / for three years","Ça fait trois ans que j'habite à Lausanne.","echange-45-le-temps-qui-passe"],
+  ["l'étourderie","absent-mindedness; a careless slip","Encore une étourderie : j'ai oublié mes clés !","echange-45-fabrique-a-noms"],
+  ["à vue de nez","at a rough guess","À vue de nez, il y a deux cents personnes.","echange-45-sens-et-corps"],
+  ["donner un coup de main","to give a hand","Tu peux me donner un coup de main samedi ?","echange-45-sens-et-corps"],
+  ["les doigts dans le nez","with ease, hands down","Il a réussi les doigts dans le nez.","echange-45-sens-et-corps"],
+  ["il pleut des cordes","it's pouring","Prends un parapluie, il pleut des cordes.","echange-45-meteo-betes-fleurs"],
+  ["la bise","the cold north wind (and a cheek kiss!)","La bise souffle sur le Léman.","echange-45-meteo-betes-fleurs"],
+  ["poser un lapin","to stand someone up","Il m'a posé un lapin hier soir.","echange-45-meteo-betes-fleurs"],
+  ["piger","to get it (fam.)","T'as pigé ?","echange-45-bistrot-et-coulisses"],
+  ["c'est louche","that's fishy","Ce contrat, c'est louche.","echange-45-bistrot-et-coulisses"]
 ];
 
 function ls(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -307,7 +368,7 @@ for(var i=0;i<7;i++){
 var grid=document.getElementById("grid"), total=0;
 MODULES.forEach(function(m){
   var due=dueOf(m); if(due) total+=due; m.due=due;
-  var a=document.createElement("a"); a.className="card"; a.href=m.href; a.dataset.cat=m.cat;
+  var a=document.createElement("a"); a.className="card"; a.href=m.href; a.dataset.cat=m.cat; if(m.unit) a.dataset.unit=m.unit;
   a.style.setProperty("--c1",m.c1); a.style.setProperty("--c2",m.c2);
   var badge = due===null ? "" : '<span class="due'+(due?'':' zero')+'">'+(due? due+" à revoir" : "À jour")+'</span>';
   a.innerHTML='<div class="band"><span class="big" aria-hidden="true">'+m.big+'</span><span class="type">'+m.type+'</span></div>'+
@@ -332,7 +393,7 @@ var chips=document.querySelectorAll("#filters .chip");
 chips.forEach(function(c){ c.addEventListener("click",function(){
   chips.forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false")});
   var f=c.dataset.f;
-  grid.querySelectorAll(".card").forEach(function(card){ card.hidden = !(f==="all"||card.dataset.cat===f); });
+  grid.querySelectorAll(".card").forEach(function(card){ card.hidden = !(f==="all"||card.dataset.cat===f||card.dataset.unit===f); });
 });});
 
 /* mot du jour */

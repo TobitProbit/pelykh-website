@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Météo, bêtes et fleurs · Échange 45 · Le Salon</title>
+<meta name="description" content="Weather intensity scales and idioms, animal idioms, the language of flowers and the coast. Échange 45, lesson 6.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/echange-45/kit.css">
+<script src="/french/salon.js" defer></script>
+<style>
+.scale{margin:14px 0 18px}
+.scale .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.scale .lab b{font-family:var(--display);font-size:20px}
+.strip{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.strip > div{flex:1;padding:10px 8px;text-align:center;font-weight:700;font-size:15px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:center}
+.strip small{font-weight:400;font-size:12px;opacity:.85}
+.idiom-row td:first-child{font-family:var(--display);font-weight:700}
+.flower{display:flex;gap:12px;align-items:center}
+.flower .em{font-size:34px;line-height:1}
+@media (max-width:640px){.strip{flex-direction:column}.strip > div{flex-direction:row;justify-content:space-between;text-align:left}}
+</style>
+</head>
+<body data-store="e45-meteo-betes-fleurs" data-slug="meteo-betes-fleurs">
+
+<header class="hdr" data-big="🌦">
+  <div class="in">
+    <div class="crumbs"><span><a href="/french/">Le Salon</a> / <a href="/french/echange-45/">Échange 45</a></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Leçon 6 · il pleut des cordes, et alors ?</p>
+    <h1>Météo, bêtes <em>et fleurs</em></h1>
+    <p class="lede" lang="en">Talking about the weather is the most socially useful skill there is. Add the shades of intensity (<i>la bruine</i> isn't <i>le déluge</i>), the images the French draw from animals and flowers, and a trip to the seaside.</p>
+    <nav class="tabs" aria-label="Sections de la leçon">
+      <a href="#meteo">La météo</a>
+      <a href="#betes">Bêtes et fleurs</a>
+      <a href="#cote">La côte</a>
+      <a href="#exercices">Exercices</a>
+      <a href="#defis">Défis</a>
+      <a href="#parler">Parler</a>
+      <a href="#revision">Révision <span class="badge" data-review-badge hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view" id="meteo">
+  <h2>Le thermomètre des mots</h2>
+  <p class="lead" lang="en">Each line runs from weak to strong. Weather idioms sit at the top end of their scale.</p>
+  <div id="scales"></div>
+
+  <div class="grid g2">
+    <div class="callout red" lang="en"><span class="tip-t">🌬️ Four lookalikes</span>
+      <span class="tts">la brise</span> (breeze) · <span class="tts">la bise</span> (the cold north wind over the Léman, and also a cheek kiss!) · <span class="tts">la brume</span> (mist) · <span class="tts">la bruine</span> (drizzle). In Lausanne: <i>« La bise souffle, couvre-toi ! »</i></div>
+    <div class="callout blue" lang="en"><span class="tip-t">🔍 Grammar check for matching</span>
+      In "Nuances", <i>froid</i> is an adjective, so it pairs with the adjective <i>gelé</i>. <i>La bruine</i> is a noun, so it pairs with the noun <i>la pluie</i>. When you're unsure, match the grammar.</div>
+  </div>
+
+  <h3>Les unités du temps qu'il fait</h3>
+  <div class="card tw"><table>
+    <thead><tr><th>Unité</th><th></th><th lang="en">English</th><th>Au figuré</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tts">une goutte de pluie</span></td><td></td><td>a raindrop</td><td><i>la goutte d'eau qui fait déborder le vase</i> (the last straw)</td></tr>
+      <tr><td><span class="tts">un flocon de neige</span></td><td></td><td>a snowflake</td><td></td></tr>
+      <tr><td><span class="tts">un rayon de soleil</span></td><td></td><td>a ray of sunshine</td><td><i>un rayon d'espoir</i> (a ray of hope)</td></tr>
+      <tr><td><span class="tts">un croissant de lune</span></td><td></td><td>a crescent moon</td><td><i>un rayon de lune</i> also exists (a moonbeam)</td></tr>
+      <tr><td><span class="tts">une rafale de vent</span></td><td></td><td>a gust of wind</td><td><i>une rafale de questions</i></td></tr>
+      <tr><td><span class="tts">un coup de tonnerre</span></td><td></td><td>a thunderclap</td><td><i>un coup de foudre</i> (love at first sight)</td></tr>
+      <tr><td><span class="tts">un grêlon</span></td><td></td><td>a hailstone</td><td></td></tr>
+      <tr><td><span class="tts">une éclaircie</span></td><td></td><td>a sunny spell</td><td></td></tr>
+      <tr><td><span class="tts">une nappe de brouillard</span></td><td></td><td>a patch of fog</td><td></td></tr>
+    </tbody></table></div>
+  <p class="mini" lang="en">Elimination trick: <i>croissant</i> can only go with <i>lune</i>, so <i>rayon</i> has to take <i>soleil</i>. Start with the word that has only one possible partner.</p>
+
+  <h3>Les verbes du ciel</h3>
+  <p><span class="tts">il bruine</span> · <span class="tts">il pleut</span> · <span class="tts">il vente</span> · <span class="tts">il gèle</span> · <span class="tts">il grêle</span> · <span class="tts">il neige</span> · <span class="tts">il fait du brouillard</span> · <span class="tts">il fait un temps de chien</span></p>
+
+  <h3>Les images (expressions)</h3>
+  <div class="card tw"><table>
+    <thead><tr><th>Expression</th><th lang="en">Meaning</th><th>Registre</th></tr></thead>
+    <tbody class="idiom-row">
+      <tr><td class="tts">Il fait chaud comme dans un four</td><td>it's boiling</td><td><span class="pill fam">familier</span></td></tr>
+      <tr><td class="tts">Il pleut des cordes</td><td>it's pouring</td><td><span class="pill neu">neutre</span></td></tr>
+      <tr><td class="tts">Il fait un froid de canard</td><td>it's freezing</td><td><span class="pill fam">familier</span></td></tr>
+      <tr><td class="tts">Il fait un temps de cochon</td><td>the weather's awful</td><td><span class="pill fam">familier</span></td></tr>
+      <tr><td>Il pleut comme vache qui pisse</td><td>it's bucketing down</td><td><span class="pill vul">vulgaire</span> <span class="mini">friends only</span></td></tr>
+      <tr><td class="tts">Il y a un vent à décorner les bœufs</td><td>a gale</td><td><span class="pill fam">familier</span></td></tr>
+      <tr><td class="tts">Il gèle à pierre fendre</td><td>it's freezing hard</td><td><span class="pill neu">littéraire</span></td></tr>
+      <tr><td class="tts">Un soleil de plomb</td><td>a blazing sun</td><td><span class="pill neu">neutre</span></td></tr>
+      <tr><td class="tts">Ça caille !</td><td>it's freezing!</td><td><span class="pill fam">familier</span></td></tr>
+    </tbody></table></div>
+  <div class="callout plum" lang="en"><span class="tip-t">Watch which animal each language uses</span><span class="bridge"><i>un temps de cochon / de chien</i> = <b>pogoda pod psem</b> (Polish uses the dog too) · <i>un froid de canard</i>: French uses a duck where Ukrainian says <b>собачий холод</b> (a dog) · <i>il pleut des cordes</i> = <b>leje jak z cebra / ллє як з відра</b></span></div>
+</section>
+
+<section class="view" id="betes">
+  <h2>Le langage des animaux</h2>
+  <div class="card tw"><table>
+    <thead><tr><th>Expression</th><th lang="en">Meaning</th><th>Thème</th></tr></thead>
+    <tbody class="idiom-row" id="animaux"></tbody></table></div>
+  <div class="callout plum" lang="en"><span class="tip-t">Same picture in all three languages</span><span class="bridge"><i>une faim de loup</i> = <b>wilczy apetyt / вовчий апетит</b> · <i>des larmes de crocodile</i> = <b>krokodyle łzy / крокодилячі сльози</b> · <i>la poule aux œufs d'or</i> = <b>kura znosząca złote jaja / курка, що несе золоті яйця</b> · <i>une mémoire d'éléphant</i> = <b>pamięć słonia / пам'ять як у слона</b></span></div>
+
+  <h2 style="margin-top:1.2em">Le langage des fleurs 💐</h2>
+  <div class="grid g3" id="fleurs"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="callout" lang="en"><span class="tip-t">🌼 1 May</span> In France people give <i>un brin de muguet</i> for luck (<i>un porte-bonheur</i>), and anyone can sell it on the street that day without a licence.</div>
+    <div class="callout red" lang="en"><span class="tip-t">⚠️ Etiquette</span> <b>Les chrysanthèmes</b> = funeral flowers in France and Belgium (Toussaint). Never bring them to a dinner! It's also traditional to give an odd number of flowers.</div>
+  </div>
+  <h3>Expressions fleuries</h3>
+  <p><span class="tts">se reposer sur ses lauriers</span> (to rest on one's laurels) · <span class="tts">voir la vie en rose</span> · <span class="tts">il n'y a pas de rose sans épines</span> · <span class="tts">envoyer quelqu'un sur les roses</span> (to send someone packing) · <span class="tts">être fleur bleue</span> (to be sentimental)</p>
+  <p class="mini">Vocabulaire : un bouquet, une gerbe, un pétale, une tige, une épine, un bourgeon, fleurir, éclore, <b>se faner</b> (to wilt), a <i>se</i> verb that belongs in lesson 1.</p>
+</section>
+
+<section class="view" id="cote">
+  <h2>Au bord de la mer</h2>
+  <p class="lead" lang="en">From the course's "Alors ?" exercise: <i>la crique</i>, <i>la falaise</i>, <i>raffoler</i>, plus the vocabulary for describing a holiday on the coast.</p>
+  <div class="grid g2">
+    <div class="card"><h4 style="margin-top:0">Le littoral</h4><p><span class="tts">la côte</span>, le littoral, la plage, <span class="tts">la baie</span>, le golfe, la presqu'île, la dune, le rocher, <span class="tts">le phare</span></p>
+      <p><b class="tts">la falaise</b> (cliff): <i>les falaises d'Étretat</i>, in Normandy</p></div>
+    <div class="card"><h4 style="margin-top:0">Les petits coins</h4><p><b class="tts">la crique</b> = a small cove · <b class="tts">la calanque</b> = a steep rocky inlet on the Mediterranean (near Marseille, where the <i>bouillabaisse</i> from lesson 2 comes from)</p></div>
+    <div class="card"><h4 style="margin-top:0">La mer</h4><p>les vagues, <span class="tts">la marée haute</span>, <span class="tts">la marée basse</span>, l'écume (foam), le large (open sea)</p></div>
+    <div class="card"><h4 style="margin-top:0">Les crustacés 🦞</h4><p><span class="tts">le crabe</span>, <span class="tts">la crevette</span>, <span class="tts">le homard</span>, <span class="tts">la langouste</span> · <i>une croisière</i> = a cruise (not a cross!)</p></div>
+  </div>
+  <div class="callout red" lang="en"><span class="tip-t">🪤 <i>raffoler de</i> ≠ <i>s'affoler</i></span> <i>Je <b>raffole</b> des fruits de mer</i> (I'm crazy about them; NOT a <i>se</i> verb) · <i>Ne <b>t'affole</b> pas !</i> (don't panic). One sound apart, opposite moods.</div>
+</section>
+
+<section class="view" id="exercices">
+  <h2>Exercices</h2>
+  <div data-set="nuances"></div>
+  <div data-set="unites"></div>
+  <div data-set="images"></div>
+  <div data-set="animauxCours"></div>
+  <div data-set="fleursCours"></div>
+  <div data-set="alors"></div>
+  <div data-set="echelles"></div>
+  <div data-set="trous"></div>
+  <div data-set="oreille"></div>
+</section>
+
+<section class="view" id="defis">
+  <h2>Défis</h2>
+  <div data-set="vraiFaux"></div>
+  <div data-set="registre"></div>
+  <div data-set="cartesBetes"></div>
+</section>
+
+<section class="view" id="parler">
+  <h2>Parler</h2>
+  <p class="lead" lang="en">Small talk is a serious skill. Each answer should include at least one word from a scale or one idiom.</p>
+  <div data-set="oral"></div>
+</section>
+
+<section class="view" id="revision">
+  <h2>Révision</h2>
+  <div data-review></div>
+</section>
+</main>
+
+<script src="/french/echange-45/kit.js"></script>
+<script>
+(function(){
+var SC=[
+ {n:"🌧️ La pluie",c:["#dbe7f7","#b6cdef","#8eb0e5","#5e8bd6","#3567c0","#1d3f87"],w:[["la bruine","drizzle"],["le crachin","fine rain"],["l'averse","shower"],["la pluie","rain"],["la pluie battante","driving rain"],["le déluge","downpour"]]},
+ {n:"💨 Le vent",c:["#e0f3f2","#bfe5e2","#8fd1cc","#5bb7b0","#2f948c","#16615c"],w:[["la brise","breeze"],["le vent","wind"],["la rafale","gust"],["la bourrasque","squall"],["la tempête","storm"],["l'ouragan","hurricane"]]},
+ {n:"🌫️ La visibilité",c:["#eeeeee","#c9c9cf"],w:[["la brume","mist (> 1 km)"],["le brouillard","fog (< 1 km)"]]},
+ {n:"🥶 Le froid",c:["#e3eefb","#bcd5f4","#8bb6ea","#4f86d4"],w:[["frais","cool"],["froid","cold"],["glacial","icy"],["gelé","frozen"]]},
+ {n:"🔥 La chaleur",c:["#fff1d6","#ffd99a","#ffbb5c","#f28a2e","#d9481f"],w:[["tiède","lukewarm"],["doux","mild"],["chaud","hot"],["brûlant","scorching"],["caniculaire","heatwave-hot"]]}
+];
+document.getElementById("scales").innerHTML=SC.map(function(s){
+  return '<div class="scale"><div class="lab"><b>'+s.n+'</b><span class="mini">faible → fort</span></div><div class="strip">'+
+   s.w.map(function(w,i){var dark=i>=s.c.length/2&&s.c.length>3;return '<div style="background:'+s.c[i]+';color:'+(dark?"#fff":"#1d2b4f")+'"><span class="tts">'+w[0]+'</span><small lang="en">'+w[1]+'</small></div>';}).join("")+'</div></div>';
+}).join("");
+
+var ANI=[
+ ["donner sa langue au chat","to give up guessing","conversation"],["passer du coq à l'âne","to jump from topic to topic","conversation"],
+ ["une faim de loup","ravenous hunger","corps"],["aller à pas de loup","to tiptoe, creep","mouvement"],
+ ["une fièvre de cheval","a raging fever","corps"],["des larmes de crocodile","fake tears","caractère"],
+ ["la poule aux œufs d'or","the golden goose","argent"],["une langue de vipère","a spiteful gossip","caractère"],
+ ["une mémoire d'éléphant","an elephant's memory","caractère"],["un vent à décorner les bœufs","a gale","météo"],
+ ["un froid de canard","freezing cold","météo"],["un temps de cochon","awful weather","météo"],
+ ["poser un lapin","to stand someone up","bonus"],["avoir un chat dans la gorge","to have a frog in one's throat","bonus"],
+ ["avoir d'autres chats à fouetter","to have bigger fish to fry","bonus"],["revenons à nos moutons","back to the point","bonus"],
+ ["quand les poules auront des dents","when pigs fly","bonus"],["têtu comme une mule","stubborn as a mule","bonus"]
+];
+document.getElementById("animaux").innerHTML=ANI.map(function(a){return '<tr><td><span class="tts">'+a[0]+'</span></td><td lang="en">'+a[1]+'</td><td><span class="pill">'+a[2]+'</span></td></tr>';}).join("");
+
+var FL=[["🌿","le laurier","la gloire","лавр"],["🌹","la rose rouge","l'amour","червона троянда"],["🫒","l'olivier","la paix","олива"],["💜","la lavande","la discrétion","лаванда"],["🤍","le lis / le lys","la pureté","лілія"],["🔔","le muguet","le bonheur","конвалія"],["🟣","la violette","la modestie","фіалка"],["🏵️","le chrysanthème","le deuil (funérailles)","хризантема"]];
+document.getElementById("fleurs").innerHTML=FL.map(function(f){return '<div class="card flower" style="margin:0"><span class="em" aria-hidden="true">'+f[0]+'</span><div><div class="fr"><span class="tts">'+f[1]+'</span></div><div>→ <b>'+f[2]+'</b></div><div class="mini">🇺🇦 '+f[3]+'</div></div></div>';}).join("");
+
+Kit.mount({
+ nuances:{type:"match",src:"Cours · Échange 45",title:"Nuances",instr:"Pair each word with its stronger version.",per:5,pairs:[["la bruine","la pluie"],["la brume","le brouillard"],["la brise","le vent"],["la tempête","l'ouragan"],["froid","gelé"]]},
+ unites:{type:"match",src:"Cours · Échange 45",title:"Le temps",instr:"« Une goutte de… »: find each unit's partner.",per:5,pairs:[["une goutte","de pluie"],["un flocon","de neige"],["un rayon","de soleil"],["un croissant","de lune"],["une rafale","de vent"]]},
+ images:{type:"match",src:"Cours · Échange 45",title:"Images",instr:"Complete the weather idioms.",per:6,pairs:[["Il fait chaud","comme dans un four"],["Il pleut des","cordes"],["Il fait un froid","de canard"],["Il fait un temps","de cochon"],["Il pleut","comme vache qui pisse","vulgar!"],["Il y a un vent","à décorner les bœufs"]]},
+ animauxCours:{type:"match",src:"Cours · Échange 45",title:"Le langage des animaux",instr:"Complete each idiom. There are two « loup » endings: use the grammar to decide.",per:6,pairs:[
+  ["donner sa langue","au chat"],["passer du coq","à l'âne"],["une faim","de loup"],["aller","à pas de loup"],["une fièvre","de cheval"],["des larmes","de crocodile"],
+  ["la poule","aux œufs d'or"],["une langue","de vipère"],["une mémoire","d'éléphant"],["un vent à décorner","les bœufs"],["un froid","de canard"],["un temps","de cochon"]]},
+ fleursCours:{type:"match",src:"Cours · Échange 45",title:"Le langage des fleurs",instr:"What does each flower symbolise?",per:7,pairs:[["le laurier","la gloire"],["la rose rouge","l'amour"],["l'olivier","la paix"],["la lavande","la discrétion"],["le lis","la pureté"],["le muguet","le bonheur"],["la violette","la modestie"]]},
+ alors:{type:"choice",src:"Cours · Échange 45",title:"Alors ?",instr:"Which word matches the English?",items:[
+  {q:"to be crazy about",o:["raffoler","s'affoler"],a:"raffoler",n:"raffoler de. s'affoler = to panic."},
+  {q:"cove",o:["la crique","le crustacé"],a:"la crique",n:"le crustacé = shellfish."},
+  {q:"cliff",o:["la croisière","la falaise"],a:"la falaise",n:"la croisière = a cruise."}
+ ]},
+ echelles:{type:"order",title:"Du plus faible au plus fort",instr:"Tap the words in order of intensity.",items:[
+  {t:"La pluie",seq:["la bruine","l'averse","la pluie battante","le déluge"],lo:"faible",hi:"fort"},
+  {t:"Le vent",seq:["la brise","le vent","la rafale","la tempête","l'ouragan"],lo:"faible",hi:"fort"},
+  {t:"Le froid",seq:["frais","froid","glacial","gelé"],lo:"faible",hi:"fort"},
+  {t:"La chaleur",seq:["tiède","doux","chaud","brûlant","caniculaire"],lo:"faible",hi:"fort"},
+  {t:"Le ciel",seq:["une éclaircie","un nuage","une averse","un orage"],lo:"beau",hi:"mauvais",n:"Order from the best weather to the worst."}
+ ]},
+ trous:{type:"fill",title:"Complétez l'image",instr:"Type the missing word, from memory.",shuffle:true,items:[
+  {q:"Il pleut des ___ !",a:["cordes"]},{q:"Il fait un froid de ___.",a:["canard"]},{q:"J'ai une faim de ___.",a:["loup"]},
+  {q:"Elle a une mémoire d'___.",a:["éléphant"]},{q:"Arrête tes larmes de ___ !",a:["crocodile"]},{q:"Il y a un vent à décorner les ___.",a:["bœufs","boeufs"]},
+  {q:"Il m'a posé un ___ hier soir.",a:["lapin"],n:"poser un lapin = to stand someone up."},{q:"Je donne ma langue au ___ : c'est quoi la réponse ?",a:["chat"]},
+  {q:"Bon, revenons à nos ___.",a:["moutons"]},{q:"Cette entreprise, c'est la poule aux œufs d'___.",a:["or"]},
+  {q:"Ne te repose pas sur tes ___ !",a:["lauriers"]},{q:"Il n'y a pas de rose sans ___.",a:["épines"]}
+ ]},
+ oreille:{type:"choice",title:"👂 Tendez l'oreille",instr:"Press ▶ Écouter, then pick the word you heard. Lookalikes guaranteed.",items:[
+  {audio:"la bruine",q:"la bruine",o:["la bruine","la brume","la brise","la bise"],a:"la bruine"},
+  {audio:"la bise",q:"la bise",o:["la bise","la brise","la bruine","la brume"],a:"la bise"},
+  {audio:"la brume",q:"la brume",o:["la brume","la bruine","la brise","la bise"],a:"la brume"},
+  {audio:"Je raffole des crevettes.",q:"Je raffole des crevettes.",o:["Je raffole des crevettes.","Je m'affole des crevettes."],a:"Je raffole des crevettes."},
+  {audio:"Ne t'affole pas !",q:"Ne t'affole pas !",o:["Ne t'affole pas !","Ne raffole pas !"],a:"Ne t'affole pas !"},
+  {audio:"une crique",q:"une crique",o:["une crique","un crustacé","une croisière"],a:"une crique"}
+ ]},
+ vraiFaux:{type:"stream",title:"⏱ Vrai ou faux ?",instr:"60 seconds. Weather, animals, flowers, the coast, all mixed together.",buckets:["Vrai","Faux"],items:[
+  {t:"La bise est un vent froid du nord.",b:0},{t:"Le brouillard est plus léger que la brume.",b:1,n:"The opposite: fog is thicker than mist."},
+  {t:"Une rafale est un coup de vent soudain.",b:0},{t:"« Il pleut comme vache qui pisse » se dit en réunion.",b:1,n:"Vulgar! Friends only."},
+  {t:"Les chrysanthèmes sont un cadeau idéal pour un dîner.",b:1,n:"Funeral flowers!"},{t:"Le muguet porte bonheur le 1er mai.",b:0},
+  {t:"Une crique est un petit crustacé.",b:1,n:"A small cove."},{t:"Une langue de vipère dit du mal des autres.",b:0},
+  {t:"Poser un lapin, c'est offrir un animal.",b:1,n:"It means standing someone up."},{t:"Le lis symbolise la pureté.",b:0},
+  {t:"Avoir une mémoire d'éléphant, c'est tout oublier.",b:1},{t:"Un temps de cochon, c'est un temps magnifique.",b:1},
+  {t:"Le crachin est une pluie fine.",b:0},{t:"Les calanques se trouvent près de Marseille.",b:0},
+  {t:"S'affoler, c'est adorer quelque chose.",b:1,n:"s'affoler = to panic. Adorer = raffoler."},{t:"La violette symbolise la modestie.",b:0},
+  {t:"Un flocon est une unité de pluie.",b:1,n:"of snow."},{t:"« Il gèle à pierre fendre » : il fait très froid.",b:0},
+  {t:"Passer du coq à l'âne, c'est changer de sujet sans transition.",b:0},{t:"Une fièvre de cheval est une petite fièvre.",b:1}
+ ]},
+ registre:{type:"stream",title:"🎩 Quel registre ?",instr:"Could you say it in a meeting, with friends, or only between close friends?",buckets:["neutre","familier","vulgaire"],items:[
+  {t:"Il pleut des cordes.",b:0},{t:"Il pleut comme vache qui pisse.",b:2},{t:"Il fait un froid de canard.",b:1},
+  {t:"Ça caille !",b:1},{t:"Il fait un temps de cochon.",b:1},{t:"Un soleil de plomb.",b:0},
+  {t:"Il fait chaud comme dans un four.",b:1},{t:"Une pluie battante.",b:0},{t:"J'ai une faim de loup.",b:1},
+  {t:"Il a une mémoire d'éléphant.",b:0},{t:"Revenons à nos moutons.",b:0,n:"Fine in a meeting, and even useful there!"},{t:"Il m'a posé un lapin.",b:1}
+ ]},
+ cartesBetes:{type:"flash",title:"Cartes : bêtes et fleurs",instr:"Say the meaning before you flip.",cards:ANI.map(function(a){return {f:a[0],b:a[1]};}).concat(FL.map(function(f){return {f:f[1],b:"→ "+f[2]};}))},
+ oral:{type:"speak",title:"Small talk",instr:"At least one word from a scale or one idiom.",gap:10,items:[
+  {p:"Décrivez le temps qu'il fait aujourd'hui à Lausanne.",m:"Ce matin, il y avait de la brume sur le lac, et maintenant la bise souffle : il fait un froid de canard.",t:"brume / bise / froid de canard."},
+  {p:"Un collègue arrive trempé. Commentez.",m:"Eh ben, il pleut des cordes dehors ! Tu veux un café ?",t:""},
+  {p:"Racontez une tempête que vous avez vécue.",m:"Il y avait des rafales énormes, un vrai vent à décorner les bœufs, et on a perdu l'électricité.",t:"rafales → idiom at the top of the scale."},
+  {p:"Vous êtes invité à dîner. Quelles fleurs apportez-vous, et pourquoi pas des chrysanthèmes ?",m:"J'apporte un bouquet de roses, surtout pas des chrysanthèmes : en France, c'est pour les enterrements.",t:""},
+  {p:"Un ami vous pose des questions sans arrêt et change de sujet. Réagissez avec humour.",m:"Attends, tu passes du coq à l'âne ! Revenons à nos moutons.",t:""},
+  {p:"Décrivez un collègue qui dit du mal de tout le monde.",m:"C'est une vraie langue de vipère, il faut se méfier de lui.",t:"se méfier: a se verb!"},
+  {p:"Racontez des vacances au bord de la mer.",m:"On a nagé dans une petite crique au pied des falaises, et le soir je me suis régalé de crevettes : j'en raffole !",t:"crique / falaise / raffoler de."},
+  {p:"Vous ne trouvez pas la réponse à une devinette. Que dites-vous ?",m:"Je donne ma langue au chat. C'est quoi, la réponse ?",t:""}
+ ]}
+});
+})();
+</script>
+</body>
+</html>

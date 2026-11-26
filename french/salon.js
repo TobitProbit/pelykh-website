@@ -1,11 +1,12 @@
 /* Le Salon: shared by every French practice page on pelykh.co.
    Adds a small "back to the Salon" link and records the visit so the hub
-   can show the streak and when each page was last practised. */
+   can show the streak and when each page was last practised.
+   Nested lessons get a joined slug: /french/echange-45/questions/ → "echange-45-questions". */
 (function () {
   var KEY = 'salon-v1';
   var path = location.pathname.replace(/index\.html$/, '');
   var slug = path.indexOf('/french-course') === 0 ? 'piliers'
-    : (path.match(/^\/french\/([^/]+)\/?$/) || [])[1];
+    : ((path.match(/^\/french\/(.+?)\/?$/) || [])[1] || '').replace(/\//g, '-');
   if (!slug) return;
 
   function today() {

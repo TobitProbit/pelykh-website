@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le temps qui passe · Échange 45 · Le Salon</title>
+<meta name="description" content="Pendant, en, pour, il y a, depuis, dans, d'ici, au bout de, jusqu'à, dès, avant, après — on animated timelines. Échange 45, lesson 3.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/echange-45/kit.css">
+<script src="/french/salon.js" defer></script>
+<style>
+.tl-info{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+.tl-info .what{font:800 clamp(30px,4vw,42px)/1 var(--display)}
+.tl-info .when{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin:6px 0 8px}
+.tl-svg .draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw .9s ease forwards}
+.tl-svg .pop{opacity:0;animation:pop .4s ease .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.split div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.split b{font-family:var(--display);font-size:20px;display:block}
+.q svg{display:block;max-width:480px;width:100%;height:auto;margin:6px 0 8px;background:var(--cream);border-radius:10px}
+@media (max-width:760px){.tl-info{grid-template-columns:1fr}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-store="e45-le-temps-qui-passe" data-slug="le-temps-qui-passe">
+
+<header class="hdr" data-big="⏳">
+  <div class="in">
+    <div class="crumbs"><span><a href="/french/">Le Salon</a> / <a href="/french/echange-45/">Échange 45</a></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Leçon 3 · pendant que vous lisez ceci…</p>
+    <h1>Le temps <em>qui passe</em></h1>
+    <p class="lede" lang="en">English gets by with "for" and "in". French needs a different word for each case: <i>pendant</i>, <i>depuis</i>, <i>pour</i>, <i>en</i>, <i>dans</i>, <i>d'ici</i>… Each one has its own picture on a timeline. Learn the pictures and the words follow.</p>
+    <nav class="tabs" aria-label="Sections de la leçon">
+      <a href="#frise">La frise</a>
+      <a href="#pieges">Les pièges</a>
+      <a href="#exercices">Exercices</a>
+      <a href="#defis">Défis</a>
+      <a href="#parler">Parler</a>
+      <a href="#revision">Révision <span class="badge" data-review-badge hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view" id="frise">
+  <h2>La frise du temps</h2>
+  <p class="lead" lang="en">Tap an expression to see its picture. Say the example out loud, then cover the screen and draw the picture in the air. It sounds silly, and it works.</p>
+  <div class="tl-pick" id="pick" role="group" aria-label="Expressions"></div>
+  <div class="tl-info">
+    <div><svg class="tl-svg" id="tl" viewBox="0 0 720 200" role="img" aria-label="Schéma"></svg></div>
+    <div class="card" style="margin:0" id="tlText"></div>
+  </div>
+  <div class="card tw" style="margin-top:24px">
+    <h3 style="margin-top:0">Le tableau complet</h3>
+    <table id="tlTable"><thead><tr><th>Expression</th><th>Temps</th><th lang="en">Core meaning</th><th>Exemple</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="view" id="pieges">
+  <h2>Les pièges</h2>
+  <h3>1. Le « for » anglais se coupe en trois</h3>
+  <div class="split">
+    <div><b>pendant</b><span lang="en">Finished duration.</span><p class="ex">J'ai travaillé chez Bain <b>pendant</b> trois ans.</p></div>
+    <div><b>depuis</b><span lang="en">Still going on → <u>present tense</u>!</span><p class="ex">J'habite à Lausanne <b>depuis</b> trois ans.</p></div>
+    <div><b>pour</b><span lang="en">Planned duration (a trip, a stay).</span><p class="ex">Je pars <b>pour</b> trois mois.</p></div>
+  </div>
+  <div class="callout red" lang="en"><span class="tip-t">⚠️ Never <i>pour</i> with a finished duration</span> ✗ <i>J'ai travaillé pour trois heures</i> → ✓ <i>pendant trois heures</i> (or just <i>trois heures</i>). And with <i>depuis</i> French uses the <b>present</b> where English says "have lived": ✗ <i>J'ai habité ici depuis 3 ans</i>.</div>
+  <div class="callout plum" lang="en"><span class="tip-t">Your Slavic advantage</span><span class="bridge"><b>Живу тут уже три роки</b> · <b>Mieszkam tu od trzech lat</b>: the present tense, just like French <i>j'habite ici depuis trois ans</i>. English is the odd one out.</span></div>
+
+  <h3>2. Le « in » anglais se coupe en trois</h3>
+  <div class="split">
+    <div><b>en</b><span lang="en">How long it takes to finish.</span><p class="ex">J'ai lu ce livre <b>en</b> deux heures.</p></div>
+    <div><b>dans</b><span lang="en">When it will start, counted from now.</span><p class="ex">Le train part <b>dans</b> dix minutes.</p></div>
+    <div><b>d'ici</b><span lang="en">Done by a deadline.</span><p class="ex"><b>D'ici</b> trois mois, il sera bilingue.</p></div>
+  </div>
+
+  <h3>3. Quatre façons de dire « depuis »</h3>
+  <div class="card">
+    <p><span class="tts">J'habite en Suisse depuis trois ans.</span></p>
+    <p><span class="tts">Il y a trois ans que j'habite en Suisse.</span></p>
+    <p><span class="tts">Ça fait trois ans que j'habite en Suisse.</span> <span class="pill fam">oral</span></p>
+    <p><span class="tts">Voilà trois ans que j'habite en Suisse.</span> <span class="pill">écrit, un peu littéraire</span></p>
+  </div>
+  <div class="callout" lang="en"><span class="tip-t">🪤 <i>il y a</i> vs <i>il y a … que</i></span> <i>Je suis arrivé <b>il y a</b> 5 minutes</i> = a point in the past (ago). <i><b>Il y a</b> 5 minutes <b>que</b> j'attends</i> = it's still going on (= depuis). The <i>que</i> changes everything.</div>
+
+  <h3>4. Avec un verbe : indicatif ou subjonctif ?</h3>
+  <div class="grid g2">
+    <div class="card"><h4 style="margin-top:0">Indicatif</h4>
+      <p><b>pendant que</b> tu cuisines · <b>dès que</b> tu <b>arriveras</b> <span class="mini">(futur, even though English uses the present!)</span> · <b>après qu'</b>il <b>est</b> parti</p></div>
+    <div class="card"><h4 style="margin-top:0">Subjonctif</h4>
+      <p><b>jusqu'à ce qu'</b>il <b>parte</b> · <b>avant qu'</b>il (<b>ne</b>) <b>parte</b> <span class="mini">(the <i>ne explétif</i> is optional and formal)</span></p></div>
+  </div>
+  <div class="callout red" lang="en"><span class="tip-t">⚠️ The classic mistake</span> <i>après qu'il <b>soit</b> parti</i> is all over spoken French and in the press, but it's wrong. <i>Après que</i> takes the indicative: the event has really happened. <i>Avant que</i> takes the subjunctive because it hasn't happened yet. That's the logic from Échange 43.</div>
+
+  <h3>5. <i>Au bout de</i> vs <i>en</i></h3>
+  <p lang="en"><i><b>Au bout d'</b>une heure, il a abandonné</i>: the moment the time runs out, and what happens next. <i>Il a fini <b>en</b> une heure</i>: how long it took to finish.</p>
+</section>
+
+<section class="view" id="exercices">
+  <h2>Exercices</h2>
+  <div data-set="schema"></div>
+  <div data-set="choisir"></div>
+  <div data-set="depuis"></div>
+  <div data-set="modes"></div>
+</section>
+
+<section class="view" id="defis">
+  <h2>Défis</h2>
+  <div data-set="for"></div>
+  <div data-set="in"></div>
+  <div data-set="cartes"></div>
+</section>
+
+<section class="view" id="parler">
+  <h2>Parler : votre propre frise</h2>
+  <p class="lead" lang="en">Answer about <b>your own</b> life, with real numbers. The model shows the structure; replace the "…" with your own facts. These come up in every conversation where you introduce yourself.</p>
+  <div data-set="oral"></div>
+</section>
+
+<section class="view" id="revision">
+  <h2>Révision</h2>
+  <div data-review></div>
+</section>
+</main>
+
+<script src="/french/echange-45/kit.js"></script>
+<script>
+(function(){
+var C={pendant:"#2f5fc4",en:"#2d8059",pour:"#1f8a8a",ilya:"#8a3f8f",depuis:"#d9822b",dans:"#2f9fd6",dici:"#e0a020",bout:"#c8433a",jusqu:"#1d2b4f",des:"#0f9a6d",avant:"#5b6b8c",apres:"#5b6b8c"};
+function tri(x,y,dir,c){return '<polygon points="'+x+','+y+' '+(x-12*dir)+','+(y-7)+' '+(x-12*dir)+','+(y+7)+'" fill="'+c+'" class="pop"/>';}
+function line(x1,x2,y,c,w,dash){return '<line class="draw" x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+c+'" stroke-width="'+(w||5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="10 8" style="animation:none;stroke-dashoffset:0"':'')+'/>';}
+function txt(x,y,s,c,anchor,size){return '<text x="'+x+'" y="'+y+'" fill="'+(c||"#1d2b4f")+'" font-size="'+(size?size+5:22)+'" font-weight="700" font-family="Atkinson Hyperlegible,system-ui,sans-serif" text-anchor="'+(anchor||"middle")+'" class="pop">'+s+'</text>';}
+function dot(x,y,c,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||8)+'" fill="'+c+'" class="pop"/>';}
+function base(){
+  return '<line x1="24" y1="130" x2="694" y2="130" stroke="#cbbfa6" stroke-width="3"/>'+'<polygon points="700,130 688,124 688,136" fill="#cbbfa6"/>'+
+   '<line x1="360" y1="58" x2="360" y2="150" stroke="#1d2b4f" stroke-width="2" stroke-dasharray="4 4"/>'+
+   '<text x="360" y="48" text-anchor="middle" font-size="17" font-weight="700" fill="#6a6f86" font-family="Atkinson Hyperlegible,system-ui,sans-serif">MAINTENANT</text>'+
+   '<text x="40" y="172" font-size="18" fill="#6a6f86" font-family="Atkinson Hyperlegible,system-ui,sans-serif">passé</text>'+
+   '<text x="680" y="172" text-anchor="end" font-size="18" fill="#6a6f86" font-family="Atkinson Hyperlegible,system-ui,sans-serif">futur</text>';
+}
+/* each picture: f(hide) → svg string; hide=true removes the expression word */
+var T=[
+ {k:"pendant",w:"Pendant",when:"passé · présent · futur",en:"The total length of an action, without focusing on whether it got finished. Also two things at once (<i>pendant que</i>).",ex:"Tu as travaillé pendant trois heures.",tr:"You worked for 3 hours.",
+  d:function(h){var c=C.pendant;return '<rect class="pop" x="130" y="118" width="190" height="24" rx="6" fill="'+c+'"/>'+txt(225,104,(h?"":"pendant ")+"3 heures",c)+'<line x1="130" y1="108" x2="130" y2="152" stroke="'+c+'" stroke-width="3"/><line x1="320" y1="108" x2="320" y2="152" stroke="'+c+'" stroke-width="3"/>';}},
+ {k:"en",w:"En",when:"passé · présent · futur",en:"The time needed to <b>complete</b> a task, from start to finish (\"in 2 hours\").",ex:"J'ai lu ce livre en deux heures.",tr:"I finished reading this book in two hours.",
+  d:function(h){var c=C.en;return '<rect x="130" y="118" width="190" height="24" rx="12" fill="none" stroke="'+c+'" stroke-width="3"/>'+line(142,308,130,c,12)+dot(330,130,c,14)+'<path class="pop" d="M323 130 l5 6 l10 -12" stroke="#fff" stroke-width="3" fill="none"/>'+txt(225,104,(h?"":"en ")+"2 heures ✓",c);}},
+ {k:"pour",w:"Pour",when:"présent → futur",en:"A <b>planned</b> length of time: a stay, a trip, a posting.",ex:"Je suis en Suisse pour six mois.",tr:"I'm in Switzerland for 6 months.",
+  d:function(h){var c=C.pour;return line(360,590,130,c,6)+tri(602,130,1,c)+txt(480,108,(h?"":"pour ")+"6 mois",c);}},
+ {k:"ilya",w:"Il y a",when:"passé",en:"Looks back from now to a <b>point</b> in the past (\"ago\").",ex:"Je suis arrivé il y a cinq minutes.",tr:"I arrived 5 minutes ago.",
+  d:function(h){var c=C.ilya;return line(352,200,96,c,4)+tri(188,96,-1,c)+dot(180,130,c,10)+'<line x1="180" y1="96" x2="180" y2="122" stroke="'+c+'" stroke-width="2" stroke-dasharray="3 3"/>'+txt(270,80,(h?"":"il y a ")+"5 min",c)+txt(180,160,"arrivé",c,"middle",14);}},
+ {k:"depuis",w:"Depuis",when:"passé → maintenant",en:"The <b>starting point</b> of something that's still going on (\"since / for\").",ex:"J'habite en Suisse depuis trois ans.",tr:"I've lived in Switzerland for 3 years, and still do.",
+  d:function(h){var c=C.depuis;return '<line class="pop" x1="150" y1="100" x2="150" y2="130" stroke="'+c+'" stroke-width="3"/>'+dot(150,96,c,9)+line(150,360,130,c,8)+line(366,440,130,c,8,true)+tri(452,130,1,c)+txt(255,108,(h?"":"depuis ")+"3 ans",c)+txt(420,168,"…et ça continue",c,"middle",14);}},
+ {k:"dans",w:"Dans",when:"futur",en:"The <b>wait</b> before something starts, counted from now (\"in 10 minutes\").",ex:"Le train part dans dix minutes.",tr:"The train leaves in 10 minutes.",
+  d:function(h){var c=C.dans;return line(360,528,104,c,4,true)+tri(540,104,1,c)+'<polygon class="pop" points="552,118 557,129 569,130 560,137 563,149 552,143 541,149 544,137 535,130 547,129" fill="'+c+'"/>'+txt(450,88,(h?"":"dans ")+"10 min",c)+txt(552,170,"départ",c,"middle",14);}},
+ {k:"dici",w:"D'ici",when:"maintenant → futur",en:"A <b>window</b> with a deadline: between now and that point (\"by / within\").",ex:"D'ici trois mois, il sera bilingue.",tr:"Within 3 months, he'll be bilingual.",
+  d:function(h){var c=C.dici;return '<rect class="pop" x="360" y="106" width="210" height="48" rx="8" fill="'+c+'" fill-opacity=".22" stroke="'+c+'" stroke-width="3"/>'+dot(570,130,c,10)+txt(465,96,(h?"":"d'ici ")+"3 mois",c)+txt(570,176,"bilingue !",c,"middle",14);}},
+ {k:"bout",w:"Au bout de",when:"passé · présent · futur",en:"The exact moment a stretch of time runs out, and what happens <b>right after</b> (\"after\").",ex:"Au bout d'une heure, nous sommes partis.",tr:"After an hour, we left.",
+  d:function(h){var c=C.bout;return line(90,278,130,c,8)+'<g class="pop"><line x1="296" y1="96" x2="296" y2="140" stroke="#1d2b4f" stroke-width="2"/><rect x="296" y="96" width="22" height="14" fill="#fff" stroke="#1d2b4f"/><rect x="296" y="96" width="7" height="7" fill="#1d2b4f"/><rect x="310" y="96" width="8" height="7" fill="#1d2b4f"/><rect x="303" y="103" width="7" height="7" fill="#1d2b4f"/></g>'+dot(335,130,c,7)+txt(180,108,(h?"":"au bout d'")+"une heure",c)+txt(330,170,"→ départ",c,"start",14);}},
+ {k:"jusqu",w:"Jusqu'à",when:"passé · présent · futur",en:"The <b>end point</b> where an action stops (\"until\").",ex:"On reste à Lausanne jusqu'à vendredi.",tr:"We're staying in Lausanne until Friday.",
+  d:function(h){var c=C.jusqu;return line(200,508,130,c,6)+tri(520,130,1,c)+'<rect class="pop" x="524" y="92" width="10" height="76" fill="'+c+'"/>'+txt(380,108,(h?"jusqu'à ":"")+"vendredi",c)+txt(529,84,"fin",c,"middle",14);}},
+ {k:"des",w:"Dès",when:"passé · présent · futur",en:"The trigger point: it starts <b>immediately</b>, from then on (\"from / as soon as\").",ex:"Dès demain, je commence le projet.",tr:"Starting tomorrow, I'm beginning the project.",
+  d:function(h){var c=C.des;return dot(430,130,c,12)+line(442,648,130,c,6)+tri(660,130,1,c)+txt(430,104,(h?"":"dès ")+"demain",c)+txt(560,160,"et c'est parti",c,"middle",14);}},
+ {k:"avant",w:"Avant",when:"passé · présent · futur",en:"<b>Earlier</b> than a reference point (\"before\").",ex:"Appelle-moi avant midi.",tr:"Call me before noon.",
+  d:function(h){var c=C.avant;return '<rect class="pop" x="456" y="96" width="6" height="68" fill="#1d2b4f"/>'+txt(459,86,"midi","#1d2b4f")+line(448,330,112,c,4)+tri(318,112,-1,c)+dot(300,130,C.bout,10)+txt(300,170,(h?"":"avant")+" ☎",C.bout);}},
+ {k:"apres",w:"Après",when:"passé · présent · futur",en:"<b>Later</b> than a reference point (\"after\").",ex:"On se voit après la réunion.",tr:"See you after the meeting.",
+  d:function(h){var c=C.apres;return '<rect class="pop" x="400" y="96" width="6" height="68" fill="#1d2b4f"/>'+txt(403,86,"réunion","#1d2b4f")+line(410,520,112,c,4)+tri(532,112,1,c)+dot(550,130,C.en,10)+txt(550,170,(h?"":"après")+" ☕",C.en);}}
+];
+var byK={}; T.forEach(function(t){byK[t.k]=t;});
+var svg=document.getElementById("tl"), info=document.getElementById("tlText"), pick=document.getElementById("pick");
+function show(k){
+  var t=byK[k]; svg.innerHTML=base()+t.d(false);
+  info.innerHTML='<div class="what">'+t.w+'</div><div class="when">'+t.when+'</div><p lang="en">'+t.en+'</p><p class="ex fr" style="font-size:19px">'+t.ex+' '+Kit.sayBtn(t.ex)+Kit.sayBtn(t.ex,true)+'</p><p class="mini" lang="en">'+t.tr+'</p>';
+  pick.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.k===k); b.setAttribute("aria-pressed",b.dataset.k===k);});
+}
+T.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t.w;b.dataset.k=t.k;b.onclick=function(){show(t.k);};pick.appendChild(b);});
+show("pendant");
+document.querySelector("#tlTable tbody").innerHTML=T.map(function(t){return '<tr><td><b class="fr">'+t.w+'</b></td><td class="mini">'+t.when+'</td><td lang="en">'+t.en+'</td><td><span class="tts">'+t.ex+'</span></td></tr>';}).join("");
+
+function mini(k){return '<svg viewBox="0 0 720 200" aria-hidden="true">'+base()+byK[k].d(true)+'</svg>';}
+Kit.mount({
+ schema:{type:"choice",title:"🖼️ Lisez le schéma",instr:"Look at the picture (the expression is hidden), then complete the sentence.",items:[
+  {q:mini("depuis")+"J'habite à Lausanne ___ trois ans.",o:["depuis","pendant","il y a","pour"],a:"depuis",n:"Started in the past and still going on."},
+  {q:mini("ilya")+"Je suis arrivé ___ cinq minutes.",o:["il y a","depuis","dans","en"],a:"il y a"},
+  {q:mini("en")+"J'ai lu ce rapport ___ deux heures.",o:["en","pendant","dans","pour"],a:"en",n:"Finished: the check mark."},
+  {q:mini("dans")+"La réunion commence ___ dix minutes.",o:["dans","en","d'ici","il y a"],a:"dans"},
+  {q:mini("dici")+"___ trois mois, il sera bilingue.",o:["D'ici","Dans","Pendant","Depuis"],a:"D'ici",n:"A window ending at a deadline."},
+  {q:mini("pour")+"Elle part à Tokyo ___ six mois.",o:["pour","pendant","depuis","en"],a:"pour"},
+  {q:mini("bout")+"___ une heure, nous sommes partis.",o:["Au bout d'","En","Pendant","Dans"],a:"Au bout d'"},
+  {q:mini("jusqu")+"On reste ici ___ vendredi.",o:["jusqu'à","dès","depuis","d'ici"],a:"jusqu'à"},
+  {q:mini("des")+"___ demain, j'arrête le sucre.",o:["Dès","Jusqu'à","Depuis","Il y a"],a:"Dès"},
+  {q:mini("pendant")+"Tu as dormi ___ dix heures !",o:["pendant","depuis","pour","dans"],a:"pendant"}
+ ]},
+ choisir:{type:"choice",title:"La bonne expression",instr:"No pictures this time. Picture it in your head.",shuffle:true,items:[
+  {q:"Il pleut ___ ce matin.",o:["depuis","pendant","il y a","dès"],a:"depuis",n:"It's still raining → depuis + présent."},
+  {q:"J'ai attendu le bus ___ vingt minutes.",o:["pendant","depuis","pour","dans"],a:"pendant",n:"Finished, in the passé composé → pendant."},
+  {q:"Le film commence ___ un quart d'heure.",o:["dans","en","il y a","pendant"],a:"dans"},
+  {q:"Il a construit sa maison ___ un an.",o:["en","pendant","dans","pour"],a:"en",n:"Finished construction → en."},
+  {q:"J'ai rencontré ma femme ___ quinze ans.",o:["il y a","depuis","pendant","dans"],a:"il y a"},
+  {q:"Je pars à Montréal ___ une semaine.",o:["pour","pendant","depuis","en"],a:"pour",n:"Planned, in the future → pour."},
+  {q:"Rendez le dossier ___ vendredi, dernier délai.",o:["d'ici","dans","depuis","pendant"],a:"d'ici",n:"Also possible: avant vendredi."},
+  {q:"___ trois essais, il a enfin réussi.",o:["Au bout de","En","Pendant","Dans"],a:"Au bout de"},
+  {q:"Le magasin est ouvert ___ 19 heures.",o:["jusqu'à","depuis","dès","pendant"],a:"jusqu'à"},
+  {q:"___ son arrivée, il a tout changé.",o:["Dès","Jusqu'à","Pendant","D'ici"],a:"Dès",n:"Immediately, from the moment he arrived."},
+  {q:"On se voit ___ le déjeuner ? Vers 14 h ?",o:["après","avant","pendant","dès"],a:"après"},
+  {q:"Je ne l'ai pas vu ___ des mois.",o:["depuis","pendant","il y a","pour"],a:["depuis","pendant"],n:"Both are possible: <i>depuis</i> (and that's still true) or <i>pendant</i> (during that period). Negation blurs the line!"},
+  {q:"Il fait ses devoirs ___ que je prépare le dîner.",o:["pendant","depuis","dès","après"],a:"pendant"},
+  {q:"Je fais le trajet Lausanne-Genève ___ 40 minutes.",o:["en","dans","pendant","pour"],a:"en"}
+ ]},
+ depuis:{type:"fill",title:"Ça fait combien de temps ?",instr:"Rewrite the sentence starting with the words given.",items:[
+  {q:"J'apprends le français depuis deux ans.<br>→ Ça fait ___",a:["deux ans que j'apprends le français"]},
+  {q:"Il habite à Vevey depuis six mois.<br>→ Il y a ___",a:["six mois qu'il habite à Vevey"]},
+  {q:"Nous attendons depuis une heure.<br>→ Ça fait ___",a:["une heure que nous attendons","une heure qu'on attend"]},
+  {q:"Ça fait dix ans qu'elle travaille ici.<br>→ Elle ___",a:["travaille ici depuis dix ans"]},
+  {q:"Il y a trois jours qu'il pleut.<br>→ Il ___",a:["pleut depuis trois jours"]},
+  {q:"Je ne l'ai pas vu depuis Noël.<br>→ Je ne l'ai pas vu ___ <span class='mini'>(« for a long time »)</span>",a:["depuis longtemps"]}
+ ]},
+ modes:{type:"choice",title:"Indicatif ou subjonctif ?",instr:"Conjunctions of time: which form follows?",items:[
+  {q:"Appelle-moi dès que tu ___ à Berne.",o:["arriveras","arrives","sois arrivé"],a:"arriveras",n:"Future in French, where English uses the present."},
+  {q:"Reste ici jusqu'à ce que je ___ .",o:["revienne","reviens","reviendrai"],a:"revienne",n:"jusqu'à ce que + subjonctif."},
+  {q:"Pars avant qu'il ne ___ trop tard.",o:["soit","est","sera"],a:"soit"},
+  {q:"Après qu'il ___ parti, on a ouvert le champagne.",o:["est","soit","sera"],a:"est",n:"après que + indicatif. The subjunctive here is a very common mistake."},
+  {q:"Pendant que tu ___ , je mets la table.",o:["cuisines","cuisineras","cuisinais"],a:"cuisines"},
+  {q:"Dès qu'il ___ ses résultats, il nous appellera.",o:["aura","ait","a"],a:"aura",n:"Futur (or futur antérieur: dès qu'il aura reçu)."},
+  {q:"On attend jusqu'à ce que la pluie ___ .",o:["s'arrête","s'arrêtera","s'arrêtait"],a:"s'arrête",n:"It's the subjunctive, which looks the same as the present here."}
+ ]},
+ for:{type:"stream",title:"🇬🇧 « for » → pendant, depuis ou pour ?",instr:"Translate the English \"for\" in your head. 60 seconds to show it's automatic.",buckets:["pendant","depuis","pour"],items:[
+  {t:"I've lived here for 3 years.",b:1,n:"Still true → depuis + présent."},{t:"I worked there for 3 years.",b:0},
+  {t:"I'm going to Rome for a week.",b:2},{t:"We talked for hours.",b:0},
+  {t:"She's been waiting for 20 minutes.",b:1},{t:"He's in Berlin for two days.",b:2,n:"A planned stay."},
+  {t:"I slept for 10 hours.",b:0},{t:"I've known him for ages.",b:1},
+  {t:"They rented a flat for the summer.",b:2},{t:"It rained for the whole weekend.",b:0},
+  {t:"He's been learning French for 2 years.",b:1},{t:"I'm taking the car for the day.",b:2},
+  {t:"We lived in Kyiv for five years.",b:0,n:"Finished → pendant."},{t:"I've had this car for a year.",b:1}
+ ]},
+ in:{type:"stream",title:"🇬🇧 « in » → en, dans ou d'ici ?",instr:"How long it takes, when it starts, or the deadline?",buckets:["en","dans","d'ici"],items:[
+  {t:"I read it in two hours.",b:0},{t:"The train leaves in 10 minutes.",b:1},
+  {t:"By the end of the year, I'll be fluent.",b:2},{t:"He ran the marathon in 3 hours.",b:0},
+  {t:"I'll call you back in five minutes.",b:1},{t:"Within a month, everything will be ready.",b:2},
+  {t:"They built it in a year.",b:0},{t:"We're leaving in a week.",b:1},
+  {t:"By Friday, send me the report.",b:2},{t:"She learned to ski in two days.",b:0},
+  {t:"See you in an hour!",b:1},{t:"Between now and June, we'll hire 3 people.",b:2}
+ ]},
+ cartes:{type:"flash",title:"Cartes : l'expression ↔ le sens",instr:"Front: the expression. Back: what it means and an example.",cards:T.map(function(t){return {f:t.w,b:t.tr,x:t.ex};})},
+ oral:{type:"speak",title:"Votre frise",instr:"Answer about yourself.",gap:10,items:[
+  {p:"Depuis combien de temps habitez-vous en Suisse ?",m:"J'habite en Suisse depuis … ans.",t:"Présent + depuis. Also: Ça fait … ans que j'habite en Suisse."},
+  {p:"Il y a combien de temps que vous apprenez le français ?",m:"Il y a … ans que j'apprends le français.",t:"Il y a … que = depuis."},
+  {p:"Pendant combien de temps avez-vous travaillé dans le conseil ?",m:"J'ai travaillé dans le conseil pendant … ans.",t:"Finished → pendant + passé composé."},
+  {p:"En combien de temps faites-vous le trajet jusqu'au bureau ?",m:"Je fais le trajet en … minutes.",t:"How long it takes → en."},
+  {p:"Dans combien de temps partez-vous en vacances ?",m:"Je pars en vacances dans … semaines.",t:"When it starts → dans."},
+  {p:"Qu'est-ce que vous voulez accomplir d'ici la fin de l'année ?",m:"D'ici la fin de l'année, je veux présenter un projet en français.",t:"Deadline → d'ici."},
+  {p:"Quand est-ce que vous êtes arrivé à Lausanne ?",m:"Je suis arrivé à Lausanne il y a … ans.",t:"A point in the past → il y a."},
+  {p:"Jusqu'à quand travaillez-vous aujourd'hui ?",m:"Aujourd'hui, je travaille jusqu'à dix-huit heures.",t:""},
+  {p:"Racontez une réunion trop longue : au bout de combien de temps êtes-vous parti ?",m:"Au bout de deux heures, je suis parti discrètement.",t:"au bout de + what happened next."},
+  {p:"Donnez une résolution qui commence dès demain.",m:"Dès demain, je parle français vingt minutes par jour.",t:"dès = immediately, from then on."}
+ ]}
+});
+})();
+</script>
+</body>
+</html>
