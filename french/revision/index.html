@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<title>Révision · Le Salon</title>
+<meta name="description" content="Le Salon's spaced-repetition review: every mistake from every lesson, brought back just before you forget it.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css">
+<script src="/french/salon.js"></script>
+<script src="/french/assets/practice.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="tool-h">
+    <p class="kick">Ce qui revient, reste.</p>
+    <h1>Révision</h1>
+    <p class="lede" lang="en">Every mistake from every lesson is a card here. Each one comes back just before you'd forget it: minutes, then days, then weeks. Type the answer when there's a box, say it aloud when it's an oral card, then grade yourself honestly.</p>
+  </header>
+
+  <div class="toolbar" lang="en">
+    <select class="inp" id="src" aria-label="Quelles cartes"></select>
+    <div class="seg" id="kind" role="group" aria-label="Type de cartes"></div>
+    <span class="sp"></span>
+    <label class="tog" style="align-items:center"><input type="checkbox" id="reveal"><span>Flip instead of typing</span></label>
+  </div>
+  <div class="panel" id="rev"></div>
+
+  <section class="sec" aria-labelledby="deckH">
+    <div class="sec-h"><h2 id="deckH" style="font-size:clamp(26px,4vw,38px)">Le paquet</h2><p lang="en">What's waiting, lesson by lesson, and the next seven days.</p></div>
+    <div class="grid g2">
+      <div class="card" style="margin:0"><h4 style="margin-top:0">Les sept prochains jours</h4><div id="fc"></div></div>
+      <div class="card tw" style="margin:0"><table id="byL"><thead><tr><th>Leçon</th><th>Cartes</th><th>À revoir</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+var S=Salon,P=SalonPractice,esc=S.esc;
+var qs=new URLSearchParams(location.search),src=qs.get("l")||"",kind="";
+function opt(v,t){return '<option value="'+esc(v)+'"'+(v===src?" selected":"")+'>'+esc(t)+'</option>';}
+function fillSrc(){
+  var h=opt("","Toutes les leçons ("+S.srs.count()+" à revoir)");
+  S.UNITS.forEach(function(u){
+    h+='<optgroup label="'+esc(u.t+" · "+u.s)+'">'+opt("u:"+u.id,"Toute l'unité ("+S.srs.count({unit:u.id})+")");
+    S.lessonsOf(u.id).forEach(function(l){h+=opt(l.slug,l.t+" ("+S.srs.count({l:l.slug})+")");});
+    h+="</optgroup>";
+  });
+  var el=document.getElementById("src");el.innerHTML=h;
+}
+function filt(){var f={};if(src.indexOf("u:")===0)f.unit=src.slice(2);else if(src)f.l=src;if(kind)f.k=kind;return f;}
+function run(){var f=filt();f.limit=30;f.reveal=document.getElementById("reveal").checked;f.onDone=side;P.review(document.getElementById("rev"),f);}
+document.getElementById("src").onchange=function(){src=this.value;history.replaceState(null,"",src&&src.indexOf("u:")<0?"?l="+src:location.pathname);run();side();};
+document.getElementById("reveal").onchange=function(){try{localStorage.setItem("salon-reveal",this.checked?"1":"")}catch(e){}run();};
+document.getElementById("reveal").checked=!!localStorage.getItem("salon-reveal");
+var K=[["","Toutes"],["w","Écrit"],["o","Oral"],["v","Vocabulaire"]];
+var kEl=document.getElementById("kind");kEl.innerHTML=K.map(function(k){return '<button type="button" data-v="'+k[0]+'" aria-pressed="'+(k[0]===kind)+'">'+k[1]+'</button>';}).join("");
+kEl.querySelectorAll("button").forEach(function(b){b.onclick=function(){kind=b.dataset.v;kEl.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});run();};});
+function side(){
+  fillSrc();
+  var all=S.srs.all(),t0=new Date();t0.setHours(23,59,59,999);var days=[];
+  for(var i=0;i<7;i++){var end=t0.getTime()+i*864e5,start=i?end-864e5:0;days.push(all.filter(function(c){return c.due>start&&c.due<=end;}).length);}
+  var mx=Math.max.apply(null,days.concat([1])),names=["Aujourd'hui","Demain"];
+  document.getElementById("fc").innerHTML=days.map(function(n,i){var d=new Date();d.setDate(d.getDate()+i);var lb=names[i]||d.toLocaleDateString("fr-CH",{weekday:"long"});
+    return '<div style="display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center;margin:5px 0;font-size:14px"><span>'+lb+'</span><span style="background:var(--line);border-radius:4px;height:10px;overflow:hidden"><i style="display:block;height:100%;width:'+(100*n/mx)+'%;background:'+(i?'var(--blue)':'var(--red)')+'"></i></span><b style="text-align:right">'+n+'</b></div>';}).join("")+
+    '<p class="mini">'+all.length+' cartes au total.</p>';
+  var rows=S.LESSONS.map(function(l){var c=all.filter(function(x){return x.l===l.slug;});if(!c.length)return "";var d=c.filter(function(x){return x.due<=Date.now();}).length;
+    return '<tr><td><a href="?l='+l.slug+'">'+esc(l.t)+'</a></td><td>'+c.length+'</td><td>'+(d?'<span class="due">'+d+'</span>':'<span class="due zero">0</span>')+'</td></tr>';}).join("");
+  document.querySelector("#byL tbody").innerHTML=rows||'<tr><td colspan="3" class="mini">Pas encore de cartes. Faites quelques exercices : chaque erreur arrive ici.</td></tr>';
+}
+side();run();
+})();
+</script>
+</body>
+</html>

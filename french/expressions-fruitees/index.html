@@ -135,7 +135,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @media (max-width:460px){.panel{padding:18px 14px}.opt{font-size:16px}.q .ic.big{width:58px;height:58px;font-size:32px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script src="/french/salon.js" defer></script>
+<script src="/french/salon.js"></script>
 </head>
 <body>
 
@@ -323,7 +323,7 @@ function render(){progress();const q=S.queue[S.i];if(!q)return finish();S.locked
       say(q.x.ex);$("#sok").addEventListener("click",()=>{grade(true);next()});$("#sno").addEventListener("click",()=>{grade(false);next()})});
   }
 }
-function grade(ok){const q=S.queue[S.i];if(!q.retry)S.answered++;
+function grade(ok){const q=S.queue[S.i];salonGrade(q,ok);if(!q.retry)S.answered++;
   if(ok){if(!q.retry)S.first++;S.streak++;S.best=Math.max(S.best,S.streak)}else{S.streak=0;S.missed.set(q.id,q);requeue(q)}
   mark(q.id,ok);progress()}
 function feedback(ok,q,extra){const x=q.x;const praise=["Exact !","Bravo !","C'est ça !","Parfait !","Très bien !"][Math.floor(Math.random()*5)];
@@ -363,7 +363,7 @@ function drawCard(){const x=C.deck[C.i];$("#ccount").textContent=`${C.i+1}/${C.d
     `<div class="face" id="face"><div class="row">${icon(x)}<span class="eyebrow">${x.e}</span></div><div class="def">${x.m}</div><div class="ex">${x.ex}</div><div class="lit">Image : ${x.lit}</div><div class="en">En anglais : ${x.en}</div><div>${sayBtn(x.ex)}</div></div>`:
     `<div class="face" id="face">${icon(x,true)}<div class="big">${x.e}</div><div class="hint">Que veut dire cette expression ? Dites-le à voix haute, puis touchez la carte.</div><div>${sayBtn(x.e)}</div></div>`;
   $("#face").addEventListener("click",()=>{C.flip=!C.flip;drawCard();if(C.flip)say(x.ex)})}
-function cardNext(knew){const x=C.deck[C.i];mark(x.id,knew);if(!knew)C.deck.splice(Math.min(C.deck.length,C.i+5),0,x);C.i++;C.flip=false;if(C.i>=C.deck.length)return goHome();drawCard()}
+function cardNext(knew){const x=C.deck[C.i];salonCard(x,knew);mark(x.id,knew);if(!knew)C.deck.splice(Math.min(C.deck.length,C.i+5),0,x);C.i++;C.flip=false;if(C.i>=C.deck.length)return goHome();drawCard()}
 $("#cknow").addEventListener("click",()=>cardNext(true));$("#cagain").addEventListener("click",()=>cardNext(false));
 $("#cprev").addEventListener("click",()=>{if(C.i>0){C.i--;C.flip=false;drawCard()}});
 
@@ -375,6 +375,26 @@ document.addEventListener("keydown",e=>{
   if($("#play").hidden||e.target.tagName==="INPUT"||!S||S.locked)return;
   const n=parseInt(e.key,10);if(n>=1&&n<=4){const b=$("#o"+(n-1));if(b)b.click()}});
 showWeak();
+
+/* ---------- Le Salon: progress, spaced repetition, content for Parler and Lexique ---------- */
+const SL="expressions-fruitees";
+function salonCardOf(q){const x=q.x;
+  if(q.t==="type")return{q:Salon.plain(x.f),a:x.k,n:x.e+" = "+x.m};
+  if(q.tag==="Situation")return{q:x.s+" Quelle expression ?",a:x.e,n:x.m};
+  if(q.t==="oral")return{q:"🗣 "+x.s,a:x.ex,n:x.e+" = "+x.m,k:"o"};
+  return{q:"Que veut dire « "+x.e+" » ?",a:x.m,n:x.ex}}
+function salonGrade(q,ok){try{Salon.answer(SL,ok,{key:q.tag+"|"+q.id,card:ok?null:salonCardOf(q)})}catch(e){}}
+function salonCard(x,knew){try{const k="carte|"+x.id,card={q:x.e,a:x.m,n:x.ex,k:"v"};
+  if(knew){if(!Salon.srs.has(SL,k))Salon.srs.add(SL,k,card,3);Salon.answer(SL,true,{key:k,xp:3})}else Salon.answer(SL,false,{key:k,card:card,xp:1})}catch(e){}}
+try{
+  Salon.total(SL,E.length*4);
+  Salon.migrateWeak(SL,weak,k=>{const x=BY[k];return x?{key:"carte|"+k,q:x.e,a:x.m,n:x.ex,k:"v"}:null});
+}catch(e){}
+window.SALON_DATA={
+  oral:E.map(x=>({p:x.s+" Réagissez avec une expression fruitée.",m:x.e,t:x.m+" · Exemple : "+x.ex})),
+  lex:E.map(x=>({fr:x.e,en:x.en,def:x.m,ex:x.ex}))
+};
+
 })();
 </script>
 

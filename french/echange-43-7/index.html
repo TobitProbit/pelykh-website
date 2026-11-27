@@ -49,6 +49,7 @@ section.view.on{display:block}
 .ex{font-style:italic;color:var(--muted)}
 b.s,span.s{color:var(--sub)} b.i,span.i{color:var(--blue)} b.n,span.n{color:var(--ok)}
 table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+@media (max-width:640px){main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:#faf8f3;font-weight:600}
 .callout{border-left:4px solid var(--acc);background:var(--acc-soft);padding:12px 16px;border-radius:0 var(--r) var(--r) 0;margin:12px 0}
@@ -126,7 +127,7 @@ select{font:inherit;padding:7px 10px;border-radius:8px;border:1.5px solid #cfc7b
 .two-col .h{font-weight:700}
 @media (max-width:600px){h1{font-size:1.6rem}.two-col{grid-template-columns:1fr}input.gap{width:7.5em}}
 </style>
-<script src="/french/salon.js" defer></script>
+<script src="/french/salon.js"></script>
 </head>
 <body>
 <header>
@@ -360,7 +361,7 @@ select{font:inherit;padding:7px 10px;border-radius:8px;border:1.5px solid #cfc7b
 <!-- ============ 6. REVISION ============ -->
 <section class="view" id="v-revision">
   <h2 style="margin-top:.4em">My mistakes (review deck)</h2>
-  <p class="muted">Everything you got wrong anywhere on the page lands here. Answer a card correctly <b>twice</b> to retire it. Come back tomorrow: spaced retrieval is what makes it stick. Saved in this browser only.</p>
+  <p class="muted">Everything you get wrong anywhere on the page becomes a card in the Salon deck. Each card comes back just before you would forget it: in a few minutes, then days, then weeks. Type the answer or reveal it, then grade yourself honestly. All your cards from every lesson are also in <a href="/french/revision/">Révision</a>.</p>
   <div class="card" id="revArea"></div>
 </section>
 </main>
@@ -417,14 +418,21 @@ function toast(m){const d=document.createElement("div");d.textContent=m;d.style.
 
 /* storage */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let REVIEW=store.get("e437_review",[]);
-function saveReview(){store.set("e437_review",REVIEW);$("#revBadge").textContent=REVIEW.length}
-function addMistake(q,answers,why){
-  const id=norm(q)+"|"+answers[0];
-  const ex=REVIEW.find(r=>r.id===id);
-  if(ex){ex.hits=0;} else REVIEW.push({id,q,a:answers,why:why||"",hits:0});
-  saveReview();
+/* Le Salon: every answer goes to the Salon (stats, XP); every mistake becomes a card in the Salon deck.
+   The old per-page deck ("e437_review") was moved into the Salon deck on the first visit. */
+const SL="echange-43-7", SXS=new Set();
+function salonRec(q,answers,ok,why){
+  const key=norm(q)+"|"+answers[0], kind=/^🗣/.test(q)?"o":/^Traduis/.test(q)?"v":"w";
+  try{
+    if(SXS.has(key)){ if(!ok) Salon.srs.miss(SL,key,{q,a:answers,n:why||"",k:kind}); return; }
+    SXS.add(key);
+    Salon.answer(SL,ok,{key,card:ok?null:{q,a:answers,n:why||"",k:kind}});
+  }catch(e){}
 }
+function saveReview(){try{$("#revBadge").textContent=Salon.srs.count({l:SL})}catch(e){}}
+function addMistake(q,answers,why){ salonRec(q,answers,false,why); saveReview(); }
+function addRight(q,answers){ salonRec(q,answers,true); }
+try{Salon.on(saveReview)}catch(e){}
 
 /* accent bar */
 let lastInput=null;
@@ -521,7 +529,7 @@ function renderVerb(){
     <div class="row" style="margin-top:12px"><button class="pri" id="fillChk">Check</button><button id="fillShow">Show answers</button><span class="score" id="fillScore"></span></div>`;
     const ins=$$("input",A);
     ins.forEach((inp,k)=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){(ins[k+1]||$("#fillChk")).focus()}}));
-    $("#fillChk").onclick=()=>{let ok=0;ins.forEach(inp=>{const i=+inp.dataset.i,ans=d.f[i];const r=judge(inp.value.replace(/^que\s+(j'|je|tu|il|elle|on|nous|vous|ils|elles)\s*/i,"").replace(/^qu'(il|elle|ils|elles|on)\s*/i,""),[ans]);inp.className=r==="ok"?"ok":r==="accent"?"warn":"bad";if(r==="ok")ok++;else addMistake(`(${v}) ${PSHORT[i]} ___`,[ans],tipFor(v))});$("#fillScore").textContent=`${ok}/6`+(ok===6?" 🎉":"")};
+    $("#fillChk").onclick=()=>{let ok=0;ins.forEach(inp=>{const i=+inp.dataset.i,ans=d.f[i];const r=judge(inp.value.replace(/^que\s+(j'|je|tu|il|elle|on|nous|vous|ils|elles)\s*/i,"").replace(/^qu'(il|elle|ils|elles|on)\s*/i,""),[ans]);inp.className=r==="ok"?"ok":r==="accent"?"warn":"bad";if(r==="ok"){ok++;addRight(`(${v}) ${PSHORT[i]} ___`,[ans])}else addMistake(`(${v}) ${PSHORT[i]} ___`,[ans],tipFor(v))});$("#fillScore").textContent=`${ok}/6`+(ok===6?" 🎉":"")};
     $("#fillShow").onclick=()=>ins.forEach(inp=>{inp.value=d.f[+inp.dataset.i];inp.className=""});
     ins[0].focus();
   }
@@ -569,7 +577,7 @@ function startRapid(dict){
     let val=$("#rIn").value.replace(/^que\s+(j'|je|tu|il|elle|on|nous|vous|ils|elles)\s*/i,"").replace(/^qu'(il|elle|ils|elles|on)\s*/i,"").replace(/^j'/i,"");
     const r=judge(val,[c.a]);if(r==="empty")return;
     rState.n++;const fb=$("#rFb");fb.classList.add("show");
-    if(r==="ok"){rState.ok++;rState.streak++;fb.className="center fb show ok";fb.innerHTML="✓ "+withPro(c.i,c.a,true);
+    if(r==="ok"){rState.ok++;rState.streak++;addRight(`(${c.v}) ${PSHORT[c.i]} ___`,[c.a]);fb.className="center fb show ok";fb.innerHTML="✓ "+withPro(c.i,c.a,true);
       if(rState.streak>rState.best){rState.best=rState.streak;store.set("e437_best",rState.best)}}
     else{rState.streak=0;fb.className="center fb show "+(r==="accent"?"warn":"bad");fb.innerHTML=(r==="accent"?"Almost, check the accents: ":"✗ ")+"<b>"+withPro(c.i,c.a,true)+"</b> "+spk(withPro(c.i,c.a,true));
       addMistake(`(${c.v}) ${PSHORT[c.i]} ___`,[c.a],tipFor(c.v))}
@@ -625,7 +633,7 @@ function gapSet(box,items,opts={}){
     inp.className="gap "+(r==="ok"?"ok":r==="accent"?"warn":"bad");
     fb.className="fb show "+(r==="ok"?"ok":r==="accent"?"warn":"bad");
     fb.innerHTML=r==="ok"?("✓ "+(it.why||"")):(r==="accent"?"Almost, check the accents: ":"✗ Answer: ")+"<b>"+it.a[0]+"</b>"+(it.why?" · "+it.why:"");
-    if(r!=="ok") addMistake(it.s+(it.inf?` (${it.inf})`:""),it.a,it.why);
+    if(r!=="ok") addMistake(it.s+(it.inf?` (${it.inf})`:""),it.a,it.why); else addRight(it.s+(it.inf?` (${it.inf})`:""),it.a);
     return r==="ok";
   };
   rows.forEach((row,k)=>$("input",row).addEventListener("keydown",e=>{if(e.key==="Enter"){checkOne(row);const nx=rows[k+1];if(nx)$("input",nx).focus()}}));
@@ -642,7 +650,7 @@ function mcqSet(box,items){
       if(row.dataset.done)return;row.dataset.done=1;done++;
       const right=b.dataset.o===it.a;if(right)ok++;
       $$(".opts button",row).forEach(x=>{x.disabled=true;if(x.dataset.o===it.a)x.classList.add("right")});
-      if(!right){b.classList.add("wrong");addMistake(it.q,[it.a],it.why)}
+      if(!right){b.classList.add("wrong");addMistake(it.q,[it.a],it.why)} else addRight(it.q,[it.a]);
       const fb=$(".fb",row);fb.className="fb show "+(right?"ok":"bad");
       const full=it.q.replace("___",it.a);
       fb.innerHTML=(right?"✓ ":"✗ ")+(it.why||"")+" "+spk(full);
@@ -663,8 +671,8 @@ function transformSet(box,items){
       fb.className="fb show "+(r==="ok"?"ok":r==="accent"?"warn":"bad");
       fb.innerHTML=(r==="ok"?"✓ ":r==="accent"?"Almost, check the accents. Model: ":"Model answer: ")+"<b>"+it.a[0]+"</b> "+spk(it.a[0])+(it.why?`<br><span class="hint">${it.why}</span>`:"")+
         (r==="bad"?` <button class="sm" data-self>I had it right (different wording)</button>`:"");
-      if(r!=="ok")addMistake("Transforme : "+it.src+(it.cue?" → "+it.cue:""),it.a,it.why);
-      const sb=$("[data-self]",fb);if(sb)sb.onclick=()=>{REVIEW=REVIEW.filter(x=>x.id!==norm("Transforme : "+it.src+(it.cue?" → "+it.cue:""))+"|"+it.a[0]);saveReview();inp.className="wide ok";ok++;sb.remove();upd()};
+      if(r!=="ok")addMistake("Transforme : "+it.src+(it.cue?" → "+it.cue:""),it.a,it.why); else addRight("Transforme : "+it.src+(it.cue?" → "+it.cue:""),it.a);
+      const sb=$("[data-self]",fb);if(sb)sb.onclick=()=>{try{Salon.srs.remove(SL+"|"+norm("Transforme : "+it.src+(it.cue?" → "+it.cue:""))+"|"+it.a[0])}catch(e){}saveReview();inp.className="wide ok";ok++;sb.remove();upd()};
       upd();
     };
     const upd=()=>$(".score",box).textContent=`${ok}/${n} checked (of ${items.length})`;
@@ -677,7 +685,7 @@ function sortSet(box,items){
   <div class="chips">${shuffle(items).map(it=>`<div class="chip" data-a="${it.a}" data-w="${esc(it.w)}"><span>${it.w}…</span><button data-c="S">S</button><button data-c="I">I</button></div>`).join("")}</div>
   <div class="row" style="margin-top:14px"><button class="pri" data-act="chk">Check</button><button data-act="redo">🔀 Restart</button><span class="score"></span></div>`;
   $$(".chip",box).forEach(ch=>$$("button",ch).forEach(b=>b.onclick=()=>{ch.dataset.p=b.dataset.c;$$("button",ch).forEach(x=>x.className="");b.className=b.dataset.c==="S"?"sel-s":"sel-i";ch.classList.remove("ok","bad")}));
-  $('[data-act=chk]',box).onclick=()=>{let ok=0;$$(".chip",box).forEach(ch=>{const r=ch.dataset.p===ch.dataset.a;ch.classList.toggle("ok",r);ch.classList.toggle("bad",!r);if(r)ok++;else if(ch.dataset.p)addMistake(`Subjonctif (S) ou indicatif (I) ? « ${ch.dataset.w}… »`,[ch.dataset.a],"")});$(".score",box).textContent=`${ok}/${items.length}`};
+  $('[data-act=chk]',box).onclick=()=>{let ok=0;$$(".chip",box).forEach(ch=>{const r=ch.dataset.p===ch.dataset.a;ch.classList.toggle("ok",r);ch.classList.toggle("bad",!r);if(r){ok++;addRight(`Subjonctif (S) ou indicatif (I) ? « ${ch.dataset.w}… »`,[ch.dataset.a])}else if(ch.dataset.p)addMistake(`Subjonctif (S) ou indicatif (I) ? « ${ch.dataset.w}… »`,[ch.dataset.a],"")});$(".score",box).textContent=`${ok}/${items.length}`};
   $('[data-act=redo]',box).onclick=()=>sortSet(box,items);
 }
 
@@ -834,8 +842,8 @@ function renderSpeak(cat){
   $$(".speak-card",area).forEach((c,k)=>{
     const [sit,model]=SPEAK[cat][k];
     $("[data-rev]",c).onclick=()=>{$(".model",c).classList.add("show");speak(model)};
-    $("[data-ok]",c).onclick=()=>{c.style.opacity=.55;toast("Bravo !")};
-    $("[data-no]",c).onclick=()=>{addMistake("🗣 "+sit,[model],"Say it aloud, then type it.");toast("Added to review")};
+    $("[data-ok]",c).onclick=()=>{c.style.opacity=.55;addRight("🗣 "+sit,[model]);toast("Bravo !")};
+    $("[data-no]",c).onclick=()=>{addMistake("🗣 "+sit,[model],"Say it aloud, then compare with the model.");toast("Added to review")};
   });
 }
 
@@ -873,34 +881,30 @@ function flashcards(box,name){
     <div class="row" style="justify-content:center">${spk(c[0])}<button id="fcNo">↺ Again</button><button class="pri" id="fcYes">✓ Got it</button></div>`;
     $("#fcCard").onclick=()=>{fcState.flip=!fcState.flip;draw();if(fcState.flip&&fcState.dir==="en")speak(c[0])};
     $("#fcDir").onclick=()=>{fcState.dir=fcState.dir==="fr"?"en":"fr";fcState.flip=false;draw()};
-    $("#fcYes").onclick=()=>{fcState.i++;fcState.flip=false;draw()};
+    $("#fcYes").onclick=()=>{const q="Traduis en français : "+c[1],a=[c[0].replace(/ \((m|f)\.\)/,"")];try{if(!Salon.srs.has(SL,norm(q)+"|"+a[0]))Salon.srs.add(SL,norm(q)+"|"+a[0],{q,a,n:c[2],k:"v"},3)}catch(e){}addRight(q,a);fcState.i++;fcState.flip=false;draw()};
     $("#fcNo").onclick=()=>{addMistake("Traduis en français : "+c[1],[c[0].replace(/ \((m|f)\.\)/,"")],c[2]);fcState.deck.push(c);fcState.i++;fcState.flip=false;draw()};
   };
   draw();
 }
 
-/* ================= REVIEW ================= */
+/* ================= REVIEW (the Salon deck, this lesson's cards) ================= */
 function renderReview(){
   const A=$("#revArea");
-  if(!REVIEW.length){A.innerHTML=`<p class="center">Nothing to review 🎉. Go and make some mistakes in the exercises: that's how you learn!</p>`;return}
-  const q=shuffle(REVIEW).slice(0,12);
-  A.innerHTML=`<div class="row"><span class="hint">${REVIEW.length} card(s) in the deck · session of ${q.length}</span><span class="sp"></span><button class="sm" id="revClear">Empty the deck</button></div>`+
-   q.map((r,k)=>`<div class="item" data-k="${k}"><div>${esc(r.q).replace("___","<b>____</b>")} <span class="hint">· ${"●".repeat(r.hits)}${"○".repeat(2-r.hits)}</span></div><div class="row" style="margin-top:6px"><input type="text" style="flex:1" autocomplete="off" spellcheck="false" placeholder="your answer"><button class="sm pri">OK</button></div><div class="fb"></div></div>`).join("")+
-   `<div class="row" style="margin-top:12px"><button class="acc" onclick="renderReview()">🔀 New session</button></div>`;
-  $("#revClear").onclick=()=>{if(A.dataset.c){REVIEW=[];saveReview();renderReview();delete A.dataset.c}else{A.dataset.c=1;$("#revClear").textContent="Click again to confirm"}};
-  $$(".item",A).forEach(row=>{
-    const r=q[+row.dataset.k],inp=$("input",row),fb=$(".fb",row);
-    const go=()=>{
-      if(row.dataset.done)return;
-      let val=inp.value; const res=judge(val,r.a); if(res==="empty")return; row.dataset.done=1;
-      const live=REVIEW.find(x=>x.id===r.id);
-      if(res==="ok"){ if(live){live.hits++; if(live.hits>=2) REVIEW=REVIEW.filter(x=>x.id!==r.id);} inp.className="ok"; fb.className="fb show ok"; fb.innerHTML="✓ "+(live&&live.hits<2?"one more time next session":"retired 🎓")+" "+spk(r.a[0]); }
-      else { if(live) live.hits=0; inp.className=res==="accent"?"warn":"bad"; fb.className="fb show bad"; fb.innerHTML="Answer: <b>"+esc(r.a[0])+"</b> "+spk(r.a[0])+(r.why?`<br><span class="hint">${r.why}</span>`:""); }
-      saveReview();
-    };
-    $("button",row).onclick=go; inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
-  });
+  A.innerHTML='<p class="hint">Loading…</p>';
+  Salon.need().then(P=>P.review(A,{l:SL,limit:25,onDone:saveReview})).catch(()=>{A.innerHTML='<p>Could not load the review. <a href="/french/revision/?l='+SL+'">Open it in Révision</a>.</p>'});
 }
+
+/* ================= Le Salon: totals and content for the Parler and Lexique pages ================= */
+try{
+  const n=Object.values(COURSE).reduce((a,l)=>a+l.length,0)+MOOD.length+REL.length+SORT.length+TRANS.length+TENSE.length+
+    Object.values(SPEAK).reduce((a,l)=>a+l.length,0)+DORD_MCQ.length+POIL_MCQ.length+Object.values(VOC).reduce((a,l)=>a+l.length,0)+Object.keys(V).length*6;
+  Salon.total(SL,n);
+}catch(e){}
+window.SALON_DATA={
+  oral:Object.entries(SPEAK).flatMap(([cat,l])=>l.map(([p,m])=>({p,m,pl:"en",t:cat.replace(/^\S+\s/,"")}))),
+  lex:Object.entries(VOC).flatMap(([cat,l])=>l.map(([fr,en,x])=>({fr,en,def:"",ex:x||"",g:cat})))
+    .concat(Object.entries(V).map(([v,d])=>({fr:v+" → "+withPro(0,d.f[0],true)+", "+withPro(3,d.f[3],true),en:d.en,def:"subjonctif présent · "+d.f.map((f,i)=>withPro(i,f,true)).join(", "),ex:"",g:"Verbes au subjonctif"})))
+};
 
 /* ================= INIT ================= */
 renderVerb();

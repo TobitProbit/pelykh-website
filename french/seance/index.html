@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<title>Séance du jour · Le Salon</title>
+<meta name="description" content="Le Salon's daily session: the review cards due today, five lines to say out loud, then the next lesson step. About fifteen minutes.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css">
+<script src="/french/salon.js"></script>
+<script src="/french/assets/practice.js"></script>
+<script src="/french/assets/content.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="tool-h">
+    <p class="kick">Quinze minutes, tous les jours.</p>
+    <h1>Séance du jour</h1>
+    <p class="lede" lang="en">Three steps, in the order that works best: first what you're about to forget, then speaking, then something new.</p>
+  </header>
+  <div class="ss-steps" id="steps"></div>
+  <div class="panel" id="stage"></div>
+  <div class="toolbar"><span class="sp"></span><button class="btn sm ghost" id="skip" type="button">Passer cette étape →</button></div>
+</div>
+<script>
+(function(){
+var S=Salon,P=SalonPractice,esc=S.esc,C=window.SALON_CONTENT||{oral:[]};
+var T=S.today(),sess=S.get("salon-session",null);
+if(!sess||sess.d!==T)sess={d:T,step:0,done:false,rev:0,oral:0};
+if(!sess.lesson||!S.BY[sess.lesson]){var r0=S.next();sess.lesson=r0.info.slug;sess.why=r0.why;S.put("salon-session",sess);}
+function save(){S.put("salon-session",sess);}
+var stage=document.getElementById("stage");
+var dueAtStart=S.srs.count(),REV=Math.min(15,dueAtStart),rec={info:S.lessonInfo(sess.lesson),why:sess.why||"Leçon du jour"};
+var STEPS=[
+  {t:"1 · Révision",d:function(){return sess.step>0?sess.rev+" cartes":(REV?REV+" cartes · ≈ 5 min":"Rien à revoir");}},
+  {t:"2 · Parler",d:function(){return sess.step>1?sess.oral+" phrases dites":"5 phrases à voix haute · ≈ 3 min";}},
+  {t:"3 · Leçon",d:function(){return esc(rec.info.lesson.t)+" · "+rec.info.lesson.min+" min";}}
+];
+function steps(){
+  document.getElementById("steps").innerHTML=STEPS.map(function(s,i){return '<div class="ss-step'+(i<sess.step?" ok":i===sess.step?" on":"")+'"><b>'+s.t+'</b>'+s.d()+'</div>';}).join("");
+  document.getElementById("skip").hidden=sess.step>=2;
+}
+function go(n){sess.step=n;save();steps();render();window.scrollTo({top:0});}
+function nextBtn(label,n){return '<div class="modes" style="margin-top:14px"><button type="button" class="btn solid nxs">'+label+'</button></div>';}
+function render(){
+  S.stop();
+  if(sess.step===0){
+    if(!S.srs.count()){stage.innerHTML='<div class="done-box"><span class="big">✓</span><b>Rien à revoir aujourd\'hui.</b><p class="mini">Vos cartes reviendront quand il le faudra.</p>'+nextBtn("Étape 2 : parler →")+'</div>';stage.querySelector(".nxs").onclick=function(){go(1);};return;}
+    P.review(stage,{limit:REV||15,onDone:function(st){sess.rev+=st.n;save();steps();
+      var b=document.createElement("div");b.innerHTML=nextBtn("Étape 2 : parler →");stage.appendChild(b);b.querySelector(".nxs").onclick=function(){go(1);};}});
+  } else if(sess.step===1){
+    P.studio(stage,{items:oral(),onDone:function(){sess.oral=5;save();var b=document.createElement("div");b.innerHTML=nextBtn("Étape 3 : la leçon →");stage.appendChild(b);b.querySelector(".nxs").onclick=function(){go(2);};}});
+    stage.addEventListener("click",function f(e){if(e.target.closest(".ez,.hd")){sess.oral=Math.min(5,(sess.oral||0)+1);save();steps();}});
+  } else if(sess.step===2){
+    var x=rec.info,l=x.lesson,u=S.unitOf(l.unit);
+    stage.innerHTML='<div class="rv"><div class="rv-card" style="background:var(--paper)"><div class="rv-src">'+esc(rec.why)+' · '+esc(u.t)+'</div>'+
+      '<div style="display:flex;gap:16px;align-items:center"><span class="glyph" style="--c1:'+l.c1+';--c2:'+l.c2+';width:64px;height:64px;font-size:22px">'+esc(l.big)+'</span><div><h2 style="margin:0">'+esc(l.t)+'</h2><div class="mini">'+esc(l.s)+' · '+l.min+' min</div></div></div>'+
+      '<p lang="en">'+esc(l.d)+'</p><p class="mini">Niveau : <b>'+S.LEVELS[x.level]+'</b>'+(x.total?' · '+Math.round(x.cov*100)+' % des exercices réussis':'')+(x.due?' · '+x.due+' cartes à revoir dans cette leçon':'')+'</p>'+
+      '<p class="mini" lang="en">'+(x.level===0?"Start with the explanation tab, then the exercises.":x.level<3?"Do the mixed run or the next exercise set you haven't finished. Ten minutes is enough.":"Go for speed: the 60-second challenges and the speaking tab.")+'</p>'+
+      '<div class="modes" style="justify-content:flex-start"><a class="btn solid open" href="'+l.href+'">Ouvrir la leçon →</a><button type="button" class="btn ghost fin">J\'ai fini pour aujourd\'hui</button></div></div></div>';
+    stage.querySelector(".open").onclick=function(){sess.done=true;sess.step=2;save();};
+    stage.querySelector(".fin").onclick=function(){sess.done=true;go(3);};
+  } else {
+    var st=S.stats();
+    stage.innerHTML='<div class="done-box"><span class="big">🎉</span><b>Séance terminée.</b><p>'+st.xp+' XP aujourd\'hui (objectif '+st.goal+') · série de '+st.streak+' jour'+(st.streak>1?'s':'')+'.</p>'+
+      '<p class="mini" lang="en">Short and often beats long and rare. See you tomorrow. On the way: <a href="/french/parler/#trajet">Mode trajet</a>.</p><div class="modes"><a class="btn" href="/french/">Retour au Salon</a><a class="btn solid" href="'+rec.info.lesson.href+'">Continuer la leçon</a></div></div>';
+  }
+}
+function oral(){
+  var s=S.read(),recent=S.LESSONS.filter(function(l){return (s.last[l.slug]||0)>Date.now()-14*864e5;}).map(function(l){return l.slug;});
+  if(recent.indexOf(rec.info.slug)<0)recent.push(rec.info.slug);
+  var due=S.srs.due({k:"o"}).slice(0,3).map(function(c){return {l:c.l,p:c.q.replace(/^🗣\s*/,""),m:Array.isArray(c.a)?c.a[0]:c.a,t:c.n,rk:c.id.slice(c.l.length+1)};});
+  var pool=C.oral.filter(function(o){return recent.indexOf(o.l)>-1;});if(pool.length<5)pool=C.oral.slice();
+  return due.concat(P.shuffle(pool)).slice(0,5);
+}
+document.getElementById("skip").onclick=function(){go(Math.min(2,sess.step+1));};
+steps();render();
+})();
+</script>
+</body>
+</html>

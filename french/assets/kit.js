@@ -1,38 +1,34 @@
-/* Échange 45 · shared engine for every lesson in /french/echange-45/
+/* Le Salon · lesson kit, shared by every kit lesson (Échange 45 and the units after it).
    Tabs, French audio, exercise sets (choice, fill, match, stream, order, speak, flash),
-   a review deck of mistakes per lesson, and XP shared across the unit.
-   Each page: <body data-store="…" data-slug="…">, then Kit.mount({setId:{…}}). */
+   unit XP and titles. Every answer is reported to the Salon core (stats, XP, spaced repetition);
+   the Révision tab shows this lesson's cards from the Salon-wide deck.
+   Each page: <body data-slug="…" [data-lesson="catalog slug"] [data-unit="e45"]>, then Kit.mount({setId:{…}}).
+   Needs /french/salon.js in the <head>. */
 (function () {
 "use strict";
 
-var LESSONS = [
-  { slug: "se-ou-pas-se",         t: "Se ou pas se ?",            s: "Verbes pronominaux · accord" },
-  { slug: "questions",            t: "Pardon ?",                   s: "Questions · lequel" },
-  { slug: "le-temps-qui-passe",   t: "Le temps qui passe",         s: "Pendant, depuis, dans…" },
-  { slug: "fabrique-a-noms",      t: "La fabrique à noms",         s: "Adjectif → nom" },
-  { slug: "sens-et-corps",        t: "Les cinq sens et le corps",  s: "Sens · nez · mains" },
-  { slug: "meteo-betes-fleurs",   t: "Météo, bêtes et fleurs",     s: "Nuances · images" },
-  { slug: "bistrot-et-coulisses", t: "Du bistrot aux coulisses",   s: "Argot · politique" }
-];
-LESSONS.forEach(function (l) { l.href = "/french/echange-45/" + l.slug + "/"; l.store = "e45-" + l.slug; });
+var SA = window.Salon;
+var B = document.body, SLUG = B.dataset.slug || "";
+var LID = B.dataset.lesson || (SLUG ? "echange-45-" + SLUG : "");
+var UNIT = B.dataset.unit || (LID && SA.BY[LID] ? SA.BY[LID].unit : "e45");
+var U = SA.unitOf(UNIT) || { t: "Échange 45", hub: "/french/echange-45/" };
+var LESSONS = SA.lessonsOf(UNIT).map(function (l) {
+  return { slug: l.slug.replace(/^echange-\d+-/, ""), id: l.slug, t: l.t, s: l.s, href: l.href };
+});
 
-var B = document.body, STORE = B.dataset.store || "e45-misc", SLUG = B.dataset.slug || "";
-
-/* ---------- storage ---------- */
-function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
-function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-var weak = get(STORE, {}), cards = get(STORE + "-cards", {});
-if (typeof weak !== "object" || Array.isArray(weak)) weak = {};
-function plain(h) { var d = document.createElement("div"); d.innerHTML = String(h == null ? "" : h); return (d.textContent || "").replace(/\s+/g, " ").trim(); }
-function miss(key, card) {
-  weak[key] = Math.min((weak[key] || 0) + 1, 3);
-  if (card) cards[key] = { q: card.q, a: card.a, n: card.n || "" };
-  put(STORE, weak); put(STORE + "-cards", cards); badge();
+/* ---------- storage and the Salon deck ---------- */
+var get = SA.get, put = SA.put, plain = SA.plain;
+function lid(it) { return (it && it.lesson) || LID; }
+function miss(key, card, it) {
+  var l = lid(it); if (!l) return;
+  SA.answer(l, false, { key: key, card: card, xp: 0 }); badge();
 }
-function hit(key) {
-  if (weak[key] > 0) { weak[key]--; if (!weak[key]) delete weak[key]; put(STORE, weak); badge(); }
+function hit(key, it) {
+  var l = lid(it); if (!l) return;
+  SA.answer(l, true, { key: key, xp: 0 }); badge();
 }
-function dueCount() { var n = 0; for (var k in weak) if (weak[k] > 0 && cards[k]) n++; return n; }
+function soft(it) { var l = lid(it); if (l) SA.answer(l, false, { xp: 0 }); }
+function dueCount() { return LID ? SA.srs.count({ l: LID }) : 0; }
 
 /* ---------- XP and encouragement ---------- */
 var XPK = "e45-xp", xp = +get(XPK, 0) || 0;
@@ -40,6 +36,7 @@ var LEVELS = [[0, "Touriste"], [150, "Habitué"], [400, "Pilier de bistrot"], [9
 function level() { var l = LEVELS[0]; LEVELS.forEach(function (x) { if (xp >= x[0]) l = x; }); return l[1]; }
 function renderXP() { var el = document.getElementById("xp"); if (el) el.innerHTML = "<b>" + xp + " XP</b>" + level(); }
 function gain(n) {
+  SA.xp(n);
   var before = level(); xp += n; put(XPK, xp); renderXP();
   if (level() !== before) toast("Nouveau titre : " + level() + " 🎉");
 }
@@ -149,8 +146,8 @@ function rChoice(el, def, id) {
           if (arr(it.a).indexOf(x.innerHTML) > -1 || arr(it.a).map(plain).indexOf(plain(x.innerHTML)) > -1) x.classList.add("ok");
           else if (x === b) x.classList.add("bad"); else x.classList.add("dim");
         });
-        if (good) { st.ok++; gain(10); right(); hit(key); }
-        else { wrong(); miss(key, { q: it.q || it.audio, a: arr(it.a)[0], n: it.n }); }
+        if (good) { st.ok++; gain(10); right(); hit(key, it); }
+        else { wrong(); miss(key, { q: it.q || it.audio, a: arr(it.a)[0], n: it.n }, it); }
         st.done++; st.res.push({ it: it, ok: good });
         var qt = d.querySelector(".qt"); if (qt) qt.classList.remove("blur");
         var n = d.querySelector(".note");
@@ -191,15 +188,15 @@ function rFill(el, def, id) {
       var v = input.value; if (!v.trim()) { input.focus(); return; }
       var ans = arr(it.a), n = norm(v), f = fold(v);
       if (ans.some(function (a) { return norm(a) === n; })) {
-        input.className = "ok"; if (tries === 0) { gain(10); hit(key); } else gain(4); right();
+        input.className = "ok"; if (tries === 0) { gain(10); hit(key, it); } else { gain(4); soft(it); } right();
         finish(true, '<b class="v">✓ ' + (tries ? "Corrigé, bravo." : "Exact.") + "</b>");
       } else if (ans.some(function (a) { return fold(a) === f; })) {
-        input.className = "near"; wrong(); miss(key, { q: it.q, a: ans[0], n: "Attention aux accents ou aux traits d'union. " + (it.n || "") });
+        input.className = "near"; wrong(); miss(key, { q: it.q, a: ans, n: "Attention aux accents ou aux traits d'union. " + (it.n || "") }, it);
         finish(false, '<b class="x">Presque :</b> attention aux accents ou aux traits d\'union → <b>' + ans[0] + "</b>.");
       } else {
         tries++; input.className = "bad"; input.classList.add("shake");
         setTimeout(function () { input.classList.remove("shake"); }, 400);
-        if (tries >= 2) { wrong(); miss(key, { q: it.q, a: ans[0], n: it.n }); finish(false, '<b class="x">✗</b> La réponse : <b>' + ans[0] + "</b>."); }
+        if (tries >= 2) { wrong(); miss(key, { q: it.q, a: ans, n: it.n }, it); finish(false, '<b class="x">✗</b> La réponse : <b>' + ans[0] + "</b>."); }
         else { note.innerHTML = "Pas tout à fait. Encore un essai" + (it.h ? " : " + it.h : "") + "."; note.classList.add("on"); input.select(); }
       }
     }
@@ -210,7 +207,7 @@ function rFill(el, def, id) {
     };
     d.querySelector(".sl").onclick = function () {
       if (closed) return; input.value = arr(it.a)[0]; input.className = "bad"; wrong();
-      miss(key, { q: it.q, a: arr(it.a)[0], n: it.n }); finish(false, "La réponse : <b>" + arr(it.a)[0] + "</b>.");
+      miss(key, { q: it.q, a: arr(it.a), n: it.n }, it); finish(false, "La réponse : <b>" + arr(it.a)[0] + "</b>.");
     };
     sh.body.appendChild(d);
   });
@@ -399,7 +396,7 @@ function rSpeak(el, def, id) {
   $(".p1").onclick = function () { say(items[i].m, .95); };
   $(".p2").onclick = function () { say(items[i].m, .65); };
   $(".ez").onclick = function () { gain(6); hit(id + ":" + i); if (i < items.length - 1) { i++; show(); } else toast("Toutes les situations faites. Bravo !"); };
-  $(".hd").onclick = function () { var it = items[i]; miss(id + ":" + i, { q: "À l'oral : " + plain(it.p), a: plain(it.m), n: it.t }); toast("Ajouté à la révision."); if (i < items.length - 1) { i++; show(); } };
+  $(".hd").onclick = function () { var it = items[i]; miss(id + ":" + i, { q: "🗣 " + plain(it.p), a: plain(it.m), n: it.t, k: "o" }); toast("Ajouté à la révision."); if (i < items.length - 1) { i++; show(); } };
   $(".pv").onclick = function () { if (i > 0) { i--; show(); } };
   $(".nx").onclick = function () { if (i < items.length - 1) { i++; show(); } };
   function stop() { auto = false; clearTimeout(timer); if (SP) speechSynthesis.cancel(); $(".tj").textContent = "🎧 Mode trajet (mains libres)"; }
@@ -442,47 +439,24 @@ function rFlash(el, def, id) {
     }
     fl.onclick = flip; fl.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } };
     sh.body.querySelector(".au").onclick = function () { say(def.sayBack ? c.b + ". " + (c.x || "") : c.f + ". " + (c.x || ""), .95); };
-    sh.body.querySelector(".kn").onclick = function () { gain(3); hit(id + ":" + def.cards.indexOf(c)); i++; draw(); };
-    sh.body.querySelector(".no").onclick = function () { miss(id + ":" + def.cards.indexOf(c), { q: c.f, a: plain(c.b), n: c.x ? plain(c.x) : "" }); i++; draw(); };
+    sh.body.querySelector(".kn").onclick = function () {
+      var k = id + ":" + def.cards.indexOf(c); gain(3);
+      if (LID && !SA.srs.has(LID, k)) SA.srs.add(LID, k, { q: c.f, a: plain(c.b), n: c.x ? plain(c.x) : "", k: "v" }, 3);
+      hit(k); i++; draw();
+    };
+    sh.body.querySelector(".no").onclick = function () { miss(id + ":" + def.cards.indexOf(c), { q: c.f, a: plain(c.b), n: c.x ? plain(c.x) : "", k: "v" }); i++; draw(); };
     if (!SP) sh.body.querySelector(".au").hidden = true;
   }
   start();
 }
 
-/* ---------- review deck ---------- */
+/* ---------- review: this lesson's cards in the Salon deck ---------- */
 function rReview(el) {
-  var keys = Object.keys(weak).filter(function (k) { return weak[k] > 0 && cards[k]; });
-  keys = shuffle(keys).sort(function (a, b) { return weak[b] - weak[a]; });
-  el.innerHTML = "";
-  if (!keys.length) {
-    el.innerHTML = '<div class="card empty"><span class="big">Rien à revoir.</span>Chaque erreur faite dans cette leçon arrive ici, et repart quand vous la réussissez. Allez tenter un défi chronométré !</div>';
-    return;
-  }
-  var i = 0, box = document.createElement("div"); box.className = "card"; el.appendChild(box);
-  function draw() {
-    keys = keys.filter(function (k) { return weak[k] > 0; });
-    if (!keys.length) { rReview(el); toast("Révision terminée. Impeccable !"); return; }
-    if (i >= keys.length) i = 0;
-    var k = keys[i], c = cards[k];
-    box.innerHTML = '<p class="mini">' + keys.length + " carte" + (keys.length > 1 ? "s" : "") + " à revoir · " + "●".repeat(weak[k]) + " (plus il y a de points, plus vous l'avez ratée)</p>" +
-      '<p class="q fr" style="font-size:clamp(19px,2.4vw,24px)">' + plain(c.q) + "</p>" +
-      '<div class="acts"><button type="button" class="btn solid sh">Voir la réponse</button></div><div class="note"></div>';
-    box.querySelector(".sh").onclick = function () {
-      var n = box.querySelector(".note");
-      n.innerHTML = "<b>" + c.a + "</b>" + (c.n ? "<br>" + c.n : "") + " " + sayBtn(c.a); n.classList.add("on");
-      var a = box.querySelector(".acts");
-      a.innerHTML = '<button type="button" class="btn solid ok">Je l\'avais ✓</button><button type="button" class="btn again">Encore ↺</button>';
-      a.querySelector(".ok").onclick = function () { hit(k); gain(5); draw(); };
-      a.querySelector(".again").onclick = function () { i++; draw(); };
-    };
-  }
-  draw();
-  var clr = document.createElement("p"); clr.className = "mini"; clr.style.textAlign = "center";
-  clr.innerHTML = '<button type="button" class="btn sm ghost">Vider la révision de cette leçon</button>';
-  clr.querySelector("button").onclick = function () {
-    if (confirm("Effacer toutes les cartes à revoir de cette leçon ?")) { weak = {}; cards = {}; put(STORE, weak); put(STORE + "-cards", cards); badge(); rReview(el); }
-  };
-  el.appendChild(clr);
+  el.innerHTML = '<p class="mini">Chargement…</p>';
+  SA.need().then(function (P) {
+    el.innerHTML = '<p class="lead" lang="en">Every mistake in this lesson becomes a card. It comes back when you are about to forget it: a few minutes later, then days, then weeks. All your cards, from every lesson, are also in <a href="/french/revision/">Révision</a> and in the <a href="/french/seance/">Séance du jour</a>.</p><div class="panel"></div>';
+    P.review(el.querySelector(".panel"), { l: LID, limit: 25, onDone: badge });
+  }).catch(function () { el.innerHTML = '<p class="mini">La révision n\'a pas pu se charger. <a href="/french/revision/">Ouvrir la révision</a>.</p>'; });
 }
 function badge() {
   document.querySelectorAll("[data-review-badge]").forEach(function (b) { var n = dueCount(); b.textContent = n; b.hidden = !n; });
@@ -512,12 +486,12 @@ function tabs() {
 
 /* ---------- pager between lessons ---------- */
 function pager() {
-  var i = -1; LESSONS.forEach(function (l, k) { if (l.slug === SLUG) i = k; });
+  var i = -1; LESSONS.forEach(function (l, k) { if (l.id === LID) i = k; });
   if (i < 0) return;
   var p = LESSONS[i - 1], n = LESSONS[i + 1], nav = document.createElement("nav");
-  nav.className = "pager"; nav.setAttribute("aria-label", "Leçons de l'Échange 45");
+  nav.className = "pager"; nav.setAttribute("aria-label", "Leçons de l'unité " + U.t);
   nav.innerHTML = (p ? '<a href="' + p.href + '"><small>← Leçon ' + i + "</small><strong>" + p.t + "</strong></a>" : "<span></span>") +
-    '<a class="hub" href="/french/echange-45/"><strong>Échange 45</strong></a>' +
+    '<a class="hub" href="' + (U.hub || "/french/") + '"><strong>' + U.t + "</strong></a>" +
     (n ? '<a class="nx" href="' + n.href + '"><small>Leçon ' + (i + 2) + " →</small><strong>" + n.t + "</strong></a>" : '<a class="nx" href="/french/"><small>Fin de l\'unité →</small><strong>Le Salon</strong></a>');
   var m = document.querySelector("main"); if (m) m.appendChild(nav);
 }
@@ -526,8 +500,16 @@ function pager() {
 var R = { choice: rChoice, fill: rFill, match: rMatch, stream: rStream, order: rOrder, speak: rSpeak, flash: rFlash };
 var DEFS = {};
 function render(el, def) { el.innerHTML = ""; el.className = ""; R[def.type](el, def, el.getAttribute("data-set")); wireTts(el); }
+function countItems(def) {
+  if (def.items) return def.items.length;
+  if (def.pairs) return def.pairs.length;
+  if (def.cards) return def.cards.length;
+  return 0;
+}
 function mount(sets) {
   for (var k in sets) DEFS[k] = sets[k];
+  if (LID) { var n = 0; for (var k2 in sets) n += countItems(sets[k2]); SA.total(LID, n); }
+  SA.on(badge);
   document.querySelectorAll("[data-set]").forEach(function (el) {
     var def = DEFS[el.getAttribute("data-set")];
     if (def && R[def.type]) render(el, def);
@@ -535,5 +517,5 @@ function mount(sets) {
   wireTts(document); renderXP(); badge(); tabs(); pager();
 }
 
-window.Kit = { _defs: DEFS, mount: mount, say: say, toast: toast, LESSONS: LESSONS, get: get, put: put, gain: gain, plain: plain, sayBtn: sayBtn };
+window.Kit = { _defs: DEFS, mount: mount, say: say, toast: toast, LESSONS: LESSONS, LID: LID, UNIT: UNIT, get: get, put: put, gain: gain, plain: plain, sayBtn: sayBtn };
 })();

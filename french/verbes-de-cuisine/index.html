@@ -136,7 +136,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @media (max-width:460px){.panel{padding:18px 14px}.opt{font-size:16px}.q .ic.big{width:56px;height:56px;font-size:30px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script src="/french/salon.js" defer></script>
+<script src="/french/salon.js"></script>
 </head>
 <body>
 
@@ -349,7 +349,7 @@ function drawOrder(){const q=S.queue[S.i];const st=$("#stage");const n=q.r.steps
       }else drawOrder()}
     else{q.errs++;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),400)}
   }))}
-function grade(ok){const q=S.queue[S.i];if(!q.retry)S.answered++;
+function grade(ok){const q=S.queue[S.i];salonGrade(q,ok);if(!q.retry)S.answered++;
   if(ok){if(!q.retry)S.first++;S.streak++;S.best=Math.max(S.best,S.streak)}else{S.streak=0;S.missed.set(q.id,q);requeue(q)}
   if(q.t==="order")q.r.steps.forEach(()=>{});else mark(q.id,ok);progress()}
 function feedback(ok,q,extra){const x=q.x;const praise=["Exact !","Bravo !","C'est ça !","Parfait !","Très bien !"][Math.floor(Math.random()*5)];
@@ -387,7 +387,7 @@ function drawCard(){const x=C.deck[C.i];$("#ccount").textContent=`${C.i+1}/${C.d
     `<div class="face" id="face"><div class="row">${icon(x)}<span class="eyebrow">${x.v}</span></div><div class="def">${x.d}</div><div class="imp">Impératif : <b>${x.imp}</b></div><div class="ex">${ex}</div><div class="en">En anglais : ${x.en}</div><div>${sayBtn(ex)}</div></div>`:
     `<div class="face" id="face">${icon(x,true)}<div class="big">${x.v}</div><div class="hint">${x.cours?"Du cours":"Bonus"} · Quel est le geste ?</div><div>${sayBtn(x.v)}</div></div>`;
   $("#face").addEventListener("click",()=>{C.flip=!C.flip;drawCard();if(C.flip)say(ex)})}
-function cardNext(knew){const x=C.deck[C.i];mark(x.v,knew);if(!knew)C.deck.splice(Math.min(C.deck.length,C.i+5),0,x);C.i++;C.flip=false;if(C.i>=C.deck.length)return goHome();drawCard()}
+function cardNext(knew){const x=C.deck[C.i];salonCard(x,knew);mark(x.v,knew);if(!knew)C.deck.splice(Math.min(C.deck.length,C.i+5),0,x);C.i++;C.flip=false;if(C.i>=C.deck.length)return goHome();drawCard()}
 $("#cknow").addEventListener("click",()=>cardNext(true));$("#cagain").addEventListener("click",()=>cardNext(false));
 $("#cprev").addEventListener("click",()=>{if(C.i>0){C.i--;C.flip=false;drawCard()}});
 
@@ -399,6 +399,24 @@ document.addEventListener("keydown",e=>{
   if($("#play").hidden||e.target.tagName==="INPUT"||!S||S.locked)return;
   const n=parseInt(e.key,10);if(n>=1&&n<=4){const b=$("#o"+(n-1));if(b)b.click()}});
 showWeak();
+
+/* ---------- Le Salon: progress, spaced repetition, content for Parler and Lexique ---------- */
+const SL="verbes-de-cuisine";
+function salonQ(q){if(q.t==="order")return "Remettez dans l'ordre : "+q.r.n;if(q.t==="oral")return "🗣 Dictez la recette (vous) : "+q.cue;
+  let t=Salon.plain(q.prompt||"").replace(/_{3,}/g,"___");if(q.t==="mcq"&&q.opts&&!/___/.test(t))t+=" — "+q.opts.join(" / ");return t}
+function salonGrade(q,ok){try{const a=q.t==="order"?q.r.steps.join(" → "):q.t==="oral"?q.full:q.a;
+  Salon.answer(SL,ok,{key:q.tag+"|"+(q.id||""),card:ok?null:{q:salonQ(q),a:a,n:q.x?q.x.v+" = "+q.x.d+" · impératif : "+q.x.imp:"",k:q.t==="oral"?"o":"w"}})}catch(e){}}
+function salonCard(x,knew){try{const k="carte|"+x.v,card={q:x.v,a:x.d,n:"impératif : "+x.imp+" · "+fillS(x.s[0],x.imp),k:"v"};
+  if(knew){if(!Salon.srs.has(SL,k))Salon.srs.add(SL,k,card,3);Salon.answer(SL,true,{key:k,xp:3})}else Salon.answer(SL,false,{key:k,card:card,xp:1})}catch(e){}}
+try{
+  Salon.total(SL,V.length*3+RECIPES.length+ORAL.length);
+  Salon.migrateWeak(SL,weak,k=>{const x=BY[k];return x?{key:"carte|"+k,q:x.v,a:x.d,n:"impératif : "+x.imp,k:"v"}:null});
+}catch(e){}
+window.SALON_DATA={
+  oral:ORAL.map(o=>{const x=BY[o.v];return{p:"Dictez la recette, à l'impératif (vous) : "+o.cue,m:qOral(o).full,t:x.v+" = "+x.d}}),
+  lex:V.map(x=>({fr:x.v,en:x.en,def:x.d+" · impératif : "+x.imp,ex:fillS(x.s[0],x.imp)}))
+};
+
 })();
 </script>
 

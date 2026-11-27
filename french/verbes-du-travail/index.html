@@ -144,7 +144,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 @media (max-width:460px){.sheet{padding-left:38px;padding-right:14px;background-image:linear-gradient(90deg,transparent 24px,var(--margin) 24px,var(--margin) 25.5px,transparent 25.5px),repeating-linear-gradient(0deg,var(--line-strong) 0 1px,transparent 1px 32px),repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 8px)}.opt{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script src="/french/salon.js" defer></script>
+<script src="/french/salon.js"></script>
 </head>
 <body>
 
@@ -423,7 +423,7 @@ function render(){
     });
   }
 }
-function grade(ok){const q=S.queue[S.i];
+function grade(ok){const q=S.queue[S.i];salonGrade(q,ok);
   if(!q.retry)S.answered++;
   if(ok){if(!q.retry)S.firstTry++;S.streak++;S.best=Math.max(S.best,S.streak)}
   else{S.streak=0;S.missed.set(q.key+"|"+q.a,q);requeue(q)}
@@ -478,7 +478,7 @@ function drawCard(){
   $("#face").addEventListener("click",()=>{C.flip=!C.flip;drawCard();if(C.flip)say(c.ex)});
 }
 function cardNext(knew){
-  const c=C.deck[C.i];mark(c.v,knew);
+  const c=C.deck[C.i];salonCard(c,knew);mark(c.v,knew);
   if(!knew){C.deck.splice(Math.min(C.deck.length,C.i+4),0,c)}
   C.i++;C.flip=false;
   if(C.i>=C.deck.length){goHome();return}
@@ -499,6 +499,23 @@ document.addEventListener("keydown",e=>{
   if(n>=1&&n<=6&&!S.locked){const b=$("#o"+(n-1));if(b)b.click()}
 });
 showWeak();
+
+/* ---------- Le Salon: progress, spaced repetition, content for Parler and Lexique ---------- */
+const SL="verbes-du-travail";
+function salonQ(q){let t=Salon.plain(q.prompt||"").replace(/_{3,}/g,"___");if(q.t==="mcq"&&q.opts&&!/___/.test(t))t+=" — "+q.opts.join(" / ");return t}
+function salonGrade(q,ok){try{const t=salonQ(q);
+  Salon.answer(SL,ok,{key:q.tag+"|"+t,card:ok?null:{q:(q.t==="speak"?"🗣 ":"")+t,a:q.t==="speak"?q.m:q.a,n:q.why||(q.hint?"Mots utiles : "+q.hint:""),k:q.t==="speak"?"o":"w"}})}catch(e){}}
+function salonCard(c,knew){try{const k="carte|"+c.v,card={q:c.v,a:c.def,n:(c.ex||"")+(c.en?" ("+c.en+")":""),k:"v"};
+  if(knew){if(!Salon.srs.has(SL,k))Salon.srs.add(SL,k,card,3);Salon.answer(SL,true,{key:k,xp:3})}else Salon.answer(SL,false,{key:k,card:card,xp:1})}catch(e){}}
+try{
+  Salon.total(SL,PROF_MCQ.length+PROF_TYPE.length+allSyn.length+SYN_CTX.length+ODD.length+SPEAK.length);
+  Salon.migrateWeak(SL,weak,k=>{const d=PROF[k]||GROUPS[k];return d?{key:"carte|"+k,q:k,a:d.def,n:d.ex,k:"v"}:null});
+}catch(e){}
+window.SALON_DATA={
+  oral:SPEAK.map(x=>({p:x.p,m:x.m,t:x.hint?"Mots utiles : "+x.hint:""})),
+  lex:Object.entries(PROF).map(([v,d])=>({fr:v,en:d.en,def:d.def,ex:d.ex})).concat(Object.entries(GROUPS).filter(([v])=>!PROF[v]).map(([v,d])=>({fr:v,en:d.en,def:d.def+" · synonymes : "+d.syn.join(", "),ex:d.ex})))
+};
+
 })();
 </script>
 

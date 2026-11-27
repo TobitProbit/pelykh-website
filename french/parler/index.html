@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<title>Parler · Le Salon</title>
+<meta name="description" content="Le Salon's speaking studio: every speaking prompt from every lesson, a hands-free commute mode and a listen-only mode for the gym.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css">
+<script src="/french/salon.js"></script>
+<script src="/french/assets/practice.js"></script>
+<script src="/french/assets/content.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="tool-h">
+    <p class="kick">Ça se dit à voix haute.</p>
+    <h1>Parler</h1>
+    <p class="lede" lang="en">Every speaking prompt in the Salon, in one place. Answer aloud first, then compare with the model and shadow it. Three ways to use it: at the desk, in the car, at the gym.</p>
+  </header>
+
+  <nav class="tabs" style="margin-top:14px;background:var(--ink);border-radius:16px;padding:6px 6px 0" aria-label="Modes">
+    <a href="#studio">🗣 Studio</a><a href="#trajet">🚗 Mode trajet</a><a href="#ecoute">🎧 Écoute</a>
+  </nav>
+
+  <div class="toolbar" lang="en">
+    <select class="inp" id="src" aria-label="Quelles leçons"></select>
+    <label class="tog" style="align-items:center"><input type="checkbox" id="shuf" checked><span>Shuffle</span></label>
+    <span class="sp"></span><span class="mini" id="count"></span>
+  </div>
+
+  <section class="view" id="studio">
+    <p class="mini" lang="en">Read the situation, say your answer out loud in a full sentence, then reveal the model. "À revoir" sends it to your review deck as an oral card.</p>
+    <div class="panel" id="st"></div>
+  </section>
+
+  <section class="view" id="trajet">
+    <div class="opts-row" lang="en">
+      <span>Pause to answer:</span><div class="seg" id="gap" role="group" aria-label="Pause"></div>
+      <span>Length:</span><div class="seg" id="len" role="group" aria-label="Nombre"></div>
+    </div>
+    <div class="panel" id="tj"></div>
+    <p class="mini" lang="en">How it works: you hear the situation, a beep, then you have a few seconds to say your answer aloud before the model plays twice. Prompts from the subjunctive lesson are read in English: translate them. Keep this page open; the screen stays on while it plays. Headphone buttons skip forward and back.</p>
+  </section>
+
+  <section class="view" id="ecoute">
+    <div class="opts-row" lang="en">
+      <span>Play:</span><div class="seg" id="what" role="group" aria-label="Contenu"></div>
+    </div>
+    <div class="panel" id="ec"></div>
+    <p class="mini" lang="en">Listen-only: each sentence at normal speed, then slowly. Murmur along if you can (shadowing), otherwise just listen.</p>
+  </section>
+</div>
+<script>
+(function(){
+var S=Salon,P=SalonPractice,esc=S.esc,C=window.SALON_CONTENT||{oral:[],lex:[]};
+var s0=S.read(),started=S.LESSONS.filter(function(l){return s0.last[l.slug];}).map(function(l){return l.slug;});
+var src=started.length?"started":"all",gap=8,len=20,what="oral",tab="studio";
+function opt(v,t){return '<option value="'+esc(v)+'"'+(v===src?" selected":"")+'>'+esc(t)+'</option>';}
+function nOral(f){return C.oral.filter(f).length;}
+var h=opt("started","Mes leçons commencées ("+nOral(function(o){return started.indexOf(o.l)>-1;})+")")+opt("all","Tout le Salon ("+C.oral.length+")");
+S.UNITS.forEach(function(u){var ls=S.lessonsOf(u.id).map(function(l){return l.slug;});var n=nOral(function(o){return ls.indexOf(o.l)>-1;});if(!n)return;
+  h+='<optgroup label="'+esc(u.t+" · "+u.s)+'">'+opt("u:"+u.id,"Toute l'unité ("+n+")");
+  S.lessonsOf(u.id).forEach(function(l){var k=nOral(function(o){return o.l===l.slug;});if(k)h+=opt(l.slug,l.t+" ("+k+")");});h+="</optgroup>";});
+document.getElementById("src").innerHTML=h;
+function inSrc(slug){
+  if(src==="all")return true; if(src==="started")return started.indexOf(slug)>-1||!started.length;
+  if(src.indexOf("u:")===0)return S.BY[slug]&&S.BY[slug].unit===src.slice(2); return slug===src;
+}
+function oralItems(){
+  var due=S.srs.due({k:"o"}).filter(function(c){return inSrc(c.l);}).map(function(c){return {l:c.l,p:c.q.replace(/^🗣\s*/,""),m:Array.isArray(c.a)?c.a[0]:c.a,t:c.n,rk:c.id.slice(c.l.length+1)};});
+  var dueM={};due.forEach(function(d){dueM[d.m]=1;});
+  var rest=C.oral.filter(function(o){return inSrc(o.l)&&!dueM[o.m];});
+  if(document.getElementById("shuf").checked)rest=P.shuffle(rest);
+  return due.concat(rest);
+}
+function listenItems(){
+  var oral=C.oral.filter(function(o){return inSrc(o.l);}).map(function(o){return {l:o.l,m:o.m,en:o.pl==="en"?o.p:""};});
+  var lex=C.lex.filter(function(x){return inSrc(x.l)&&!x.m;}).map(function(x){return {l:x.l,m:x.fr+(x.ex&&/[a-zà-ÿ]/i.test(x.ex)&&x.ex.length>12?". "+x.ex:""),en:x.en||x.def};});
+  var arr=what==="oral"?oral:what==="lex"?lex:oral.concat(lex);
+  return document.getElementById("shuf").checked?P.shuffle(arr):arr;
+}
+var player=null;
+function draw(){
+  if(player)player.stop();player=null;
+  var items=oralItems();
+  document.getElementById("count").textContent=(tab==="ecoute"?listenItems().length+" à écouter":items.length+" situations");
+  if(tab==="studio")P.studio(document.getElementById("st"),{items:items.slice(0,40)});
+  if(tab==="trajet")player=P.player(document.getElementById("tj"),{items:len?items.slice(0,len):items,mode:"trajet",gap:gap});
+  if(tab==="ecoute")player=P.player(document.getElementById("ec"),{items:listenItems().slice(0,60),mode:"ecoute"});
+}
+function seg(id,opts,cur,on){var el=document.getElementById(id);el.innerHTML=opts.map(function(o){return '<button type="button" data-v="'+o[0]+'" aria-pressed="'+(String(o[0])===String(cur))+'">'+o[1]+'</button>';}).join("");
+  el.querySelectorAll("button").forEach(function(b){b.onclick=function(){el.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});on(b.dataset.v);};});}
+seg("gap",[[5,"5 s"],[8,"8 s"],[12,"12 s"]],gap,function(v){gap=+v;if(player)player.setGap(gap);});
+seg("len",[[10,"10"],[20,"20"],[0,"Tout"]],len,function(v){len=+v;draw();});
+seg("what",[["oral","Phrases modèles"],["lex","Mots et expressions"],["mix","Les deux"]],what,function(v){what=v;draw();});
+document.getElementById("src").onchange=function(){src=this.value;draw();};
+document.getElementById("shuf").onchange=draw;
+/* tabs */
+var links=[].slice.call(document.querySelectorAll(".tabs a")),views=[].slice.call(document.querySelectorAll("section.view"));
+function show(id){
+  if(!document.getElementById(id))id="studio";tab=id;
+  views.forEach(function(v){v.classList.toggle("on",v.id===id);});links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+id);});
+  S.stop();draw();
+}
+links.forEach(function(a){a.onclick=function(e){e.preventDefault();var id=a.getAttribute("href").slice(1);history.replaceState(null,"","#"+id);show(id);};});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1));});
+show(location.hash.slice(1)||"studio");
+if(!C.oral.length)document.getElementById("st").innerHTML='<p class="mini">Le contenu n\'a pas pu se charger.</p>';
+})();
+</script>
+</body>
+</html>

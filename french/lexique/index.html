@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<title>Lexique · Le Salon</title>
+<meta name="description" content="Every word and expression in Le Salon: search in French or English, listen, and add any entry to your review deck.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css">
+<script src="/french/salon.js"></script>
+<script src="/french/assets/practice.js"></script>
+<script src="/french/assets/content.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="tool-h">
+    <p class="kick">Tous les mots du Salon.</p>
+    <h1>Lexique</h1>
+    <p class="lede" lang="en">Every word, verb and expression from every lesson. Search in French or English (accents optional), listen, and press <b>+</b> to send an entry to your review deck.</p>
+  </header>
+  <div class="lex-search">
+    <input type="search" id="q" placeholder="Chercher : pêche, poil, élaborer, to faint…" aria-label="Chercher" autocomplete="off">
+    <select class="inp" id="src" aria-label="Leçon"></select>
+  </div>
+  <p class="mini" id="n"></p>
+  <div id="out"></div>
+</div>
+<script>
+(function(){
+var S=Salon,P=SalonPractice,esc=S.esc,C=window.SALON_CONTENT||{lex:[]};
+var LX=C.lex.filter(function(x){return !x.m||!/[+→]/.test(x.fr);});
+var src="",q="";
+var h='<option value="">Toutes les leçons ('+LX.length+')</option>';
+S.LESSONS.forEach(function(l){var n=LX.filter(function(x){return x.l===l.slug;}).length;if(n)h+='<option value="'+l.slug+'">'+esc(l.t)+' ('+n+')</option>';});
+document.getElementById("src").innerHTML=h;
+function fold(s){return S.fold(s||"");}
+LX.forEach(function(x){x._s=fold([x.fr,x.en,x.def,x.ex].join(" "));});
+function key(x){return "lex:"+x.fr;}
+function card(x){
+  var has=S.srs.has(x.l,key(x));
+  return '<div class="lx"><div class="w">'+esc(x.fr)+' '+P.sayBtn(x.fr+(x.ex&&x.ex.length>12?". "+x.ex:""))+'</div>'+
+    (x.en?'<div class="e" lang="en">'+esc(x.en)+'</div>':'')+(x.def&&x.def!==x.en?'<div class="e">'+esc(x.def)+'</div>':'')+(x.ex?'<div class="x">'+esc(x.ex)+'</div>':'')+
+    '<div class="f"><a href="'+S.BY[x.l].href+'">'+esc(S.BY[x.l].t)+(x.g?' · '+esc(x.g):'')+'</a><button type="button" class="btn sm ghost add" data-i="'+LX.indexOf(x)+'" aria-pressed="'+has+'">'+(has?"✓ En révision":"+ Révision")+'</button></div></div>';
+}
+function draw(){
+  var f=fold(q),list=LX.filter(function(x){return (!src||x.l===src)&&(!f||x._s.indexOf(f)>-1);});
+  document.getElementById("n").textContent=list.length+" entrée"+(list.length>1?"s":"");
+  var out="";
+  if(!f&&!src){
+    S.LESSONS.forEach(function(l){var g=list.filter(function(x){return x.l===l.slug;});if(!g.length)return;
+      out+='<h3>'+esc(l.t)+' <span class="mini">'+g.length+'</span></h3><div class="lex">'+g.slice(0,400).map(card).join("")+'</div>';});
+  } else out='<div class="lex">'+list.slice(0,400).map(card).join("")+'</div>';
+  document.getElementById("out").innerHTML=out||'<p class="mini">Rien trouvé.</p>';
+}
+document.getElementById("out").addEventListener("click",function(e){
+  var b=e.target.closest(".add");if(!b)return;var x=LX[+b.dataset.i];if(!x)return;
+  if(S.srs.has(x.l,key(x))){S.srs.remove(x.l+"|"+key(x));b.setAttribute("aria-pressed","false");b.textContent="+ Révision";return;}
+  var gloss=x.en||x.def;
+  S.srs.add(x.l,key(x),gloss?{q:"Comment dit-on : « "+gloss+" » ?",a:x.fr,n:x.ex,k:"v"}:{q:x.fr,a:x.def||x.ex,k:"v"});
+  b.setAttribute("aria-pressed","true");b.textContent="✓ En révision";
+});
+var t;document.getElementById("q").addEventListener("input",function(){q=this.value;clearTimeout(t);t=setTimeout(draw,120);});
+document.getElementById("src").onchange=function(){src=this.value;draw();};
+draw();
+})();
+</script>
+</body>
+</html>

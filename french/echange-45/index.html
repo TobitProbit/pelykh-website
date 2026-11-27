@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="/french/echange-45/kit.css">
-<script src="/french/salon.js" defer></script>
+<link rel="stylesheet" href="/french/assets/salon.css">
+<script src="/french/salon.js"></script>
 <style>
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
 .stats div{background:rgba(255,248,236,.08);border-radius:14px;padding:10px 16px}
@@ -49,6 +49,7 @@
     <div class="stats" lang="en">
       <div><b id="sDue">0</b><span>cards to review</span></div>
       <div><b id="sSeen">0/7</b><span>lessons opened</span></div>
+      <div><b id="sSolid">0/7</b><span>solid or mastered</span></div>
       <div><b id="sXp">0</b><span>XP in this unit</span></div>
     </div>
   </div>
@@ -85,7 +86,7 @@
     </tbody></table></div>
 </main>
 
-<script src="/french/echange-45/kit.js"></script>
+<script src="/french/assets/kit.js"></script>
 <script>
 (function(){
 var L=Kit.LESSONS;
@@ -98,27 +99,26 @@ var META={
  "meteo-betes-fleurs":{d:"Weather intensity scales, animal idioms, the language of flowers and the coast.",big:"🌦",c1:"#e2f2e9",c2:"#2d8059"},
  "bistrot-et-coulisses":{d:"Bistrot argot and the vocabulary of political scandal, with a newspaper article to read.",big:"🍷",c1:"#f1ece2",c2:"#5b3b2a"}
 };
-var salon=Kit.get("salon-v1",{})||{}; var last=salon.last||{};
-function due(store){var w=Kit.get(store,{})||{},c=Kit.get(store+"-cards",{})||{},n=0;for(var k in w)if(w[k]>0&&c[k])n++;return n;}
 function ago(ts){if(!ts)return "Pas encore ouverte";var d=Math.floor((Date.now()-ts)/864e5);return d<1?"Ouverte aujourd'hui":d<2?"Ouverte hier":"Il y a "+d+" jours";}
-var total=0,seen=0;
+function pips(lv){var h='<span class="pips'+(lv<2?' l1':'')+'" title="'+Salon.LEVELS[lv]+'">';for(var k=1;k<=4;k++)h+='<i'+(k<=lv?' class="on"':'')+'></i>';return h+'</span>';}
 function draw(rec){
-  total=0;seen=0;
+  var total=0,seen=0,solid=0,s=Salon.read();
   document.getElementById("lessons").innerHTML=L.map(function(l,i){
-    var m=META[l.slug],n=due(l.store),ts=last["echange-45-"+l.slug];total+=n;if(ts)seen++;
+    var m=META[l.slug],inf=Salon.lessonInfo(l.id,s),n=inf.due;total+=n;if(inf.last)seen++;if(inf.level>=3)solid++;
     var isRec=rec&&rec.indexOf(l.slug)===0;
     return '<a class="ls'+(rec&&rec.indexOf(l.slug)>-1?" rec":"")+'" href="'+l.href+'" style="--c1:'+m.c1+';--c2:'+m.c2+'">'+(isRec?'<span class="recb">Commencez ici</span>':'')+
       '<div class="band"><span class="no">Leçon '+(i+1)+'</span><span class="big" aria-hidden="true">'+m.big+'</span></div>'+
-      '<div class="bd"><h3>'+l.t+'</h3><p class="mini">'+l.s+'</p><p lang="en">'+m.d+'</p><div class="meta"><span>'+ago(ts)+'</span><span class="due'+(n?'':' zero')+'">'+(n?n+" à revoir":"À jour")+'</span></div></div></a>';
+      '<div class="bd"><h3>'+l.t+'</h3><p class="mini">'+l.s+'</p><p lang="en">'+m.d+'</p><div class="meta"><span>'+pips(inf.level)+' '+Salon.LEVELS[inf.level]+'<br><span class="mini">'+ago(inf.last)+(inf.total?' · '+Math.round(inf.cov*100)+'% des exercices réussis':'')+'</span></span><span class="due'+(n?'':' zero')+'">'+(n?n+" à revoir":"À jour")+'</span></div></div></a>';
   }).join("");
   document.getElementById("sDue").textContent=total;
   document.getElementById("sSeen").textContent=seen+"/7";
+  document.getElementById("sSolid").textContent=solid+"/7";
   document.getElementById("sXp").textContent=Kit.get("e45-xp",0);
 }
 draw(null);
 
 /* the warm-up: each item belongs to a lesson; misses are filed into that lesson's review deck */
-function D(l,q,o,a,n){return {l:l,q:q,o:o,a:a,n:n};}
+function D(l,q,o,a,n){return {l:l,lesson:"echange-45-"+l,q:q,o:o,a:a,n:n};}
 var ITEMS=[
  D("se-ou-pas-se","Je ne ___ pas à une telle réaction !",["m'attendais","attendais"],"m'attendais","s'attendre à = to expect."),
  D("se-ou-pas-se","Elles se sont ___ au téléphone pendant une heure.",["parlé","parlées"],"parlé","parler à qqn → no agreement."),
@@ -134,10 +134,8 @@ var ITEMS=[
  D("bistrot-et-coulisses","T'as ___ ? (= tu as compris ?)",["pigé","flanqué","magouillé"],"pigé")
 ];
 Kit.mount({diag:{type:"choice",title:"Échauffement",instr:"Answer quickly: no peeking, no dictionary.",items:ITEMS,keep:false,done:function(res){
-  var bad={};res.forEach(function(r){if(!r.ok){bad[r.it.l]=(bad[r.it.l]||0)+1;
-    /* file the miss in the lesson's own review deck */
-    var st="e45-"+r.it.l,w=Kit.get(st,{}),c=Kit.get(st+"-cards",{}),k="diag:"+ITEMS.indexOf(r.it);
-    w[k]=(w[k]||0)+1;c[k]={q:Kit.plain(r.it.q),a:r.it.a,n:r.it.n||""};Kit.put(st,w);Kit.put(st+"-cards",c);}});
+  /* each miss was already filed as a card in its own lesson (item.lesson) by the kit */
+  var bad={};res.forEach(function(r){if(!r.ok){bad[r.it.l]=(bad[r.it.l]||0)+1;}});
   var order=L.map(function(l){return l.slug;}).filter(function(s){return bad[s];});
   var box=document.getElementById("reco");
   if(!order.length){box.innerHTML='<div class="callout green" lang="en"><span class="tip-t">12/12. Impressive.</span>Go straight to the <b>Défis</b> and <b>Parler</b> tabs in each lesson: your next step is speed and speaking.</div>';}
