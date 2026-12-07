@@ -37,11 +37,12 @@ Switching to Ukrainian changes their costumes to П Е Л И Х and sends K on p
 | `french/assets/content.js` | Generated list of speaking prompts and lexicon entries. Do not edit |
 | `french/echange-43-7/`, `verbes-du-travail/`, `verbes-de-cuisine/`, `expressions-fruitees/` | Self-contained lesson pages with their own engines; a short "Le Salon" block at the end of each script reports answers and exposes `window.SALON_DATA` |
 | `french/echange-45/` | Unit hub (warm-up) and seven kit lessons |
+| `french/echange-47/` | Unit hub (warm-up) and four kit lessons: faire faire, the past conditional, money, idioms |
 | `french/piliers/` | B1 → B2 pillars (pronouns, subjunctive, si). `piliers.css` is its compiled Tailwind |
 
-**Adding a lesson** (e.g. Échange 46): make a folder, copy a kit lesson from `echange-45/` as the template,
-set `<body data-slug="…" data-lesson="echange-46-…" data-unit="e46">`, then add the unit to `UNITS` and the lesson to
-`LESSONS` in `french/salon.js`. Then rebuild the content index so its speaking prompts and words appear in Parler and Lexique:
+**Adding a lesson** (e.g. Échange 48): make a folder, copy a kit lesson from `echange-47/` as the template,
+set `<body data-slug="…" data-lesson="echange-48-…" data-unit="e48">`, then add the unit to `UNITS` and the lesson to
+`LESSONS` in `french/salon.js`. Give every exercise set an id unique across the Salon (e.g. `ff_ordre`): the 60-second records are stored per set id. Then rebuild the content index so its speaking prompts and words appear in Parler and Lexique:
 
 ```
 npm i -D playwright && npx playwright install chromium

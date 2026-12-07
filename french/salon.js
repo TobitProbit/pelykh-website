@@ -23,6 +23,8 @@ var UNITS = [
     d: "The present subjunctive from your course unit 43.7: triggers, forms, and the traps around it." },
   { id: "e45", t: "Échange 45", s: "Le salon des nuances", src: "Swiss French School", hub: "/french/echange-45/",
     d: "Seven 15-minute lessons: se or not, questions, time words, noun suffixes, the senses, weather and animals, argot and politics." },
+  { id: "e47", t: "Échange 47", s: "Faire, payer, raconter", src: "Swiss French School", hub: "/french/echange-47/",
+    d: "Four 15-minute lessons: getting things done (faire faire), the past conditional for rumours, regrets and polite questions, money at the post office and the bank, and idioms from the table to the history books." },
   { id: "piliers", t: "Fondations B1 → B2", s: "Les trois piliers", src: "Diagnostic B1 → B2", hub: "/french/piliers/",
     d: "The three things that move B1 to B2: object pronouns, the subjunctive, past hypotheticals with si." },
   { id: "themes", t: "Thèmes", s: "Mots du travail, de la cuisine et des idiomes", src: "Cours de français",
@@ -46,6 +48,14 @@ var LESSONS = [
       d: "Weather intensity scales, animal idioms, the language of flowers and the coast.", big: "pluie", c1: "#e2f2e9", c2: "#2d8059" }),
   L({ slug: "echange-45-bistrot-et-coulisses", unit: "e45", href: "/french/echange-45/bistrot-et-coulisses/", cat: "vocabulaire", t: "Du bistrot aux coulisses", s: "Argot · politique", min: 15,
       d: "Bistrot argot (piger, la trouille, la magouille) and the vocabulary of political scandal, with a newspaper article to read.", big: "argot", c1: "#f1ece2", c2: "#5b3b2a" }),
+  L({ slug: "echange-47-faire-faire", unit: "e47", href: "/french/echange-47/faire-faire/", cat: "grammaire", t: "Faire faire", s: "Causatif · se faire · passif", min: 15,
+      d: "Getting things done by someone else: faire + infinitive, se faire (wanted or suffered), ça se dit, and why fait never agrees before an infinitive.", big: "faire", c1: "#e7eefc", c2: "#2f5fc4" }),
+  L({ slug: "echange-47-conditionnel-passe", unit: "e47", href: "/french/echange-47/conditionnel-passe/", cat: "grammaire", t: "Ce qui serait arrivé", s: "Conditionnel passé", min: 15,
+      d: "One tense, four jobs: polite questions, unconfirmed news, regrets (j'aurais dû) and rewriting history (si… aurait). With a newspaper to decode.", big: "aurait", c1: "#f5e8f6", c2: "#8a3f8f" }),
+  L({ slug: "echange-47-argent", unit: "e47", href: "/french/echange-47/argent/", cat: "vocabulaire", t: "L'argent", s: "Budget · poste · banque · idiomes", min: 15,
+      d: "Income and budget, the post office and bank counter in Swiss French, the revenu / chiffre d'affaires trap, and money idioms from the boardroom to the bistrot.", big: "CHF", c1: "#e2f2e9", c2: "#2d8059" }),
+  L({ slug: "echange-47-table-et-histoire", unit: "e47", href: "/french/echange-47/table-et-histoire/", cat: "expressions", t: "De la table à l'Histoire", s: "Idiomes · nuances", min: 15,
+      d: "Food idioms, near-synonyms from history (déclin or chute?), and the character idioms: cartésien, se débrouiller, ne nous leurrons pas.", big: "chère", c1: "#fdf1dc", c2: "#c97a14" }),
   L({ slug: "piliers-pronouns", unit: "piliers", href: "/french/piliers/#pronouns", cat: "grammaire", t: "Les pronoms", s: "y · en · lui · leur", min: 20,
       d: "y, en, lui and leur: à or de, thing or person, and where the pronoun goes. The biggest fluency multiplier between B1 and B2.", big: "y", c1: "#fbe9e6", c2: "#c8433a" }),
   L({ slug: "piliers-subjunctive", unit: "piliers", href: "/french/piliers/#subjunctive", cat: "grammaire", t: "Le subjonctif", s: "Déclencheurs · formes", min: 20,
@@ -527,7 +537,7 @@ function need() {
   });
   return needP;
 }
-var VERSION = "2026-11-27";
+var VERSION = "2026-12-07";
 
 /* ====================================================================== boot */
 try { migrate(); } catch (e) {}

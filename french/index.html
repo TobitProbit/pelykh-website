@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Salon · French practice · Pelykh</title>
-<meta name="description" content="Le Salon: the Pelykh family's French practice room. A daily 15-minute session, one spaced-repetition deck for every lesson, a speaking studio with a hands-free commute mode, and lessons on the subjunctive, pronouns, questions, time expressions, work and kitchen verbs, and idioms.">
+<meta name="description" content="Le Salon: the Pelykh family's French practice room. A daily 15-minute session, one spaced-repetition deck for every lesson, a speaking studio with a hands-free commute mode, and lessons on the subjunctive, pronouns, questions, time expressions, the causative, the past conditional, money, work and kitchen verbs, and idioms.">
 <meta name="theme-color" content="#1d2b4f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,7 +82,7 @@
   <section class="sec" aria-labelledby="pathH" id="parcours">
     <div class="sec-h">
       <h2 id="pathH">Le parcours</h2>
-      <p lang="en">Four units in order. The bars under each lesson show its level (Découvert → Familier → Solide → Maîtrisé) and how many of its exercises you've got right.</p>
+      <p lang="en">Five units in order. The bars under each lesson show its level (Découvert → Familier → Solide → Maîtrisé) and how many of its exercises you've got right.</p>
     </div>
     <div class="filters" role="group" aria-label="Filtrer les leçons" id="filters">
       <button class="chip" type="button" data-f="all" aria-pressed="true">Tout</button>
@@ -162,6 +162,18 @@ var S=Salon, esc=S.esc;
 
 /* ---------- le mot du jour (kept from the first Salon) ---------- */
 var MOTS=[
+  ["faire faire","to have something done","On a fait faire une étude de marché.","echange-47-faire-faire"],
+  ["se faire avoir","to get conned","Je crois qu'on s'est fait avoir sur le prix.","echange-47-faire-faire"],
+  ["ça ne se fait pas","that's just not done","Répondre au téléphone à table, ça ne se fait pas.","echange-47-faire-faire"],
+  ["auriez-vous eu le temps… ?","would you have had time…? (polite follow-up)","Auriez-vous eu le temps de regarder notre proposition ?","echange-47-conditionnel-passe"],
+  ["j'aurais dû","I should have","J'aurais dû appeler plus tôt.","echange-47-conditionnel-passe"],
+  ["selon nos sources, il aurait…","according to our sources, he reportedly…","Selon nos sources, le concurrent aurait levé dix millions.","echange-47-conditionnel-passe"],
+  ["le chiffre d'affaires","a company's revenue (not le revenu!)","Notre chiffre d'affaires a doublé.","echange-47-argent"],
+  ["compte tenu de","given, in view of","Compte tenu des coûts, on lance d'abord le Royaume-Uni.","echange-47-argent"],
+  ["le nerf de la guerre","money, the key resource","Le budget marketing, c'est le nerf de la guerre.","echange-47-argent"],
+  ["mettre de l'eau dans son vin","to compromise","Chacun a dû mettre de l'eau dans son vin.","echange-47-table-et-histoire"],
+  ["avoir les yeux plus gros que le ventre","to bite off more than you can chew","Ne pas avoir les yeux plus gros que le ventre : un pays d'abord.","echange-47-table-et-histoire"],
+  ["ne nous leurrons pas","let's not kid ourselves","Ne nous leurrons pas : la concurrence est forte.","echange-47-table-et-histoire"],
   ["avoir la pêche","to be full of energy","Ce matin, j'ai la pêche !","expressions-fruitees"],
   ["tomber dans les pommes","to faint","Il faisait si chaud qu'elle est tombée dans les pommes.","expressions-fruitees"],
   ["raconter des salades","to tell tall stories","Arrête de me raconter des salades.","expressions-fruitees"],
@@ -265,9 +277,9 @@ function drawPath(){
     }).join("");
     html+='<div class="unit" id="u-'+u.id+'"><div class="unit-h"><span class="unit-n" aria-hidden="true">'+(ui+1)+'</span>'+
       '<div><span class="src">'+esc(u.src)+'</span><h3>'+esc(u.t)+' · <em>'+esc(u.s)+'</em></h3><p lang="en">'+esc(u.d)+'</p>'+
-      (u.hub?'<a class="unit-hub" href="'+u.hub+'">'+(u.id==="e45"?"Échauffement et plan de l'unité →":"Vue d'ensemble →")+'</a>':'')+'</div>'+
+      (u.hub?'<a class="unit-hub" href="'+u.hub+'">'+(/^e\d/.test(u.id)?"Échauffement et plan de l'unité →":"Vue d'ensemble →")+'</a>':'')+'</div>'+
       '<div class="unit-p"><b>'+solid+'/'+ls.length+'</b>solides</div></div>'+rows+
-      (u.id==="e45"?'<div class="soon" lang="en">Next: <b>Échange 46</b> will be added here after the class, with exercises built from the course examples.</div>':'')+'</div>';
+      (u.id==="e47"?'<div class="soon" lang="en">Next: <b>Échange 48</b> will be added here after the class, with exercises built from the course examples.</div>':'')+'</div>';
   });
   document.getElementById("path").innerHTML=html;
 }
