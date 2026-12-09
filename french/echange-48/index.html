@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Échange 48 · Avec des si · Le Salon</title>
+<meta name="description" content="Échange 48 from the Swiss French School course: six short lessons on the past conditional and si, conditions, conditional vs subjunctive, crime and the courts, phone calls and formal emails, comparisons and foot idioms.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css">
+<script src="/french/salon.js"></script>
+<style>
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
+.stats div{background:rgba(255,248,236,.08);border-radius:14px;padding:10px 16px}
+.stats b{display:block;font:800 30px/1 var(--display);color:var(--gold)}
+.stats span{font-size:13px;opacity:.8}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ls{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s}
+.ls:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px rgba(29,43,79,.55)}
+.ls .band{height:96px;background:var(--c1);position:relative;overflow:hidden;padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between}
+.ls .no{font:800 15px/1 var(--body);background:var(--paper);border-radius:999px;padding:6px 11px}
+.ls .big{position:absolute;right:12px;bottom:-14px;font:italic 800 62px/1 var(--display);color:var(--c2);letter-spacing:-.04em}
+.ls .bd{padding:14px 16px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ls h3{margin:0;font-size:24px}
+.ls p{margin:0;font-size:15.5px;color:var(--ink-2)}
+.ls .meta{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);gap:8px;align-items:center}
+.due{font-weight:700;color:var(--red);background:var(--red-soft);border-radius:999px;padding:3px 10px;font-size:13px}
+.due.zero{color:var(--green);background:var(--green-soft)}
+.ls.rec{outline:3px solid var(--gold);outline-offset:2px}
+.ls .recb{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--ink);font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px;z-index:1}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.plan .card{margin:0}
+.plan .ic{font-size:28px}
+.threads td:first-child{font-weight:700;font-family:var(--display)}
+.reco{margin-top:6px}
+</style>
+</head>
+<body data-slug="" data-unit="e48">
+
+<header class="hdr" data-big="48">
+  <div class="in" style="padding-bottom:24px">
+    <div class="crumbs"><span><a href="/french/">← Le Salon</a></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Swiss French School · Échange 48</p>
+    <h1>Avec des <em>si</em></h1>
+    <p class="lede" lang="en">Everything about <b>conditions and hypotheses</b>: the past conditional at speed, <i>à condition que, à moins que, au cas où</i>, and the crossroads where you choose between conditional and subjunctive. Then the vocabulary that goes with it: the courtroom and the crime pages, phone calls and formal emails, and a handful of very French images. Six lessons of 10 to 20 minutes.</p>
+    <div class="stats" lang="en">
+      <div><b id="sDue">0</b><span>cards to review</span></div>
+      <div><b id="sSeen">0/6</b><span>lessons opened</span></div>
+      <div><b id="sSolid">0/6</b><span>solid or mastered</span></div>
+      <div><b id="sCov">0%</b><span>of exercises right</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2>Échauffement : où commencer ?</h2>
+  <p class="lead" lang="en">12 quick questions, two per lesson. Your mistakes show where to start, and your first review cards land in each lesson's Révision.</p>
+  <div data-set="e48diag"></div>
+  <div id="reco" class="reco"></div>
+
+  <h2 style="margin-top:1.4em">Les six leçons</h2>
+  <div class="lessons" id="lessons"></div>
+
+  <h2 style="margin-top:1.4em">Le plan de la semaine</h2>
+  <p class="lead" lang="en">The three grammar lessons build on each other: do them in order. The three vocabulary lessons can go anywhere.</p>
+  <div class="plan" lang="en">
+    <div class="card"><div class="ic">🖥️</div><h4>Mon–Wed, 15–20 min</h4><p>Lessons 1, 2, 3 in order: the first tab, then Exercices. Lesson 3 (<b>Le carrefour des modes</b>) is the one to repeat: its "Quelle route ?" challenge every day until your record stops moving.</p></div>
+    <div class="card"><div class="ic">📧</div><h4>Thu–Fri, at the desk</h4><p>Lesson 5 before you write your next French email: flip the <b>curseur de registre</b> and steal the formal lines. Lesson 4's article over coffee.</p></div>
+    <div class="card"><div class="ic">🚗</div><h4>On the road</h4><p><b>Parler</b> → <b>Mode trajet</b>. Best in the car: lesson 3 (two moods in one sentence) and lesson 5 (phone calls and dictated emails).</p></div>
+    <div class="card"><div class="ic">☕</div><h4>Weekend, 30 min</h4><p>Révision in each lesson (red badges), then "Correct ou faux ?" in lesson 1 and lesson 6 just for fun.</p></div>
+  </div>
+
+  <h2 style="margin-top:1.4em">Les fils rouges</h2>
+  <p class="lead" lang="en">The same ideas come back across the lessons on purpose: meeting a rule in a new context is what makes it stick.</p>
+  <div class="card tw"><table class="threads">
+    <thead><tr><th>Fil rouge</th><th lang="en">Where it comes back</th></tr></thead>
+    <tbody>
+      <tr><td>Le conditionnel partout</td><td lang="en">1 (<i>si j'avais su, j'aurais…</i>) · 2 (<i>au cas où il pleuvrait</i>) · 3 (the crossroads) · 4 (<i>les cambrioleurs seraient entrés</i>) · 5 (<i>je souhaiterais m'entretenir avec vous</i>) · 6 (<i>il faudrait me payer cher</i>)</td></tr>
+      <tr><td>Le subjonctif après que</td><td lang="en">2 (<i>à condition que, à moins que, pourvu que</i>) · 3 (all the signs) · 6 (<i>je déteste qu'on me mette au pied du mur</i>)</td></tr>
+      <tr><td>Le ne qui ne nie rien</td><td lang="en">2 (<i>à moins qu'il ne pleuve</i>, and <i>ne … pas</i> that does negate) · 3 (<i>avant qu'il ne fasse nuit</i>)</td></tr>
+      <tr><td>L'accord qu'on n'entend pas</td><td lang="en">1 (<i>Pascale se serait ennuyée, l'avait surveillée, la victime s'est enfuie</i>) · 5 (<i>les documents ci-joints</i>)</td></tr>
+      <tr><td>Registres</td><td lang="en">4 (<i>arnaque</i> vs <i>escroquerie</i>) · 5 (the letter from the commune, the formal email) · 6 (compliment or teasing?)</td></tr>
+      <tr><td>Suisse romande 🇨🇭</td><td lang="en">4 (Tribunal fédéral in Lausanne, amende d'ordre) · 5 (<i>se parquer, place de parc</i>) · 2 (144 for an ambulance)</td></tr>
+      <tr><td>Ponts slaves 🇺🇦🇵🇱</td><td lang="en">1 (<i>gdybym / якби</i> blur types 2 and 3) · 3 (<i>żeby / щоб</i> → subjunctive, <i>by / б</i> → conditional) · 4 and 6 (same images, different animals)</td></tr>
+    </tbody></table></div>
+</main>
+
+<script src="/french/assets/kit.js"></script>
+<script>
+(function(){
+var L=Kit.LESSONS,N=L.length;
+function ago(ts){if(!ts)return "Pas encore ouverte";var d=Math.floor((Date.now()-ts)/864e5);return d<1?"Ouverte aujourd'hui":d<2?"Ouverte hier":"Il y a "+d+" jours";}
+function pips(lv){var h='<span class="pips'+(lv<2?' l1':'')+'" title="'+Salon.LEVELS[lv]+'">';for(var k=1;k<=4;k++)h+='<i'+(k<=lv?' class="on"':'')+'></i>';return h+'</span>';}
+function draw(rec){
+  var total=0,seen=0,solid=0,right=0,all=0,s=Salon.read();
+  document.getElementById("lessons").innerHTML=L.map(function(l,i){
+    var m=Salon.BY[l.id],inf=Salon.lessonInfo(l.id,s),n=inf.due;total+=n;if(inf.last)seen++;if(inf.level>=3)solid++;right+=Math.min(inf.right,inf.total);all+=inf.total;
+    var isRec=rec&&rec[0]===l.slug;
+    return '<a class="ls'+(rec&&rec.indexOf(l.slug)>-1?" rec":"")+'" href="'+l.href+'" style="--c1:'+m.c1+';--c2:'+m.c2+'">'+(isRec?'<span class="recb">Commencez ici</span>':'')+
+      '<div class="band"><span class="no">Leçon '+(i+1)+'</span><span class="big" aria-hidden="true">'+m.big+'</span></div>'+
+      '<div class="bd"><h3>'+l.t+'</h3><p class="mini">'+l.s+' · '+m.min+' min</p><p lang="en">'+m.d+'</p><div class="meta"><span>'+pips(inf.level)+' '+Salon.LEVELS[inf.level]+'<br><span class="mini">'+ago(inf.last)+(inf.total?' · '+Math.round(inf.cov*100)+'% des exercices réussis':'')+'</span></span><span class="due'+(n?'':' zero')+'">'+(n?n+" à revoir":"À jour")+'</span></div></div></a>';
+  }).join("");
+  document.getElementById("sDue").textContent=total;
+  document.getElementById("sSeen").textContent=seen+"/"+N;
+  document.getElementById("sSolid").textContent=solid+"/"+N;
+  document.getElementById("sCov").textContent=(all?Math.round(100*right/all):0)+"%";
+}
+draw(null);
+Salon.on(function(){draw(null);});
+
+/* the warm-up: each item belongs to a lesson; misses are filed into that lesson's review deck */
+function D(l,q,o,a,n){return {l:l,lesson:"echange-48-"+l,q:q,o:o,a:a,n:n};}
+var ITEMS=[
+ D("avec-des-si","Si j'___ su, je serais venu.",["avais","aurais","ai"],"avais","Never the conditional right after si."),
+ D("avec-des-si","Il paraît qu'il y ___ beaucoup d'étoiles filantes hier soir.",["aurait eu","aurait","a eu"],"aurait eu","Past and unconfirmed: il y aurait eu."),
+ D("condition","___ d'un miracle, on perd le match. (unless)",["À moins","En cas","Avec"],"À moins","à moins de = unless; en cas de = if there is."),
+ D("condition","Tu auras la voiture à condition ___ ton permis.",["de réussir","que tu réussis","que tu réussirais"],"de réussir","Same subject → de + infinitive."),
+ D("carrefour-des-modes","Prends un parapluie, au cas où il ___.",["pleuvrait","pleuve","pleut"],"pleuvrait","au cas où + conditional."),
+ D("carrefour-des-modes","J'espère que tu ___ demain.",["viendras","viennes","viendrais"],"viendras","espérer que + indicative: the classic trap."),
+ D("justice","Un faux conseiller lui a volé 3 000 francs : c'est une ___.",["escroquerie","agression","contravention"],"escroquerie"),
+ D("justice","En droit français, un cambriolage est ___.",["un délit","un crime","une contravention"],"un délit","A crime is the most serious level (murder)."),
+ D("correspondance","Formal email: « J'attends votre réponse » →",["Dans l'attente de vos nouvelles","J'attends vos nouvelles","En attendant votre retour, ok ?"],"Dans l'attente de vos nouvelles"),
+ D("correspondance","Vous trouverez les documents ___.",["ci-joints","ci-joint","ci-jointe"],"ci-joints","After the noun, ci-joint agrees."),
+ D("comme-un-pied","Il a eu très peur : il est devenu blanc comme ___.",["un linge","un clou","un dieu"],"un linge"),
+ D("comme-un-pied","Je déteste qu'on me mette ___.",["au pied du mur","sur pied","les pieds dans le plat"],"au pied du mur","= back me into a corner.")
+];
+Kit.mount({e48diag:{type:"choice",title:"Échauffement",instr:"Answer quickly: no peeking, no dictionary.",items:ITEMS,done:function(res){
+  var bad={};res.forEach(function(r){if(!r.ok){bad[r.it.l]=(bad[r.it.l]||0)+1;}});
+  var order=L.map(function(l){return l.slug;}).filter(function(s){return bad[s];}).sort(function(a,b){return bad[b]-bad[a];});
+  var box=document.getElementById("reco");
+  if(!order.length){box.innerHTML='<div class="callout green" lang="en"><span class="tip-t">12/12. Très fort.</span>Go straight to the <b>Défis</b> and <b>Parler</b> tabs in each lesson: your next step is speed and speaking.</div>';}
+  else{box.innerHTML='<div class="callout" lang="en"><span class="tip-t">Your route</span>Start with '+order.map(function(s){var l=L.filter(function(x){return x.slug===s;})[0];return '<a href="'+l.href+'"><b>'+l.t+'</b></a> ('+bad[s]+' miss'+(bad[s]>1?'es':'')+')';}).join(", then ")+'. Your mistakes are already waiting in their Révision tabs.</div>';}
+  draw(order);
+}}});
+})();
+</script>
+</body>
+</html>

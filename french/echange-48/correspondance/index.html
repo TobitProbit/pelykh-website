@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Au téléphone et par écrit · Échange 48 · Le Salon</title>
+<meta name="description" content="Appointments, phone calls, the administrative register and the formal email: confirmer, décaler, décommander, faire parvenir, dans l'attente de vos nouvelles, ci-joint. Échange 48, lesson 5.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css">
+<script src="/french/salon.js"></script>
+<style>
+.verbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:10px 0}
+.verbs div{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px}
+.verbs b{font:700 18px var(--display);display:block}
+.verbs span{font-size:14.5px;color:var(--ink-2)}
+.mail{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px -24px rgba(29,43,79,.5);max-width:760px;overflow:hidden;margin:12px 0}
+.mail .mbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 14px;font-size:14px}
+.mail .reg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.mail .reg button{border:0;background:transparent;padding:6px 14px;font-size:14px}
+.mail .reg button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.mail .body{padding:16px 18px}
+.mail .ln{display:block;width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:8px;font:16.5px/1.55 Georgia,serif;transition:background .2s}
+.mail .ln:hover{background:var(--gold-soft)}
+.mail .ln.cas{color:var(--red)}
+.mail .ln.for{color:var(--ink)}
+.mail .ln .tag{font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.letter{background:#fffef9;border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,26px);font-family:Georgia,serif;max-width:720px;margin:12px 0}
+.letter p{font-size:16.5px;line-height:1.6;margin:.4em 0}
+.letter .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:10px}
+.letter .k{border-bottom:2px dotted var(--gold);cursor:help}
+.letter .k.on{background:var(--gold-soft)}
+.gloss{font-size:15px;min-height:1.6em;margin-top:6px}
+.fic{font:italic 13px var(--body);color:var(--muted)}
+</style>
+</head>
+<body data-slug="correspondance" data-lesson="echange-48-correspondance" data-unit="e48">
+
+<header class="hdr" data-big="PJ">
+  <div class="in">
+    <div class="crumbs"><span><a href="/french/">Le Salon</a> / <a href="/french/echange-48/">Échange 48</a></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Leçon 5 · je reste à votre disposition</p>
+    <h1>Au téléphone et <em>par écrit</em></h1>
+    <p class="lede" lang="en">Confirming, moving and cancelling appointments; the phone lines you need on autopilot; the administrative register of a letter from the commune; and the formal email, where <i>je veux vous parler</i> becomes <i>je souhaiterais m'entretenir avec vous</i>. This is the lesson you'll use every working day.</p>
+    <nav class="tabs" aria-label="Sections de la leçon">
+      <a href="#comprendre">Comprendre</a>
+      <a href="#registre">Le curseur</a>
+      <a href="#exercices">Exercices</a>
+      <a href="#defis">Défis</a>
+      <a href="#parler">Parler</a>
+      <a href="#revision">Révision <span class="badge" data-review-badge hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= COMPRENDRE ================= -->
+<section class="view" id="comprendre">
+  <h2>Le rendez-vous, en verbes</h2>
+  <div class="verbs">
+    <div style="--c:var(--green)"><b>confirmer</b><span lang="en">it's on: <i>Je vous confirme notre rendez-vous de jeudi.</i></span></div>
+    <div style="--c:var(--blue)"><b>déplacer · décaler</b><span lang="en">move it / shift it a bit: <i>On peut décaler à 15 h ?</i></span></div>
+    <div style="--c:var(--blue)"><b>reporter · avancer</b><span lang="en">push it later / bring it forward</span></div>
+    <div style="--c:var(--red)"><b>annuler</b><span lang="en">cancel (general): <i>annuler une réunion, un vol</i></span></div>
+    <div style="--c:var(--red)"><b>décommander · se décommander</b><span lang="en">cancel something booked (a table, guests) / to cry off</span></div>
+    <div style="--c:var(--plum)"><b>un empêchement</b><span lang="en">"something's come up": <i>J'ai un empêchement de dernière minute.</i> Nobody asks for details.</span></div>
+    <div style="--c:var(--plum)"><b>navré(e) · regretter de</b><span lang="en"><i>Je suis navré, je regrette de ne pas pouvoir venir.</i> More sincere than <i>désolé</i>.</span></div>
+    <div style="--c:var(--gold)"><b>remercier de / pour</b><span lang="en"><i>pour</i> + noun (<i>pour votre aide</i>), <i>de</i> + infinitive or in formal style (<i>de vos conseils</i>)</span></div>
+  </div>
+
+  <h2 style="margin-top:1em">Au téléphone</h2>
+  <div class="grid g2">
+    <div class="card"><h4 lang="en">On autopilot</h4><p>
+      <span class="tts">Ne quittez pas, je vous le passe.</span><br>
+      <span class="tts">C'est de la part de qui ?</span><br>
+      <span class="tts">Elle est en ligne. Puis-je prendre un message ?</span><br>
+      <span class="tts">Je vous rappelle dès que possible.</span><br>
+      <span class="tts">Pourriez-vous me rappeler en fin de journée ?</span><br>
+      <span class="tts">Ça a coupé.</span> · <span class="tts">Vous avez fait un mauvais numéro.</span></p></div>
+    <div class="callout" lang="en"><span class="tip-t">The phone verbs</span>
+      <b>décrocher</b> pick up · <b>raccrocher</b> hang up · <b>rappeler</b> call back / remind (<i>rappelle-moi d'acheter du pain</i>). "To remember" is <b>se</b> rappeler (<i>je me rappelle ce jour</i>) or se souvenir <b>de</b>.<br>
+      <b>décrocher un contrat</b> = to land a contract · <b>décrocher</b> alone = to switch off, zone out.</div>
+  </div>
+
+  <h2 style="margin-top:1em">Deux registres</h2>
+  <div class="grid g2">
+    <div class="callout blue" lang="en"><span class="tip-t">📬 The letter from the commune</span>
+      <b>faire parvenir</b> = envoyer · <b>régler</b> = payer · <b>le véhicule</b> = la voiture · <b>le domicile</b> = la maison · <b>l'époux / l'épouse</b>, <b>le/la conjoint(e)</b> = le mari / la femme · <b>la contravention</b> (the offence, the ticket) → <b>l'amende</b> (the money) · <b>agréer</b> = accepter, mostly in <i>Veuillez agréer…</i></div>
+    <div class="callout red" lang="en"><span class="tip-t">🇨🇭 Swiss vs French</span>
+      <b>se parquer, une place de parc</b> (CH, BE) = <b>se garer, une place de stationnement</b> (FR). Formal on both sides: <b>stationner</b>. A Swiss parking fine: <b>une amende d'ordre</b>. In France: <i>un PV, une prune</i> (fam.).</div>
+    <div class="callout plum" lang="en"><span class="tip-t">✉️ Ne dites pas… dites plutôt…</span>
+      le plus vite possible → <b>dans les meilleurs délais</b><br>
+      je veux vous parler → <b>je souhaiterais m'entretenir avec vous</b><br>
+      comme vous ne répondez pas → <b>en l'absence de réponse de votre part</b><br>
+      merci pour vos conseils → <b>je vous remercie de vos conseils</b><br>
+      j'attends votre réponse → <b>dans l'attente de vos nouvelles</b><br>
+      si c'est ok pour vous → <b>si cela vous convient</b><br>
+      j'attache mon CV → <b>vous trouverez mon CV ci-joint</b></div>
+    <div class="callout" lang="en"><span class="tip-t">Ci-joint: agree or not?</span>
+      Invariable at the <b>start</b> or before a noun with no article: <i><b>Ci-joint</b> mon CV · Veuillez trouver <b>ci-joint</b> copie de…</i><br>
+      Agrees <b>after</b> the noun: <i>les documents <b>ci-joints</b>, la facture <b>ci-jointe</b></i>. Same for <i>ci-inclus, ci-annexé</i>. Also: <i>en pièce jointe (PJ)</i>.</div>
+    <div class="callout green" lang="en"><span class="tip-t">The conditional, again</span>
+      Formal French is full of lesson 1–3 grammar: <i>je <b>souhaiterais</b>, <b>pourriez</b>-vous, <b>serait</b>-il possible de, je vous <b>saurais</b> gré de bien vouloir…, j'<b>aurais</b> volontiers maintenu la date</i>, and <i>en l'absence de réponse</i> from lesson 2.</div>
+    <div class="callout plum" lang="en"><span class="tip-t">🇺🇦🇵🇱 Bridges</span>
+      <span class="bridge"><b>W oczekiwaniu na odpowiedź / В очікуванні на вашу відповідь</b> = dans l'attente de vos nouvelles · <b>W załączniku przesyłam… / У додатку надсилаю…</b> = vous trouverez ci-joint · <b>pozdrów ją ode mnie / передай привіт від мене</b> = dis-lui bonjour de ma part.</span></div>
+  </div>
+
+  <h2 style="margin-top:1em">Une lettre à décoder</h2>
+  <p class="lead" lang="en">Tap any dotted word to see its everyday meaning.</p>
+  <div class="letter" id="letter">
+    <div class="hd"><span>Commune de Pully · Police administrative</span><span>Lettre inventée pour l'exercice</span></div>
+    <p>Madame, Monsieur,</p>
+    <p>Votre <span class="k" data-g="la voiture">véhicule</span> étant <span class="k" data-g="garé, parqué">stationné</span> sur une place réservée le 3 décembre, une <span class="k" data-g="the ticket for a minor offence">contravention</span> a été établie.</p>
+    <p>Nous vous prions de <span class="k" data-g="payer">régler</span> l'<span class="k" data-g="the fine (the money)">amende</span> dans un délai de trente jours et de nous <span class="k" data-g="envoyer">faire parvenir</span> le justificatif. Si votre <span class="k" data-g="votre mari / votre femme">conjoint</span> conduisait le véhicule, merci de l'indiquer.</p>
+    <p>En l'absence de réponse de votre part, le dossier sera transmis à l'autorité compétente.</p>
+    <p>Veuillez <span class="k" data-g="accepter (formal closing)">agréer</span>, Madame, Monsieur, nos salutations distinguées.</p>
+  </div>
+  <div class="gloss" id="gloss" lang="en"></div>
+  <p><a href="#registre" data-go="registre" class="btn solid">Au curseur de registre →</a></p>
+</section>
+
+<!-- ================= REGISTRE ================= -->
+<section class="view" id="registre">
+  <h2>Le curseur de registre</h2>
+  <p class="lead" lang="en">The same email, two registers. Flip the whole thing with the switch, or tap one line at a time. Read the formal version aloud until it feels like yours.</p>
+  <div class="mail">
+    <div class="mbar"><span>À : m.favre@exemple.ch · Objet : Rendez-vous de jeudi</span><span class="reg"><button type="button" id="rCas">Familier</button><button type="button" id="rFor">Soutenu</button></span></div>
+    <div class="body" id="mbody"></div>
+  </div>
+  <div class="toolbar" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn solid" id="mSay">▶ Écouter la version soutenue</button></div>
+  <p class="fic" lang="en">Red lines are the casual version: fine with a colleague you know well, too abrupt with a client or a new partner.</p>
+</section>
+
+<!-- ================= EXERCICES ================= -->
+<section class="view" id="exercices">
+  <h2>Exercices</h2>
+  <p class="lead" lang="en">The four course exercises, then ci-joint, appointments and the phone.</p>
+  <div data-set="e48cr_confirmer"></div>
+  <div data-set="e48cr_rdv"></div>
+  <div data-set="e48cr_admin"></div>
+  <div data-set="e48cr_dites"></div>
+  <div data-set="e48cr_cijoint"></div>
+  <div data-set="e48cr_bouger"></div>
+  <div data-set="e48cr_tel"></div>
+  <div data-set="e48cr_mail"></div>
+</section>
+
+<!-- ================= DÉFIS ================= -->
+<section class="view" id="defis">
+  <h2>Défis</h2>
+  <div data-set="e48cr_ton"></div>
+  <div data-set="e48cr_que"></div>
+</section>
+
+<!-- ================= PARLER ================= -->
+<section class="view" id="parler">
+  <h2>Parler</h2>
+  <p class="lead" lang="en">Phone calls and dictated emails. In the car: <b>Mode trajet</b>.</p>
+  <div data-set="e48cr_oral"></div>
+</section>
+
+<!-- ================= RÉVISION ================= -->
+<section class="view" id="revision">
+  <h2>Révision</h2>
+  <p class="lead" lang="en">Everything you missed in this lesson. A card leaves once you get it right.</p>
+  <div data-review></div>
+</section>
+</main>
+
+<script src="/french/assets/kit.js"></script>
+<script>
+(function(){
+/* letter glosses */
+var gl=document.getElementById("gloss");
+[].forEach.call(document.querySelectorAll("#letter .k"),function(k){
+  k.tabIndex=0;
+  function show(){[].forEach.call(document.querySelectorAll("#letter .k"),function(x){x.classList.toggle("on",x===k);});gl.innerHTML="<b>"+k.textContent+"</b> → "+k.dataset.g;Kit.gain(1);}
+  k.onclick=show;k.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show();}};
+});
+
+/* register slider */
+var EM=[
+ ["Salut Marc,","Monsieur,"],
+ ["Je veux vous parler du partenariat.","Je souhaiterais m'entretenir avec vous au sujet du partenariat."],
+ ["Jeudi 14 h, c'est ok pour vous ?","Si cela vous convient, je vous propose jeudi à 14 h."],
+ ["J'attache la présentation.","Vous trouverez ci-joint la présentation."],
+ ["Répondez-moi le plus vite possible.","Je vous serais reconnaissant de me répondre dans les meilleurs délais."],
+ ["Si vous ne répondez pas d'ici mardi, je vous rappelle.","En l'absence de réponse de votre part d'ici mardi, je me permettrai de revenir vers vous."],
+ ["Merci pour votre aide.","Je vous remercie de votre attention et reste à votre disposition."],
+ ["J'attends votre réponse. À plus !","Dans l'attente de vos nouvelles, je vous prie d'agréer, Monsieur, mes salutations distinguées."]
+];
+var st=EM.map(function(){return 1;}),mb=document.getElementById("mbody");
+function drawM(){
+  mb.innerHTML="";
+  EM.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.className="ln "+(st[i]?"for":"cas");
+    b.innerHTML=p[st[i]]+'<span class="tag">'+(st[i]?"soutenu":"familier")+"</span>";
+    b.onclick=function(){st[i]=1-st[i];drawM();Kit.say(p[st[i]],.95);};mb.appendChild(b);});
+  var all=st.every(function(x){return x;}),none=st.every(function(x){return !x;});
+  document.getElementById("rFor").setAttribute("aria-pressed",all);document.getElementById("rCas").setAttribute("aria-pressed",none);
+}
+document.getElementById("rFor").onclick=function(){st=st.map(function(){return 1;});drawM();Kit.gain(1);};
+document.getElementById("rCas").onclick=function(){st=st.map(function(){return 0;});drawM();};
+document.getElementById("mSay").onclick=function(){Kit.say(EM.map(function(p){return p[1];}).join(" "),.92);};
+if(!("speechSynthesis" in window))document.getElementById("mSay").hidden=true;
+drawM();
+
+var RDV=["rappeler","navré","confirmez","déplacer","décommander","décrochez","raccrochez","remerciez","empêchement"];
+Kit.mount({
+ e48cr_confirmer:{type:"match",src:"D'après le cours · Échange 48",title:"Confirmer",instr:"Match the verbs with their translation.",per:7,pairs:[
+  ["to confirm","confirmer"],["to accept (everyday)","accepter","accepter de + infinitive."],["to call back / to remind","rappeler","To remember: se rappeler, se souvenir de."],
+  ["to regret","regretter","regretter de + inf. / que + subjunctive."],["to cancel (a booking, guests)","décommander","General: annuler."],
+  ["to accept (formal letters)","agréer","Veuillez agréer…"],["to pick up the phone","décrocher","Opposite: raccrocher."]
+ ]},
+ e48cr_rdv:{type:"choice",src:"D'après le cours · Échange 48",title:"Au téléphone",instr:"Choose the right word.",o:RDV,items:[
+  {q:"Il est nécessaire d'appeler encore une fois : il faut ___.",a:"rappeler"},
+  {q:"Vous êtes désolé, vous dites : « je regrette » ou « je suis ___ ».",a:"navré"},
+  {q:"Vous dites que le rendez-vous est possible, vous ___.",a:"confirmez"},
+  {q:"Il faut changer le rendez-vous et le mettre à une autre date, il faut le ___.",a:"déplacer",n:"Also: reporter, décaler."},
+  {q:"Vous ne pourrez pas venir, il est nécessaire d'annuler, de ___.",a:"décommander"},
+  {q:"Quand vous prenez le téléphone qui sonne, vous ___.",a:"décrochez"},
+  {q:"À la fin de l'appel, vous ___.",a:"raccrochez"},
+  {q:"Vous dites merci à quelqu'un, vous le ___.",a:"remerciez"},
+  {q:"Vous ne voulez pas venir et ne donnez pas de raison : « J'ai un ___ ».",a:"empêchement"}
+ ]},
+ e48cr_admin:{type:"match",src:"D'après le cours · Échange 48",title:"La langue administrative",instr:"Match the formal word with its everyday equivalent.",per:8,pairs:[
+  ["faire parvenir","envoyer"],["le véhicule","la voiture"],["l'époux / l'épouse","le mari / la femme","Neutral: le/la conjoint(e)."],
+  ["régler","payer","Also: régler un problème."],["se garer","se parquer","se parquer: Swiss and Belgian."],["le domicile","la maison","livraison à domicile"],
+  ["la contravention","l'amende","The ticket vs the money."],["agréer","accepter"]
+ ]},
+ e48cr_dites:{type:"match",src:"D'après le cours · Échange 48",title:"Ne dites pas… dites plutôt…",instr:"Match the casual phrase with its formal version.",per:7,pairs:[
+  ["Le plus vite possible","Dans les meilleurs délais"],["Je veux vous parler","Je souhaiterais m'entretenir avec vous"],
+  ["Comme vous ne répondez pas","En l'absence de réponse de votre part"],["Merci pour vos conseils","Je vous remercie de vos conseils"],
+  ["J'attends votre réponse","Dans l'attente de vos nouvelles"],["Si c'est ok pour vous","Si cela vous convient"],["J'attache mon CV","Vous trouverez mon CV ci-joint"]
+ ]},
+ e48cr_cijoint:{type:"choice",title:"Ci-joint, ci-joints, ci-jointe ?",instr:"Agree or not?",items:[
+  {q:"___ mon CV et ma lettre de motivation.",o:["Ci-joint","Ci-joints"],a:"Ci-joint",n:"At the start: invariable."},
+  {q:"Vous trouverez les documents ___.",o:["ci-joints","ci-joint"],a:"ci-joints",n:"After the noun: agrees."},
+  {q:"Veuillez trouver la facture ___.",o:["ci-jointe","ci-joint"],a:"ci-jointe"},
+  {q:"Veuillez trouver ___ copie de votre contrat.",o:["ci-joint","ci-jointe"],a:"ci-joint",n:"Before a noun with no article: invariable."},
+  {q:"Les photos ___ montrent les dégâts.",o:["ci-jointes","ci-joint"],a:"ci-jointes"},
+  {q:"Vous trouverez ___ la présentation.",o:["ci-joint","ci-jointe"],a:"ci-joint",n:"Before the noun (with an article), ci-joint is usually left invariable too."}
+ ]},
+ e48cr_bouger:{type:"fill",title:"Bouger un rendez-vous",instr:"Write the verb (infinitive) that fits.",items:[
+  {q:"La réunion est à 14 h, mais j'arrive à 14 h 30. On peut ___ d'une demi-heure ?",a:["décaler"]},
+  {q:"Le client est malade : il faut ___ la réunion à la semaine prochaine.",a:["reporter","déplacer"]},
+  {q:"Le directeur part plus tôt : on doit ___ la réunion à 9 h.",a:["avancer"]},
+  {q:"Le projet est abandonné : on va ___ toutes les réunions.",a:["annuler"]},
+  {q:"Il pleut : on doit ___ la table au restaurant.",a:["décommander","annuler"]},
+  {q:"Tout est en ordre : je vous ___ notre rendez-vous de jeudi.",a:["confirme"],n:"Here the verb is conjugated: je vous confirme."}
+ ]},
+ e48cr_tel:{type:"choice",title:"Que veut dire… ?",instr:"What does the phone phrase mean?",items:[
+  {q:"Ne quittez pas.",o:["Hold the line.","Don't leave the room.","Don't hang up on me ever again."],a:"Hold the line."},
+  {q:"C'est de la part de qui ?",o:["Who's calling?","Who is it for?","Which department?"],a:"Who's calling?"},
+  {q:"Elle est en ligne.",o:["She's on another call.","She's online.","She's in the queue."],a:"She's on another call."},
+  {q:"Ça a coupé.",o:["We got cut off.","It's been cut (in price).","Cut it out."],a:"We got cut off."},
+  {q:"Nous avons décroché le contrat !",o:["We landed the contract!","We cancelled the contract.","We hung up on the client."],a:"We landed the contract!"},
+  {q:"Je me permets de revenir vers vous…",o:["I'm following up…","I'm coming back to your office…","I'm returning your call…"],a:"I'm following up…"}
+ ]},
+ e48cr_mail:{type:"order",title:"Un e-mail dans l'ordre",instr:"Put the lines of a formal email in order.",items:[
+  {t:"A short meeting request.",seq:["Madame,","Suite à notre échange,","je souhaiterais m'entretenir avec vous.","Si cela vous convient,","je vous propose jeudi à 14 h.","Dans l'attente de vos nouvelles,","je vous prie d'agréer mes salutations distinguées."]},
+  {t:"Sending a document.",seq:["Monsieur,","Vous trouverez ci-joint","le devis demandé.","Je reste à votre disposition","pour tout complément d'information.","Cordialement"]}
+ ]},
+ e48cr_ton:{type:"stream",title:"Familier ou soutenu ?",instr:"Which register?",buckets:["Familier","Soutenu"],items:[
+  {t:"Je veux vous parler.",b:0},{t:"Je souhaiterais m'entretenir avec vous.",b:1},{t:"Le plus vite possible.",b:0},{t:"Dans les meilleurs délais.",b:1},
+  {t:"C'est ok pour vous ?",b:0},{t:"Si cela vous convient.",b:1},{t:"J'attache mon CV.",b:0},{t:"Vous trouverez mon CV ci-joint.",b:1},
+  {t:"Veuillez nous faire parvenir le justificatif.",b:1},{t:"Envoyez-nous le papier.",b:0},{t:"Merci de régler la facture.",b:1},{t:"Payez la facture, svp.",b:0},
+  {t:"J'ai pris une prune.",b:0,n:"une prune = a parking ticket (fam.)."},{t:"Une contravention a été établie.",b:1},{t:"Je vous saurais gré de bien vouloir répondre.",b:1},{t:"À plus !",b:0}
+ ]},
+ e48cr_que:{type:"stream",title:"Confirmer, déplacer ou annuler ?",instr:"What is the person doing with the appointment?",buckets:["Confirmer","Déplacer","Annuler"],items:[
+  {t:"Je vous confirme notre rendez-vous de jeudi.",b:0},{t:"On peut décaler à 15 h ?",b:1},{t:"J'ai un empêchement, je dois me décommander.",b:2},
+  {t:"C'est noté, à jeudi.",b:0},{t:"Serait-il possible de reporter à la semaine prochaine ?",b:1},{t:"La réunion est annulée.",b:2},
+  {t:"Pourrait-on avancer à 9 h ?",b:1},{t:"Je serai bien présent.",b:0},{t:"Je suis navré, je ne pourrai pas venir.",b:2},{t:"Nous maintenons la date.",b:0}
+ ]},
+ e48cr_oral:{type:"speak",title:"Situations",instr:"Say it out loud, then compare with the model.",items:[
+  {p:"You answer the phone at work; someone asks for your colleague Anna. Ask who's calling and put them through.",m:"C'est de la part de qui ? … Ne quittez pas, je vous la passe.",t:""},
+  {p:"Anna is on another call. Offer to take a message.",m:"Elle est en ligne. Puis-je prendre un message ?",t:""},
+  {p:"Cancel politely with the vague excuse.",m:"Je suis navré, j'ai un empêchement de dernière minute. Serait-il possible de décaler notre rendez-vous ?",t:"empêchement: no details needed."},
+  {p:"Ask to move the meeting to next week.",m:"Serait-il possible de reporter la réunion à la semaine prochaine ?",t:""},
+  {p:"Confirm Thursday's appointment.",m:"Je vous confirme notre rendez-vous de jeudi à quatorze heures.",t:""},
+  {p:"Dictate: you would like to speak with them about the partnership.",m:"Je souhaiterais m'entretenir avec vous au sujet du partenariat.",t:"Not: je veux vous parler."},
+  {p:"Dictate: please find the presentation attached.",m:"Vous trouverez ci-joint la présentation.",t:""},
+  {p:"Dictate a polite follow-up on an email with no answer.",m:"Je me permets de revenir vers vous concernant ma proposition du 2 décembre.",t:""},
+  {p:"Dictate the closing line of a formal email.",m:"Dans l'attente de vos nouvelles, je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.",t:""},
+  {p:"Thank someone for their advice, formally.",m:"Je vous remercie de vos conseils.",t:"remercier de: the formal choice."}
+ ]}
+});
+})();
+</script>
+</body>
+</html>

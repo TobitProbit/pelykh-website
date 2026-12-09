@@ -174,6 +174,16 @@ var MOTS=[
   ["mettre de l'eau dans son vin","to compromise","Chacun a dû mettre de l'eau dans son vin.","echange-47-table-et-histoire"],
   ["avoir les yeux plus gros que le ventre","to bite off more than you can chew","Ne pas avoir les yeux plus gros que le ventre : un pays d'abord.","echange-47-table-et-histoire"],
   ["ne nous leurrons pas","let's not kid ourselves","Ne nous leurrons pas : la concurrence est forte.","echange-47-table-et-histoire"],
+  ["avec des si, on mettrait Paris en bouteille","if ifs were candy… (no point dwelling on what-ifs)","Avec des si, on mettrait Paris en bouteille. Regardons plutôt la suite.","echange-48-avec-des-si"],
+  ["on aurait cru…","you'd have thought…","On aurait cru voir des OVNI.","echange-48-avec-des-si"],
+  ["sauf imprévu","barring anything unexpected","Sauf imprévu, nous lançons en mars.","echange-48-condition"],
+  ["faute de","for lack of","Faute de budget, on reporte la campagne.","echange-48-condition"],
+  ["au cas où tu ne le saurais pas","in case you didn't know (pointed)","Au cas où tu ne le saurais pas, la réunion est annulée.","echange-48-carrefour-des-modes"],
+  ["une arnaque","a scam","Ce faux SMS de la poste, c'est une arnaque.","echange-48-justice"],
+  ["dans l'attente de vos nouvelles","looking forward to hearing from you","Dans l'attente de vos nouvelles, je vous prie d'agréer mes salutations distinguées.","echange-48-correspondance"],
+  ["un empêchement","something's come up","Je suis navré, j'ai un empêchement de dernière minute.","echange-48-correspondance"],
+  ["mettre au pied du mur","to back someone into a corner","Je déteste qu'on me mette au pied du mur.","echange-48-comme-un-pied"],
+  ["partir du bon pied","to get off to a good start","Le projet est parti du bon pied.","echange-48-comme-un-pied"],
   ["avoir la pêche","to be full of energy","Ce matin, j'ai la pêche !","expressions-fruitees"],
   ["tomber dans les pommes","to faint","Il faisait si chaud qu'elle est tombée dans les pommes.","expressions-fruitees"],
   ["raconter des salades","to tell tall stories","Arrête de me raconter des salades.","expressions-fruitees"],
@@ -279,7 +289,7 @@ function drawPath(){
       '<div><span class="src">'+esc(u.src)+'</span><h3>'+esc(u.t)+' · <em>'+esc(u.s)+'</em></h3><p lang="en">'+esc(u.d)+'</p>'+
       (u.hub?'<a class="unit-hub" href="'+u.hub+'">'+(/^e\d/.test(u.id)?"Échauffement et plan de l'unité →":"Vue d'ensemble →")+'</a>':'')+'</div>'+
       '<div class="unit-p"><b>'+solid+'/'+ls.length+'</b>solides</div></div>'+rows+
-      (u.id==="e47"?'<div class="soon" lang="en">Next: <b>Échange 48</b> will be added here after the class, with exercises built from the course examples.</div>':'')+'</div>';
+      (u.id==="e48"?'<div class="soon" lang="en">Next: <b>Échange 49</b> will be added here after the class, with exercises built from the course examples.</div>':'')+'</div>';
   });
   document.getElementById("path").innerHTML=html;
 }
