@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L'atelier des modes · conditionnel et subjonctif · Le Salon</title>
+<meta name="description" content="Deep dive on the French present and past conditional and the subjunctive: cheat sheet with irregular forms and auxiliaries, a conjugator, a timed trainer and over 300 exercises.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css">
+<script src="/french/salon.js"></script>
+<style>
+:root{--cp:var(--teal);--cps:var(--teal-soft);--cpa:var(--blue);--cpas:var(--blue-soft);--sp:var(--plum);--sps:var(--plum-soft);--spa:var(--red);--spas:var(--red-soft)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.toc a{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.sheet{scroll-margin-top:90px;margin:18px 0 8px;padding-top:6px;border-top:2px solid var(--line)}
+.sheet h3{font:800 clamp(22px,3vw,28px)/1.15 var(--display);margin:.4em 0 .3em}
+.sheet h3 small{font:600 13px var(--body);letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;color:#fff;background:var(--c)}
+.recipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 clamp(17px,2.3vw,21px)/1.3 var(--display);background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.recipe .bx{border-radius:9px;padding:3px 9px;background:var(--cs)}
+.ends{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.ends div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:14px}
+.ends b{display:block;font:800 18px var(--display);color:var(--c)}
+@media(max-width:560px){.ends{grid-template-columns:repeat(3,1fr)}}
+.stems{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}
+.stems div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px}
+.stems b{color:var(--c);font-family:var(--display);font-size:17px}
+.stems i{display:block;color:var(--muted);font-size:13px;font-style:normal}
+table.cj{width:100%;border-collapse:collapse;font-size:15.5px}
+table.cj th,table.cj td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cj th{font:700 12.5px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.cj td b{font-weight:700}
+.c1{color:var(--cp)} .c2{color:var(--cpa)} .c3{color:var(--sp)} .c4{color:var(--spa)}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:10px 0}
+.uses div{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:10px 12px}
+.uses h4{margin:0 0 4px;font-size:16px}
+.uses p{margin:.25em 0;font-size:15px}
+.uses .fr{font:700 15.5px/1.4 var(--display)}
+.conj{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.conj select{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--cream);max-width:100%}
+.conj .meta{font-size:14.5px;color:var(--ink-2);margin:8px 0}
+.conj .tw{overflow-x:auto}
+.forge{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.forge .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+.forge .lab{font-size:13px;color:var(--muted);min-width:64px}
+.forge .chip{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:6px 12px;font-size:14.5px}
+.forge .chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.forge .stage{border-radius:14px;background:var(--cream);padding:16px;margin-top:8px;min-height:150px}
+.forge .mode{display:inline-block;font:800 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:#fff;border-radius:999px;padding:3px 10px}
+.forge .vb{font:800 clamp(24px,4vw,32px)/1.1 var(--display);margin:8px 0 2px}
+.forge .gl{font-size:14px;color:var(--muted)}
+.forge .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font:700 clamp(19px,2.8vw,23px) var(--display)}
+.forge input{font:inherit;font-family:var(--body);font-size:19px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);min-width:min(100%,240px);flex:1;background:#fff}
+.forge .fb{margin-top:10px;font-size:16px;min-height:1.5em}
+.forge .fb .ok{color:var(--green);font-weight:700} .forge .fb .ko{color:var(--red);font-weight:700}
+.forge .bar2{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.forge .bar2 i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.forge .stat{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-2)}
+.forge .res li{margin:.3em 0}
+.vlist{columns:3 180px;font-size:15px;margin:6px 0}
+.vlist span{display:block;break-inside:avoid}
+.partlist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.partlist span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:14.5px}
+.partlist b{color:var(--cpa)}
+.blockhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.blockhead .cnt{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body data-slug="atelier-conditionnel-subjonctif" data-lesson="atelier-conditionnel-subjonctif" data-unit="ateliers">
+
+<header class="hdr" data-big="-rais">
+  <div class="in">
+    <div class="crumbs"><span><a href="/french/">Le Salon</a> / Ateliers</span><span class="xp" id="xp"></span></div>
+    <p class="kick">Atelier · conditionnel présent, conditionnel passé, subjonctif</p>
+    <h1>L'atelier <em>des modes</em></h1>
+    <p class="lede" lang="en">One page to practise these three moods until they come without thinking. Keep the <b>aide-mémoire</b> open in a second tab, warm up in <b>la forge</b> (a timed conjugation sprint), then work through four long blocks: conditionnel présent, conditionnel passé, subjonctif, and all of them mixed. The sentences come from your units: launches and suppliers, the bank and the post office, court reports, Corsica and the lake.</p>
+    <nav class="tabs" aria-label="Sections de l'atelier">
+      <a href="#memo">Aide-mémoire</a>
+      <a href="#forge">La forge</a>
+      <a href="#present">Cond. présent</a>
+      <a href="#passe">Cond. passé</a>
+      <a href="#subj">Subjonctif</a>
+      <a href="#mix">Mélange</a>
+      <a href="#defis">Défis</a>
+      <a href="#parler">Parler</a>
+      <a href="#revision">Révision <span class="badge" data-review-badge hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ======================================================= AIDE-MÉMOIRE -->
+<section class="view" id="memo">
+  <h2>Aide-mémoire</h2>
+  <p class="lead" lang="en">Everything in one place: how each form is built, every irregular stem, both auxiliaries, and what each mood is for. Click any French word to hear it. The conjugator at the end gives you the full table for 60 verbs.</p>
+  <div class="toc">
+    <a href="#m-cp">Conditionnel présent</a><a href="#m-cpa">Conditionnel passé</a><a href="#m-aux">Avoir & être</a><a href="#m-sp">Subjonctif présent</a><a href="#m-spa">Subjonctif passé</a><a href="#m-choix">Quel mode ?</a><a href="#m-conj">Le conjugueur</a>
+  </div>
+
+  <!-- Conditionnel présent -->
+  <div class="sheet" id="m-cp" style="--c:var(--cp);--cs:var(--cps)">
+    <h3>Conditionnel présent <small>would</small></h3>
+    <div class="recipe"><span class="bx">radical du futur</span> + <span class="bx">terminaisons de l'imparfait</span> → <span class="tts">je parlerais</span> · <span class="tts">nous finirions</span> · <span class="tts">ils vendraient</span></div>
+    <p lang="en"><b>The stem</b> is the infinitive (drop the final <i>-e</i> of <i>-re</i> verbs: <i>vendre → vendr-</i>). It always ends in <b>r</b>. <b>The endings</b> are the imparfait's:</p>
+    <div class="ends"><div>je<b>-ais</b></div><div>tu<b>-ais</b></div><div>il/elle/on<b>-ait</b></div><div>nous<b>-ions</b></div><div>vous<b>-iez</b></div><div>ils/elles<b>-aient</b></div></div>
+    <p lang="en"><b>Irregular stems</b>: the same as the future, so learn them once for both tenses.</p>
+    <div class="stems">
+      <div><b>ser-</b> être<i>je serais</i></div><div><b>aur-</b> avoir<i>j'aurais</i></div><div><b>ir-</b> aller<i>j'irais</i></div><div><b>fer-</b> faire<i>je ferais</i></div>
+      <div><b>pourr-</b> pouvoir<i>je pourrais</i></div><div><b>voudr-</b> vouloir<i>je voudrais</i></div><div><b>saur-</b> savoir<i>je saurais</i></div><div><b>devr-</b> devoir<i>je devrais</i></div>
+      <div><b>viendr-</b> venir<i>je viendrais</i></div><div><b>tiendr-</b> tenir<i>je tiendrais</i></div><div><b>verr-</b> voir<i>je verrais</i></div><div><b>enverr-</b> envoyer<i>j'enverrais</i></div>
+      <div><b>recevr-</b> recevoir<i>je recevrais</i></div><div><b>courr-</b> courir<i>je courrais</i></div><div><b>mourr-</b> mourir<i>il mourrait</i></div><div><b>acquerr-</b> acquérir<i>j'acquerrais</i></div>
+      <div><b>faudr-</b> falloir<i>il faudrait</i></div><div><b>pleuvr-</b> pleuvoir<i>il pleuvrait</i></div><div><b>vaudr-</b> valoir<i>il vaudrait mieux</i></div><div><b>assiér- / assoir-</b> s'asseoir<i>je m'assiérais</i></div>
+    </div>
+    <div class="grid g2">
+      <div class="callout" lang="en"><span class="tip-t">Spelling-change verbs keep their change</span>
+        <i>appeler → j'<b>appell</b>erais</i> · <i>jeter → je <b>jett</b>erais</i> · <i>acheter → j'<b>achèt</b>erais</i> · <i>lever → je <b>lèv</b>erais</i> · <i>payer → je <b>paie</b>rais / payerais</i> · <i>employer → j'<b>emploie</b>rais</i> · <i>préférer → je préf<b>é</b>rerais</i> (also accepted: préf<b>è</b>rerais).</div>
+      <div class="callout red" lang="en"><span class="tip-t">The double-r verbs</span>
+        Only these have <b>-rr-</b>: <i>pou<b>rr</b>ais, cou<b>rr</b>ais, mou<b>rr</b>ais, ve<b>rr</b>ais, enve<b>rr</b>ais, acque<b>rr</b>ais</i>. You hear it as a slightly longer r: <span class="tts">je courrais</span> (would run) vs <span class="tts">je courais</span> (was running).</div>
+    </div>
+    <h4 lang="en" style="margin-top:12px">What it's for</h4>
+    <div class="uses" style="--c:var(--cp)">
+      <div><h4 lang="en">1 · Politeness</h4><p class="fr"><span class="tts">Je voudrais un rendez-vous.</span> <span class="tts">Pourriez-vous m'envoyer le devis ?</span></p></div>
+      <div><h4 lang="en">2 · Hypothesis (si + imparfait)</h4><p class="fr"><span class="tts">Si on lançait en mars, on serait prêts pour l'été.</span></p></div>
+      <div><h4 lang="en">3 · Advice</h4><p class="fr"><span class="tts">À ta place, je prendrais un avocat.</span> <span class="tts">Tu devrais demander un deuxième devis.</span></p></div>
+      <div><h4 lang="en">4 · Unconfirmed news</h4><p class="fr"><span class="tts">Selon la presse, le concurrent préparerait un rachat.</span></p></div>
+      <div><h4 lang="en">5 · Future seen from the past</h4><p class="fr"><span class="tts">Il a dit qu'il viendrait.</span> <span class="mini" lang="en">(He says he will come → he said he would come.)</span></p></div>
+      <div><h4 lang="en">6 · Wishes and imagination</h4><p class="fr"><span class="tts">J'aimerais vivre au bord du lac.</span> <span class="tts">On se croirait en Corse !</span></p></div>
+    </div>
+  </div>
+
+  <!-- Conditionnel passé -->
+  <div class="sheet" id="m-cpa" style="--c:var(--cpa);--cs:var(--cpas)">
+    <h3>Conditionnel passé <small>would have</small></h3>
+    <div class="recipe"><span class="bx">avoir / être au conditionnel présent</span> + <span class="bx">participe passé</span> → <span class="tts">j'aurais signé</span> · <span class="tts">elle serait partie</span> · <span class="tts">nous nous serions trompés</span></div>
+    <div class="grid g2">
+      <div class="callout" lang="en"><span class="tip-t">être: the movement and state verbs, plus every pronominal verb</span>
+        <div class="vlist"><span>aller · venir</span><span>arriver · partir</span><span>entrer · sortir</span><span>monter · descendre</span><span>naître · mourir</span><span>rester · tomber</span><span>rentrer · retourner</span><span>devenir · revenir</span><span>passer (par)</span><span><b>se</b> + any verb</span></div>
+        With a direct object, <i>monter, descendre, sortir, rentrer, passer</i> switch to <b>avoir</b>: <i>j'aurais sorti la poubelle</i>. Everything else takes <b>avoir</b>, including <i>être</i> itself: <span class="tts">j'aurais été</span>.</div>
+      <div class="callout plum" lang="en"><span class="tip-t">Agreement of the participle</span>
+        <b>être</b> → agrees with the subject: <i>elle serait parti<b>e</b>, ils seraient venu<b>s</b></i>.<br>
+        <b>avoir</b> → no agreement… unless the direct object comes <b>before</b>: <i>les factures ? je les aurais payé<b>es</b></i>.<br>
+        <b>pronominal</b> → usually with the subject: <i>elles se seraient enfui<b>es</b></i> (but no agreement when the reflexive is indirect: <i>elles se seraient parlé</i>).</div>
+    </div>
+    <p lang="en" style="margin-top:10px"><b>Irregular participles</b> you'll need again and again:</p>
+    <div class="partlist">
+      <span>être → <b>été</b></span><span>avoir → <b>eu</b></span><span>faire → <b>fait</b></span><span>pouvoir → <b>pu</b></span><span>vouloir → <b>voulu</b></span><span>savoir → <b>su</b></span><span>devoir → <b>dû</b></span><span>falloir → <b>fallu</b></span>
+      <span>venir → <b>venu</b></span><span>tenir → <b>tenu</b></span><span>voir → <b>vu</b></span><span>recevoir → <b>reçu</b></span><span>prendre → <b>pris</b></span><span>mettre → <b>mis</b></span><span>dire → <b>dit</b></span><span>écrire → <b>écrit</b></span>
+      <span>lire → <b>lu</b></span><span>boire → <b>bu</b></span><span>croire → <b>cru</b></span><span>connaître → <b>connu</b></span><span>naître → <b>né</b></span><span>mourir → <b>mort</b></span><span>courir → <b>couru</b></span><span>ouvrir → <b>ouvert</b></span>
+      <span>offrir → <b>offert</b></span><span>pleuvoir → <b>plu</b></span><span>vivre → <b>vécu</b></span><span>suivre → <b>suivi</b></span><span>conduire → <b>conduit</b></span><span>plaindre → <b>plaint</b></span><span>valoir → <b>valu</b></span><span>s'asseoir → <b>assis</b></span>
+    </div>
+    <h4 lang="en" style="margin-top:12px">What it's for</h4>
+    <div class="uses" style="--c:var(--cpa)">
+      <div><h4 lang="en">1 · Unreal past (si + plus-que-parfait)</h4><p class="fr"><span class="tts">Si nous avions testé le prix, nous aurions évité cette erreur.</span></p></div>
+      <div><h4 lang="en">2 · Regret</h4><p class="fr"><span class="tts">J'aurais aimé voir ce match.</span></p></div>
+      <div><h4 lang="en">3 · Reproach</h4><p class="fr"><span class="tts">Tu aurais dû me prévenir !</span> <span class="tts">Vous auriez pu répondre.</span></p></div>
+      <div><h4 lang="en">4 · Unconfirmed past news</h4><p class="fr"><span class="tts">Les cambrioleurs seraient entrés par le jardin.</span></p></div>
+      <div><h4 lang="en">5 · Polite questions</h4><p class="fr"><span class="tts">Auriez-vous eu le temps de lire le rapport ?</span></p></div>
+      <div><h4 lang="en">6 · Future perfect seen from the past</h4><p class="fr"><span class="tts">Il a dit qu'il aurait fini avant midi.</span></p></div>
+    </div>
+    <div class="callout red" lang="en" style="margin-top:10px"><span class="tip-t">The mixed type</span>
+      Past cause, present result: <span class="tts">Si on avait signé en mars, on serait déjà rentables.</span> (plus-que-parfait → <b>conditionnel présent</b>). Present cause, past result: <span class="tts">Si j'étais plus organisé, j'aurais fini hier.</span> (imparfait → <b>conditionnel passé</b>).</div>
+  </div>
+
+  <!-- Auxiliaires -->
+  <div class="sheet" id="m-aux" style="--c:var(--ink);--cs:var(--line)">
+    <h3>Avoir & être <small>les deux moteurs</small></h3>
+    <p lang="en">Four tables to know by heart. The two passé forms are just these + a participle.</p>
+    <div class="card tw"><table class="cj">
+      <thead><tr><th></th><th class="c1">cond. présent</th><th class="c3">subj. présent</th><th class="c1">cond. présent</th><th class="c3">subj. présent</th></tr>
+      <tr><th></th><th colspan="2">avoir</th><th colspan="2">être</th></tr></thead>
+      <tbody>
+        <tr><td>je</td><td><span class="tts">j'aurais</span></td><td><span class="tts">que j'aie</span></td><td><span class="tts">je serais</span></td><td><span class="tts">que je sois</span></td></tr>
+        <tr><td>tu</td><td><span class="tts">tu aurais</span></td><td><span class="tts">que tu aies</span></td><td><span class="tts">tu serais</span></td><td><span class="tts">que tu sois</span></td></tr>
+        <tr><td>il / elle</td><td><span class="tts">il aurait</span></td><td><span class="tts">qu'il ait</span></td><td><span class="tts">il serait</span></td><td><span class="tts">qu'il soit</span></td></tr>
+        <tr><td>nous</td><td><span class="tts">nous aurions</span></td><td><span class="tts">que nous ayons</span></td><td><span class="tts">nous serions</span></td><td><span class="tts">que nous soyons</span></td></tr>
+        <tr><td>vous</td><td><span class="tts">vous auriez</span></td><td><span class="tts">que vous ayez</span></td><td><span class="tts">vous seriez</span></td><td><span class="tts">que vous soyez</span></td></tr>
+        <tr><td>ils / elles</td><td><span class="tts">ils auraient</span></td><td><span class="tts">qu'ils aient</span></td><td><span class="tts">ils seraient</span></td><td><span class="tts">qu'ils soient</span></td></tr>
+      </tbody></table></div>
+    <div class="callout red" lang="en" style="margin-top:10px"><span class="tip-t">Spelling traps</span>
+      <i>que nous <b>ayons</b>, que vous <b>ayez</b></i>: no <b>i</b> (✗ ayions). <i>qu'ils <b>aient</b></i>: never ✗ ayent. <i>que nous <b>soyons</b></i>: no i either. <i>que j'<b>aie</b></i> keeps its <b>e</b>: <i>que j'ai</i> is wrong.</div>
+  </div>
+
+  <!-- Subjonctif présent -->
+  <div class="sheet" id="m-sp" style="--c:var(--sp);--cs:var(--sps)">
+    <h3>Subjonctif présent <small>que…</small></h3>
+    <div class="recipe"><span class="bx">radical de « ils » au présent</span> + <span class="bx">-e, -es, -e, -ions, -iez, -ent</span> → <span class="tts">ils finissent → que je finisse</span></div>
+    <div class="ends"><div>que je<b>-e</b></div><div>que tu<b>-es</b></div><div>qu'il<b>-e</b></div><div>que nous<b>-ions</b></div><div>que vous<b>-iez</b></div><div>qu'ils<b>-ent</b></div></div>
+    <p lang="en"><b>Nous and vous</b> take the stem of <i>nous</i> in the present, so they look like the imparfait: <i>que nous prenions, que vous veniez</i>. That's why many verbs have <b>two stems</b>:</p>
+    <div class="card tw"><table class="cj">
+      <thead><tr><th>verbe</th><th>je · tu · il · ils</th><th>nous · vous</th></tr></thead>
+      <tbody>
+        <tr><td>venir</td><td><span class="tts">que je vienne</span></td><td><span class="tts">que nous venions</span></td></tr>
+        <tr><td>tenir</td><td><span class="tts">que je tienne</span></td><td><span class="tts">que nous tenions</span></td></tr>
+        <tr><td>prendre</td><td><span class="tts">que je prenne</span></td><td><span class="tts">que nous prenions</span></td></tr>
+        <tr><td>boire</td><td><span class="tts">que je boive</span></td><td><span class="tts">que nous buvions</span></td></tr>
+        <tr><td>devoir</td><td><span class="tts">que je doive</span></td><td><span class="tts">que nous devions</span></td></tr>
+        <tr><td>recevoir</td><td><span class="tts">que je reçoive</span></td><td><span class="tts">que nous recevions</span></td></tr>
+        <tr><td>voir</td><td><span class="tts">que je voie</span></td><td><span class="tts">que nous voyions</span></td></tr>
+        <tr><td>croire</td><td><span class="tts">que je croie</span></td><td><span class="tts">que nous croyions</span></td></tr>
+        <tr><td>mourir</td><td><span class="tts">qu'il meure</span></td><td><span class="tts">que nous mourions</span></td></tr>
+        <tr><td>envoyer</td><td><span class="tts">que j'envoie</span></td><td><span class="tts">que nous envoyions</span></td></tr>
+        <tr><td>appeler · acheter</td><td><span class="tts">que j'appelle · que j'achète</span></td><td><span class="tts">que nous appelions · que nous achetions</span></td></tr>
+      </tbody></table></div>
+    <p lang="en" style="margin-top:12px"><b>The truly irregular ones</b> (besides avoir and être above):</p>
+    <div class="card tw"><table class="cj">
+      <thead><tr><th></th><th>aller</th><th>faire</th><th>pouvoir</th><th>savoir</th><th>vouloir</th><th>valoir</th></tr></thead>
+      <tbody>
+        <tr><td>que je</td><td>aille</td><td>fasse</td><td>puisse</td><td>sache</td><td>veuille</td><td>vaille</td></tr>
+        <tr><td>que tu</td><td>ailles</td><td>fasses</td><td>puisses</td><td>saches</td><td>veuilles</td><td>vailles</td></tr>
+        <tr><td>qu'il</td><td>aille</td><td>fasse</td><td>puisse</td><td>sache</td><td>veuille</td><td>vaille</td></tr>
+        <tr><td>que nous</td><td>allions</td><td>fassions</td><td>puissions</td><td>sachions</td><td>voulions</td><td>valions</td></tr>
+        <tr><td>que vous</td><td>alliez</td><td>fassiez</td><td>puissiez</td><td>sachiez</td><td>vouliez</td><td>valiez</td></tr>
+        <tr><td>qu'ils</td><td>aillent</td><td>fassent</td><td>puissent</td><td>sachent</td><td>veuillent</td><td>vaillent</td></tr>
+      </tbody></table></div>
+    <p class="mini" lang="en">Impersonal: <span class="tts">qu'il faille</span> (falloir), <span class="tts">qu'il pleuve</span> (pleuvoir).</p>
+    <h4 lang="en" style="margin-top:12px">When: five families of triggers</h4>
+    <div class="uses" style="--c:var(--sp)">
+      <div><h4 lang="en">Will and wishes</h4><p>vouloir que · souhaiter que · exiger que · aimer que · préférer que · demander que</p><p class="fr"><span class="tts">Je voudrais que vous relisiez le contrat.</span></p></div>
+      <div><h4 lang="en">Necessity</h4><p>il faut que · il est important / essentiel / normal que · il vaut mieux que</p><p class="fr"><span class="tts">Il faut que le site soit en ligne lundi.</span></p></div>
+      <div><h4 lang="en">Feelings</h4><p>être content / ravi / désolé que · regretter que · avoir peur que (ne) · détester que · c'est dommage que</p><p class="fr"><span class="tts">Je regrette que tu partes.</span></p></div>
+      <div><h4 lang="en">Doubt and possibility</h4><p>douter que · il est possible que · ne pas penser que · pensez-vous que…? · cela m'étonnerait que · il semble que</p><p class="fr"><span class="tts">Je doute que ce soit possible.</span></p></div>
+      <div><h4 lang="en">Conjunctions</h4><p>bien que · pour que · avant que (ne) · à condition que · à moins que (ne) · pourvu que · sans que · jusqu'à ce que · en supposant que</p><p class="fr"><span class="tts">Bien qu'il soit tard, on continue.</span></p></div>
+      <div><h4 lang="en">Same subject? Use the infinitive</h4><p class="fr"><span class="tts">Je veux partir.</span> / <span class="tts">Je veux que tu partes.</span></p><p class="fr"><span class="tts">Avant de partir…</span> / <span class="tts">Avant que tu partes…</span></p></div>
+    </div>
+  </div>
+
+  <!-- Subjonctif passé -->
+  <div class="sheet" id="m-spa" style="--c:var(--spa);--cs:var(--spas)">
+    <h3>Subjonctif passé <small>que… ait fait</small></h3>
+    <div class="recipe"><span class="bx">que + avoir / être au subjonctif</span> + <span class="bx">participe passé</span> → <span class="tts">que j'aie fini</span> · <span class="tts">qu'elle soit partie</span> · <span class="tts">qu'il se soit perdu</span></div>
+    <p lang="en">Same triggers as the present subjunctive. Use it when the action is <b>finished</b> before the main verb or before a deadline:</p>
+    <div class="uses" style="--c:var(--spa)">
+      <div><h4 lang="en">Before now</h4><p class="fr"><span class="tts">Je suis content que tu aies pu venir hier.</span></p></div>
+      <div><h4 lang="en">Before a deadline</h4><p class="fr"><span class="tts">Il faut que vous ayez terminé avant lundi.</span></p></div>
+      <div><h4 lang="en">A supposition about the past</h4><p class="fr"><span class="tts">En supposant qu'il se soit perdu, il arrivera tard.</span></p></div>
+    </div>
+  </div>
+
+  <!-- Quel mode -->
+  <div class="sheet" id="m-choix" style="--c:var(--gold);--cs:var(--gold-soft)">
+    <h3>Quel mode ? <small>le réflexe</small></h3>
+    <div class="card tw"><table class="cj">
+      <thead><tr><th lang="en">After…</th><th lang="en">Mood</th><th lang="en">Example</th></tr></thead>
+      <tbody>
+        <tr><td>si · sauf si · même si</td><td><b>indicatif</b></td><td><span class="tts">Si j'avais su, je serais venu.</span></td></tr>
+        <tr><td>au cas où · dans l'hypothèse où</td><td class="c1"><b>conditionnel</b></td><td><span class="tts">Au cas où il pleuvrait, on reste ici.</span></td></tr>
+        <tr><td>selon / d'après (news)</td><td class="c1"><b>conditionnel</b></td><td><span class="tts">Selon la police, il serait en fuite.</span></td></tr>
+        <tr><td>the main clause after a si-clause</td><td class="c1"><b>conditionnel</b></td><td><span class="tts">… nous lancerions en mars.</span></td></tr>
+        <tr><td>il a dit que · je pensais que (future)</td><td class="c1"><b>conditionnel</b></td><td><span class="tts">Je pensais que tu viendrais.</span></td></tr>
+        <tr><td>wish, necessity, feeling, doubt + que</td><td class="c3"><b>subjonctif</b></td><td><span class="tts">Il faut que tu viennes.</span></td></tr>
+        <tr><td>bien que · pour que · avant que · à condition que…</td><td class="c3"><b>subjonctif</b></td><td><span class="tts">Bien que ce soit cher…</span></td></tr>
+        <tr><td>espérer que · penser que · il est probable que · après que</td><td><b>indicatif</b></td><td><span class="tts">J'espère que tu viendras.</span></td></tr>
+      </tbody></table></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="callout red" lang="en"><span class="tip-t">⛔ The five mistakes this atelier is built to kill</span>
+        ✗ <i>si j'aurais</i> → si j'avais · ✗ <i>au cas où il pleuve</i> → pleuvrait · ✗ <i>il faut que tu viens</i> → viennes · ✗ <i>j'espère que tu viennes</i> → viendras · ✗ <i>j'aurais resté</i> → je serais resté.</div>
+      <div class="callout plum" lang="en"><span class="tip-t">🇺🇦🇵🇱 Your inner compass</span>
+        <span class="bridge"><b>-by / б</b> in the main verb (<i>zrobiłbym / я б зробив</i>) → <b>conditionnel</b>. <b>żeby / щоб</b> introducing the second verb (<i>chcę, żebyś przyszedł / хочу, щоб ти прийшов</i>) → <b>subjonctif</b>. <b>gdyby / якби</b> → <b>si + imparfait / plus-que-parfait</b>, never the conditional.</span></div>
+    </div>
+  </div>
+
+  <!-- Conjugueur -->
+  <div class="sheet" id="m-conj" style="--c:var(--green);--cs:var(--green-soft)">
+    <h3>Le conjugueur <small>60 verbes</small></h3>
+    <div class="conj">
+      <label for="cjv" class="mini" lang="en">Choose a verb</label><br>
+      <select id="cjv"></select>
+      <div class="meta" id="cjmeta" lang="en"></div>
+      <div class="tw"><table class="cj" id="cjt"></table></div>
+      <p class="mini" lang="en">Passé forms are shown in the masculine. With <b>être</b>, add -e / -s / -es to agree with the subject.</p>
+    </div>
+  </div>
+  <p><a href="#forge" data-go="forge" class="btn solid">À la forge →</a></p>
+</section>
+
+<!-- ======================================================= LA FORGE -->
+<section class="view" id="forge">
+  <h2>La forge</h2>
+  <p class="lead" lang="en">A 20-question conjugation sprint. Choose the moods and the verbs, type the form, press Enter. Wrong answers go into this atelier's review deck. The aim: 20/20 in under two minutes with "Tous les modes" and "Tous les verbes".</p>
+  <div class="forge" id="fg">
+    <div class="row"><span class="lab">Modes</span><span id="fgModes"></span></div>
+    <div class="row"><span class="lab">Verbes</span><span id="fgVerbs"></span></div>
+    <div class="row"><button type="button" class="btn solid" id="fgGo">▶ Lancer 20 questions</button><span class="mini" id="fgBest" lang="en"></span></div>
+    <div class="stage" id="fgStage"><p class="mini" lang="en">Choose your settings, then start. Tip: accents count. You get a second try if only an accent is missing.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================= COND PRÉSENT -->
+<section class="view" id="present">
+  <div class="blockhead"><h2>Conditionnel présent</h2><span class="cnt" id="cnt-present"></span></div>
+  <p class="lead" lang="en">From forms to fluency: build the stem, soften requests, imagine, advise, report and move the future into the past. Then tell <i>-rai</i> from <i>-rais</i>.</p>
+  <div data-set="at_cp_forme"></div>
+  <div data-set="at_cp_poli"></div>
+  <div data-set="at_cp_si"></div>
+  <div data-set="at_cp_conseil"></div>
+  <div data-set="at_cp_presse"></div>
+  <div data-set="at_cp_futpasse"></div>
+  <div data-set="at_cp_aiai"></div>
+</section>
+
+<!-- ======================================================= COND PASSÉ -->
+<section class="view" id="passe">
+  <div class="blockhead"><h2>Conditionnel passé</h2><span class="cnt" id="cnt-passe"></span></div>
+  <p class="lead" lang="en">Auxiliary, participle, agreement: then regrets, reproaches, rumours, type-3 si-clauses and the mixed type.</p>
+  <div data-set="at_cpa_forme"></div>
+  <div data-set="at_cpa_si"></div>
+  <div data-set="at_cpa_regret"></div>
+  <div data-set="at_cpa_presse"></div>
+  <div data-set="at_cpa_accord"></div>
+  <div data-set="at_cpa_mixte"></div>
+  <div data-set="at_cpa_ordre"></div>
+</section>
+
+<!-- ======================================================= SUBJONCTIF -->
+<section class="view" id="subj">
+  <div class="blockhead"><h2>Subjonctif</h2><span class="cnt" id="cnt-subj"></span></div>
+  <p class="lead" lang="en">Regular forms, the irregular ones, every trigger family, the indicative look-alikes, the infinitive shortcut and the past subjunctive.</p>
+  <div data-set="at_sj_forme"></div>
+  <div data-set="at_sj_irr"></div>
+  <div data-set="at_sj_decl"></div>
+  <div data-set="at_sj_ind"></div>
+  <div data-set="at_sj_inf"></div>
+  <div data-set="at_sj_passe"></div>
+</section>
+
+<!-- ======================================================= MÉLANGE -->
+<section class="view" id="mix">
+  <div class="blockhead"><h2>Mélange</h2><span class="cnt" id="cnt-mix"></span></div>
+  <p class="lead" lang="en">All four forms together, like real life. The text at the end is a meeting debrief you could actually send.</p>
+  <div data-set="at_mx_3"></div>
+  <div data-set="at_mx_verbe"></div>
+  <div data-set="at_mx_faux"></div>
+  <div data-set="at_mx_trad"></div>
+  <div data-set="at_mx_ordre"></div>
+  <div data-set="at_mx_texte"></div>
+</section>
+
+<!-- ======================================================= DÉFIS -->
+<section class="view" id="defis">
+  <h2>Défis</h2>
+  <p class="lead" lang="en">Five 60-second challenges. Your best score is kept. Do one a day after the forge.</p>
+  <div data-set="at_d_temps"></div>
+  <div data-set="at_d_route"></div>
+  <div data-set="at_d_aux"></div>
+  <div data-set="at_d_rr"></div>
+  <div data-set="at_d_mode"></div>
+</section>
+
+<!-- ======================================================= PARLER -->
+<section class="view" id="parler">
+  <h2>Parler</h2>
+  <p class="lead" lang="en">Situations from work and from your week. Each needs one or two of the three moods. In the car: <b>Mode trajet</b>.</p>
+  <div data-set="at_oral"></div>
+</section>
+
+<!-- ======================================================= RÉVISION -->
+<section class="view" id="revision">
+  <h2>Révision</h2>
+  <p class="lead" lang="en">Everything you missed here, including the forge. A card leaves once you get it right.</p>
+  <div data-review></div>
+</section>
+</main>
+
+<script src="/french/assets/kit.js"></script>
+<script>
+(function(){
+"use strict";
+/* ================================================================== VERB ENGINE */
+/* [infinitive, gloss, aux(a|e), participle, cond stem, subj stem je/tu/il/ils, subj stem nous/vous, flags]
+   flags: r = pronominal, i = impersonal, k = key irregular. alt: {c:[stems], s1:[stems]} */
+var V=[
+ ["être","to be","a","été","ser",null,null,"k"],["avoir","to have","a","eu","aur",null,null,"k"],
+ ["aller","to go","e","allé","ir","aill","all","k"],["faire","to do, make","a","fait","fer","fass","fass","k"],
+ ["pouvoir","can","a","pu","pourr","puiss","puiss","k"],["vouloir","to want","a","voulu","voudr","veuill","voul","k"],
+ ["savoir","to know","a","su","saur","sach","sach","k"],["devoir","must","a","dû","devr","doiv","dev","k"],
+ ["venir","to come","e","venu","viendr","vienn","ven","k"],["voir","to see","a","vu","verr","voi","voy","k"],
+ ["falloir","to be necessary","a","fallu","faudr","faill","faill","ki"],["pleuvoir","to rain","a","plu","pleuvr","pleuv","pleuv","ki"],
+ ["valoir","to be worth","a","valu","vaudr","vaill","val",""],["tenir","to hold","a","tenu","tiendr","tienn","ten",""],
+ ["devenir","to become","e","devenu","deviendr","devienn","deven",""],["revenir","to come back","e","revenu","reviendr","revienn","reven",""],
+ ["envoyer","to send","a","envoyé","enverr","envoi","envoy",""],["recevoir","to receive","a","reçu","recevr","reçoiv","recev",""],
+ ["prendre","to take","a","pris","prendr","prenn","pren",""],["comprendre","to understand","a","compris","comprendr","comprenn","compren",""],
+ ["apprendre","to learn","a","appris","apprendr","apprenn","appren",""],["mettre","to put","a","mis","mettr","mett","mett",""],
+ ["dire","to say","a","dit","dir","dis","dis",""],["écrire","to write","a","écrit","écrir","écriv","écriv",""],
+ ["lire","to read","a","lu","lir","lis","lis",""],["boire","to drink","a","bu","boir","boiv","buv",""],
+ ["croire","to believe","a","cru","croir","croi","croy",""],["connaître","to know (people, places)","a","connu","connaîtr","connaiss","connaiss",""],
+ ["naître","to be born","e","né","naîtr","naiss","naiss",""],["mourir","to die","e","mort","mourr","meur","mour",""],
+ ["courir","to run","a","couru","courr","cour","cour",""],["ouvrir","to open","a","ouvert","ouvrir","ouvr","ouvr",""],
+ ["offrir","to offer","a","offert","offrir","offr","offr",""],["vivre","to live","a","vécu","vivr","viv","viv",""],
+ ["suivre","to follow","a","suivi","suivr","suiv","suiv",""],["conduire","to drive","a","conduit","conduir","conduis","conduis",""],
+ ["partir","to leave","e","parti","partir","part","part",""],["sortir","to go out","e","sorti","sortir","sort","sort",""],
+ ["dormir","to sleep","a","dormi","dormir","dorm","dorm",""],["finir","to finish","a","fini","finir","finiss","finiss",""],
+ ["choisir","to choose","a","choisi","choisir","choisiss","choisiss",""],["réussir","to succeed","a","réussi","réussir","réussiss","réussiss",""],
+ ["vendre","to sell","a","vendu","vendr","vend","vend",""],["attendre","to wait","a","attendu","attendr","attend","attend",""],
+ ["répondre","to answer","a","répondu","répondr","répond","répond",""],["perdre","to lose","a","perdu","perdr","perd","perd",""],
+ ["parler","to speak","a","parlé","parler","parl","parl",""],["signer","to sign","a","signé","signer","sign","sign",""],
+ ["lancer","to launch","a","lancé","lancer","lanc","lanc",""],["manger","to eat","a","mangé","manger","mang","mang",""],
+ ["appeler","to call","a","appelé","appeller","appell","appel",""],["jeter","to throw","a","jeté","jetter","jett","jet",""],
+ ["acheter","to buy","a","acheté","achèter","achèt","achet",""],["payer","to pay","a","payé","paier","pai","pay","",{c:["payer"],s1:["pay"]}],
+ ["préférer","to prefer","a","préféré","préférer","préfèr","préfér","",{c:["préfèrer"]}],["arriver","to arrive","e","arrivé","arriver","arriv","arriv",""],
+ ["rester","to stay","e","resté","rester","rest","rest",""],["tomber","to fall","e","tombé","tomber","tomb","tomb",""],
+ ["rentrer","to come home","e","rentré","rentrer","rentr","rentr",""],["entrer","to enter","e","entré","entrer","entr","entr",""],
+ ["se tromper","to be wrong","e","trompé","tromper","tromp","tromp","r"],["s'amuser","to have fun","e","amusé","amuser","amus","amus","r"],
+ ["se lever","to get up","e","levé","lèver","lèv","lev","r"],["se perdre","to get lost","e","perdu","perdr","perd","perd","r"],
+ ["s'occuper","to take care of","e","occupé","occuper","occup","occup","r"],["se souvenir","to remember","e","souvenu","souviendr","souvienn","souven","r"],
+ ["s'inquiéter","to worry","e","inquiété","inquiéter","inquièt","inquiét","r",{c:["inquièter"]}],["se plaindre","to complain","e","plaint","plaindr","plaign","plaign","r"]
+];
+var VB=V.map(function(v){return {inf:v[0],gl:v[1],aux:v[2],pp:v[3],c:v[4],s1:v[5],s2:v[6],k:v[7].indexOf("k")>=0,imp:v[7].indexOf("i")>=0,refl:v[7].indexOf("r")>=0,alt:v[8]||{}};});
+var EC=["ais","ais","ait","ions","iez","aient"],ES=["e","es","e","ions","iez","ent"];
+var SUBJ_FULL={"être":["sois","sois","soit","soyons","soyez","soient"],"avoir":["aie","aies","ait","ayons","ayez","aient"]};
+var AUXC={a:["aurais","aurais","aurait","aurions","auriez","auraient"],e:["serais","serais","serait","serions","seriez","seraient"]};
+var AUXS={a:["aie","aies","ait","ayons","ayez","aient"],e:["sois","sois","soit","soyons","soyez","soient"]};
+var PRON=["je","tu","il","nous","vous","ils"],REFL=["me","te","se","nous","vous","se"];
+var MODES=[["cp","Cond. présent","var(--cp)"],["cpa","Cond. passé","var(--cpa)"],["sp","Subj. présent","var(--sp)"],["spa","Subj. passé","var(--spa)"]];
+function vow(s){return /^[aeiouyhéèêàâîïôûœ]/i.test(s);}
+function auxOf(v){return v.refl?"e":v.aux;}
+function stemsC(v){return [v.c].concat(v.alt.c||[]);}
+function subjForms(v,p){
+  if(SUBJ_FULL[v.inf])return [SUBJ_FULL[v.inf][p]];
+  var st=(p===3||p===4)?[v.s2]:[v.s1].concat(v.alt.s1||[]);
+  return st.map(function(s){return s+ES[p];});
+}
+function ppForms(v,p,g){ /* g: 'm' | 'f' */
+  var pp=v.pp; if(auxOf(v)!=="e")return [pp];
+  var f=pp+"e",pl=/s$/.test(pp)?pp:pp+"s",fpl=f+"s";
+  if(p===2)return [g==="f"?f:pp];
+  if(p===5)return [g==="f"?fpl:pl];
+  if(p<2)return [pp,f];
+  return p===4?[pl,fpl,pp,f]:[pl,fpl];
+}
+/* the prefix shown before the gap, e.g. "que nous", "je m'", "qu'elle se" */
+function prefix(v,p,mode,g,first){
+  var subj=mode==="sp"||mode==="spa", pr=PRON[p];
+  if(p===2&&g==="f")pr="elle"; if(p===5&&g==="f")pr="elles";
+  var s="";
+  if(v.refl){
+    var r=REFL[p]; s=pr+" "+(vow(first)&&r.length===2&&r!=="se"||vow(first)&&r==="se"?r.charAt(0)+"'":r+" ");
+  } else {
+    s=(p===0&&vow(first))?"j'":pr+" ";
+  }
+  if(subj)s=(vow(s)?"qu'":"que ")+s;
+  return s;
+}
+function forms(v,p,mode,g){
+  if(mode==="cp")return stemsC(v).map(function(s){return s+EC[p];});
+  if(mode==="sp")return subjForms(v,p);
+  var aux=(mode==="cpa"?AUXC:AUXS)[auxOf(v)][p];
+  return ppForms(v,p,g).map(function(pp){return aux+" "+pp;});
+}
+function norm(s){return (s||"").toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim();}
+function fold(s){return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe");}
+
+/* ------------------------------------------------------------- conjugueur */
+var sel=document.getElementById("cjv");
+VB.slice().sort(function(a,b){return a.inf.replace(/^s'|^se /,"").localeCompare(b.inf.replace(/^s'|^se /,""),"fr");}).forEach(function(v){
+  var o=document.createElement("option");o.value=v.inf;o.textContent=v.inf+" · "+v.gl;sel.appendChild(o);});
+sel.value="aller";
+function drawConj(){
+  var v=VB.filter(function(x){return x.inf===sel.value;})[0];
+  document.getElementById("cjmeta").innerHTML="<b>"+v.inf+"</b> = "+v.gl+" · passé with <b>"+(auxOf(v)==="e"?"être":"avoir")+"</b> · participle <b>"+v.pp+"</b>"+(v.imp?" · impersonal: only <i>il</i>":"");
+  var ps=v.imp?[2]:[0,1,2,3,4,5];
+  var h='<thead><tr><th></th>'+MODES.map(function(m){return '<th style="color:'+m[2]+'">'+m[1]+"</th>";}).join("")+"</tr></thead><tbody>";
+  ps.forEach(function(p){
+    h+="<tr><td>"+PRON[p]+"</td>";
+    MODES.forEach(function(m){var f=forms(v,p,m[0],"m")[0];var full=prefix(v,p,m[0],"m",f)+f;h+='<td>'+full+' '+Kit.sayBtn(full)+"</td>";});
+    h+="</tr>";
+  });
+  document.getElementById("cjt").innerHTML=h+"</tbody>";
+}
+sel.onchange=drawConj;drawConj();
+
+/* ------------------------------------------------------------- la forge */
+var SA=window.Salon,LID=document.body.dataset.lesson;
+var fgM={cp:true,cpa:true,sp:true,spa:true},fgV="k";
+var VSETS=[["k","Les 12 incontournables"],["all","Tous les verbes"],["r","Pronominaux"]];
+function chip(label,on,fn){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;b.setAttribute("aria-pressed",on);b.onclick=fn;return b;}
+var mBox=document.getElementById("fgModes"),vBox=document.getElementById("fgVerbs");
+function drawChips(){
+  mBox.innerHTML="";MODES.forEach(function(m){mBox.appendChild(chip(m[1],!!fgM[m[0]],function(){fgM[m[0]]=!fgM[m[0]];if(!Object.keys(fgM).some(function(k){return fgM[k];}))fgM[m[0]]=true;drawChips();}));});
+  vBox.innerHTML="";VSETS.forEach(function(s){vBox.appendChild(chip(s[1],fgV===s[0],function(){fgV=s[0];drawChips();}));});
+  var b=Kit.get("atelier-forge-best",null);document.getElementById("fgBest").textContent=b?"Record: "+b.s+"/20 in "+b.t+" s":"";
+}
+drawChips();
+var Q=[],qi=0,score=0,t0=0,misses=[],tries=0;
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function makeQ(){
+  var pool=VB.filter(function(v){return fgV==="all"||(fgV==="k"?v.k:v.refl);});
+  var ms=MODES.filter(function(m){return fgM[m[0]];});
+  var out=[],seen={};
+  while(out.length<20){
+    var v=pick(pool),m=pick(ms),p=v.imp?2:Math.floor(Math.random()*6),g=(p===2||p===5)&&Math.random()<.4?"f":"m";
+    var k=v.inf+m[0]+p+g; if(seen[k]&&out.length<pool.length*ms.length)continue; seen[k]=1;
+    var f=forms(v,p,m[0],g);out.push({v:v,m:m,p:p,g:g,f:f,pre:prefix(v,p,m[0],g,f[0])});
+  }
+  return out;
+}
+var stage=document.getElementById("fgStage");
+document.getElementById("fgGo").onclick=start;
+function start(){Q=makeQ();qi=0;score=0;misses=[];t0=Date.now();show();}
+function show(){
+  var q=Q[qi];tries=0;
+  stage.innerHTML='<div class="stat" lang="en"><span>Question '+(qi+1)+'/20</span><span>Score '+score+'</span><span id="fgT"></span></div><div class="bar2"><i style="width:'+(qi*5)+'%"></i></div>'+
+   '<span class="mode" style="background:'+q.m[2]+'">'+q.m[1]+'</span><div class="vb">'+q.v.inf+'</div><div class="gl" lang="en">'+q.v.gl+'</div>'+
+   '<div class="line"><span>'+q.pre.trim()+'</span><input id="fgIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Forme du verbe"><button type="button" class="btn sm solid" id="fgOk">OK</button></div><div class="fb" id="fgFb"></div>';
+  var inp=document.getElementById("fgIn");inp.focus();
+  inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();check();}};
+  document.getElementById("fgOk").onclick=check;
+}
+function check(){
+  var q=Q[qi],inp=document.getElementById("fgIn"),fb=document.getElementById("fgFb"),a=norm(inp.value);
+  if(!a)return;
+  var ok=q.f.some(function(f){return norm(f)===a;}),near=!ok&&q.f.some(function(f){return fold(f)===fold(a);});
+  var full=q.pre+q.f[0],key="forge:"+q.v.inf+":"+q.m[0]+":"+q.p+":"+q.g;
+  if(near&&tries===0){tries++;fb.innerHTML='<span class="ko">Presque : vérifie les accents.</span>';inp.select();return;}
+  inp.disabled=true;document.getElementById("fgOk").disabled=true;
+  if(ok){score++;fb.innerHTML='<span class="ok">✓</span> '+full;Kit.gain(1);if(SA&&LID)SA.answer(LID,true,{key:key,xp:0});}
+  else{misses.push({q:q,a:inp.value});fb.innerHTML='<span class="ko">✗</span> <b>'+full+'</b>';
+    if(SA&&LID)SA.answer(LID,false,{key:key,xp:0,card:{q:q.m[1]+" · "+q.v.inf+" : "+q.pre.trim()+" ___",a:q.f[0],n:q.v.gl}});}
+  Kit.say(full,.95);
+  setTimeout(function(){qi++;if(qi<20)show();else end();},ok?750:1900);
+}
+function end(){
+  var t=Math.round((Date.now()-t0)/1000),b=Kit.get("atelier-forge-best",null);
+  var rec=score>0&&(!b||score>b.s||(score===b.s&&t<b.t));if(rec)Kit.put("atelier-forge-best",{s:score,t:t});
+  var h='<h3 style="margin-top:0">'+score+'/20 · '+t+' s'+(rec?' · nouveau record ! 🏆':'')+'</h3>';
+  if(misses.length){h+='<p class="mini" lang="en">To fix (also in Révision):</p><ul class="res">'+misses.map(function(m){var full=m.q.pre+m.q.f[0];return '<li><span class="mode" style="background:'+m.q.m[2]+'">'+m.q.m[1]+'</span> <b>'+full+'</b> '+Kit.sayBtn(full)+' <span class="mini">(toi : '+(m.a||"—")+')</span></li>';}).join("")+"</ul>";}
+  else h+='<p lang="en">Perfect run. Try "Tous les verbes" next.</p>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn solid" id="fgAgain">Rejouer</button>'+(misses.length?'<button type="button" class="btn" id="fgMiss">Refaire mes erreurs</button>':'')+'</div>';
+  stage.innerHTML=h;
+  document.getElementById("fgAgain").onclick=start;
+  var mb=document.getElementById("fgMiss");
+  if(mb)mb.onclick=function(){var base=misses.map(function(m){return m.q;});Q=[];while(Q.length<20)Q=Q.concat(base);Q=Q.slice(0,20);qi=0;score=0;misses=[];t0=Date.now();show();};
+  drawChips();
+}
+
+/* ================================================================== EXERCISES */
+var mini=function(s){return ' <span class="mini">('+s+')</span>'};
+var CF=["Correct","Faux"];
+function fem(pp){return [pp,pp+"e",pp+"s",pp+"es"];}
+var SETS={
+/* ------------------------------------------------ CONDITIONNEL PRÉSENT */
+ at_cp_forme:{type:"fill",title:"1 · La forme",instr:"Write the verb in the present conditional. Watch the irregular stems and the double r.",items:[
+  {q:"Je ___ un rendez-vous avec le directeur commercial."+mini("vouloir"),a:["voudrais"]},
+  {q:"Nous ___ lancer la gamme au Royaume-Uni dès le printemps."+mini("pouvoir"),a:["pourrions"],n:"Double r."},
+  {q:"Sans toi, le projet ne ___ pas aussi avancé."+mini("être"),a:["serait"]},
+  {q:"Avec un meilleur prix, ils ___ plus d'avis positifs sur Amazon."+mini("avoir"),a:["auraient"]},
+  {q:"Vous nous ___ une remise pour mille unités ?"+mini("faire"),a:["feriez"]},
+  {q:"Elle ___ à Londres en janvier, si le budget le permettait."+mini("aller"),a:["irait"]},
+  {q:"On ___ vérifier les chiffres avant la réunion."+mini("devoir"),a:["devrait"]},
+  {q:"Je ne ___ pas vous dire, je ne connais pas le dossier."+mini("savoir"),a:["saurais"]},
+  {q:"Nous ___ volontiers à votre présentation."+mini("venir"),a:["viendrions"]},
+  {q:"Il ___ revoir la marge sur ce produit."+mini("falloir"),a:["faudrait"]},
+  {q:"Vous ___ la différence tout de suite."+mini("voir"),a:["verriez"],n:"voir → verr-."},
+  {q:"Tu ___ le colis plus vite par la Poste."+mini("recevoir"),a:["recevrais"],n:"Only one r: recevr-."},
+  {q:"Si j'étais toi, j'___ le fournisseur directement."+mini("appeler"),a:["appellerais"],n:"Double l, like j'appelle."},
+  {q:"Avec ce budget, nous ___ une maison au bord du lac."+mini("acheter"),a:["achèterions"],n:"Grave accent, like j'achète."},
+  {q:"Elles ___ moins de frais avec un virement."+mini("payer"),a:["paieraient","payeraient"]},
+  {q:"Si j'avais le temps, je ___ les 20 km de Lausanne."+mini("courir"),a:["courrais"],n:"courrais (would run) ≠ courais (was running)."},
+  {q:"Vous ___ une réunion le matin ou l'après-midi ?"+mini("préférer"),a:["préféreriez","préfèreriez"]},
+  {q:"Moi, je ___ ce vieux dossier à la poubelle."+mini("jeter"),a:["jetterais"]},
+  {q:"Ça ___ la peine d'essayer."+mini("valoir"),a:["vaudrait"]},
+  {q:"Je ___ à vous présenter notre nouvelle équipe."+mini("tenir"),a:["tiendrais"],h:"tenir → tiendr-",n:"tenir à = to be keen to."},
+  {q:"Ils nous ___ les échantillons s'ils les avaient."+mini("envoyer"),a:["enverraient"],n:"envoyer → enverr-."}
+ ]},
+ at_cp_poli:{type:"fill",title:"2 · La politesse",instr:"Make the request more polite: put the verb in the present conditional.",items:[
+  {q:"Je veux parler au responsable. → Je ___ parler au responsable.",a:["voudrais"]},
+  {q:"Pouvez-vous m'envoyer le contrat ? → ___-vous m'envoyer le contrat ?",a:["Pourriez"]},
+  {q:"Avez-vous un moment ? → ___-vous un moment ?",a:["Auriez"]},
+  {q:"Est-il possible de décaler la réunion ? → ___-il possible de décaler la réunion ?",a:["Serait"]},
+  {q:"J'aime avoir votre avis. → J'___ avoir votre avis.",a:["aimerais"]},
+  {q:"Tu dois te reposer. → Tu ___ te reposer.",a:["devrais"],n:"Softer advice."},
+  {q:"Nous souhaitons nous entretenir avec vous. → Nous ___ nous entretenir avec vous.",a:["souhaiterions"]},
+  {q:"Savez-vous où est la gare ? → ___-vous où est la gare ?",a:["Sauriez"]},
+  {q:"Ça vous dérange de fermer la fenêtre ? → Ça vous ___ de fermer la fenêtre ?",a:["dérangerait"]},
+  {q:"Il faut finir avant midi. → Il ___ finir avant midi.",a:["faudrait"]},
+  {q:"Je vous suis reconnaissant de me répondre. → Je vous ___ reconnaissant de me répondre.",a:["serais"]},
+  {q:"Vous voulez bien signer ici ? → ___-vous bien signer ici ?",a:["Voudriez"]}
+ ]},
+ at_cp_si:{type:"fill",title:"3 · Si + imparfait → conditionnel",instr:"Unreal now: imparfait after si, present conditional in the result. Fill the missing half.",items:[
+  {q:"Si nous ___ plus de stock, nous vendrions davantage."+mini("avoir"),a:["avions"]},
+  {q:"Si nous avions plus de stock, nous ___ davantage."+mini("vendre"),a:["vendrions"]},
+  {q:"Si le franc ___ moins fort, nos exportations seraient plus faciles."+mini("être"),a:["était"]},
+  {q:"Si j'habitais à Genève, je ___ le train tous les jours."+mini("prendre"),a:["prendrais"]},
+  {q:"Si tu ___ plus souvent français, tu progresserais vite."+mini("parler"),a:["parlais"]},
+  {q:"S'il faisait beau, on ___ au bord du lac."+mini("pique-niquer"),a:["pique-niquerait"]},
+  {q:"Si vous ___ le temps, vous pourriez visiter la Corse."+mini("avoir"),a:["aviez"]},
+  {q:"Si on lançait en mars, on ___ prêts pour l'été."+mini("être"),a:["serait"]},
+  {q:"Si elle savait coder, elle ___ elle-même la boutique Shopify."+mini("faire"),a:["ferait"]},
+  {q:"Si les clients ___ satisfaits, ils laisseraient de bons avis."+mini("être"),a:["étaient"]},
+  {q:"Si je ___ toi, je refuserais cette offre."+mini("être"),a:["étais"],n:"Never ✗ si je serais."},
+  {q:"Si nous trouvions un distributeur en Allemagne, nous ___ plus vite."+mini("aller"),a:["irions"]},
+  {q:"S'il ne ___ pas autant, on sortirait."+mini("pleuvoir"),a:["pleuvait"]},
+  {q:"Si tu venais à Lausanne, je t'___ une fondue moitié-moitié."+mini("offrir"),a:["offrirais"]}
+ ]},
+ at_cp_conseil:{type:"fill",title:"4 · Les conseils",instr:"Give advice with the present conditional.",items:[
+  {q:"À ta place, je ___ un avocat."+mini("prendre"),a:["prendrais"]},
+  {q:"À votre place, je ___ tout par écrit."+mini("confirmer"),a:["confirmerais"]},
+  {q:"Tu ___ demander un deuxième devis."+mini("devoir"),a:["devrais"]},
+  {q:"Vous ___ goûter le vin du Lavaux."+mini("devoir"),a:["devriez"]},
+  {q:"Ce ___ bien de prévenir le client avant."+mini("être"),a:["serait"]},
+  {q:"Il ___ mieux attendre la décision du conseil."+mini("valoir"),a:["vaudrait"]},
+  {q:"Moi, j'___ directement au directeur."+mini("écrire"),a:["écrirais"]},
+  {q:"Si j'étais toi, je ne ___ rien sans contrat."+mini("signer"),a:["signerais"]},
+  {q:"À ta place, je m'___ de ce problème tout de suite."+mini("occuper"),a:["occuperais"]},
+  {q:"Vous ___ intérêt à réserver tôt."+mini("avoir"),a:["auriez"],n:"avoir intérêt à = to be well advised to."}
+ ]},
+ at_cp_presse:{type:"fill",title:"5 · Le conditionnel de la presse",instr:"Unconfirmed information, in the present: use the present conditional.",items:[
+  {q:"Selon la presse, le concurrent ___ un rachat."+mini("préparer"),a:["préparerait"]},
+  {q:"D'après nos sources, le PDG ___ son départ."+mini("envisager"),a:["envisagerait"]},
+  {q:"Le butin ___ plus de 200 000 francs."+mini("dépasser"),a:["dépasserait"]},
+  {q:"Le suspect ___ en fuite."+mini("être"),a:["serait"]},
+  {q:"D'après la rumeur, ils ___ une usine au Canada."+mini("construire"),a:["construiraient"]},
+  {q:"Selon la police, il y ___ trois témoins."+mini("avoir"),a:["aurait"]},
+  {q:"Le chiffre d'affaires ___ en hausse ce trimestre."+mini("être"),a:["serait"]},
+  {q:"La nouvelle gamme ___ disponible dès mars, selon le distributeur."+mini("être"),a:["serait"]},
+  {q:"Selon Météo Suisse, la bise ___ jusqu'à jeudi."+mini("souffler"),a:["soufflerait"]}
+ ]},
+ at_cp_futpasse:{type:"fill",title:"6 · Le futur vu du passé",instr:"Reported speech in the past: the future becomes the present conditional.",items:[
+  {q:"Il dit : « Je viendrai. » → Il a dit qu'il ___.",a:["viendrait"]},
+  {q:"Elle promet : « Je vous enverrai le devis. » → Elle a promis qu'elle nous ___ le devis.",a:["enverrait"]},
+  {q:"Le client annonce : « Nous signerons lundi. » → Le client a annoncé qu'ils ___ lundi.",a:["signeraient"]},
+  {q:"Je pensais : « Il fera beau. » → Je pensais qu'il ___ beau.",a:["ferait"]},
+  {q:"On m'a dit : « La réunion aura lieu à 9 h. » → On m'a dit que la réunion ___ lieu à 9 h.",a:["aurait"]},
+  {q:"Tu savais : « Ce sera difficile. » → Tu savais que ce ___ difficile.",a:["serait"]},
+  {q:"Nous espérions : « Les ventes augmenteront. » → Nous espérions que les ventes ___.",a:["augmenteraient"]},
+  {q:"Le fournisseur a écrit : « Nous pourrons livrer en mai. » → Il a écrit qu'ils ___ livrer en mai.",a:["pourraient"]},
+  {q:"Il était sûr : « Elle saura répondre. » → Il était sûr qu'elle ___ répondre.",a:["saurait"]},
+  {q:"La banque a confirmé : « Le virement arrivera demain. » → Elle a confirmé que le virement ___ le lendemain.",a:["arriverait"]},
+  {q:"L'avocat a dit : « Il faudra faire appel. » → L'avocat a dit qu'il ___ faire appel.",a:["faudrait"]}
+ ]},
+ at_cp_aiai:{type:"choice",title:"7 · -rai ou -rais ?",instr:"Future or conditional? Decide by meaning.",items:[
+  {q:"Demain, je ___ au bureau à 8 h.",o:["serai","serais"],a:"serai"},
+  {q:"Si j'avais le choix, je ___ en télétravail.",o:["serais","serai"],a:"serais"},
+  {q:"Quand tu ___ à Lausanne, appelle-moi.",o:["arriveras","arriverais"],a:"arriveras",n:"quand + future in French."},
+  {q:"Il a dit qu'il ___ en retard.",o:["serait","sera"],a:"serait"},
+  {q:"Lundi à 9 h, j'___ fini le rapport, promis.",o:["aurai","aurais"],a:"aurai"},
+  {q:"Je ___ un thé, s'il vous plaît.",o:["voudrais","voudrai"],a:"voudrais"},
+  {q:"Dès que nous ___ le devis, nous vous l'enverrons.",o:["aurons","aurions"],a:"aurons"},
+  {q:"Si vous veniez, nous ___ ravis.",o:["serions","serons"],a:"serions"},
+  {q:"Je pensais que tu ___ plus tôt.",o:["viendrais","viendras"],a:"viendrais"},
+  {q:"L'an prochain, nous ___ en Asie.",o:["lancerons","lancerions"],a:"lancerons"},
+  {q:"Au cas où tu ___ en retard, préviens-moi.",o:["serais","seras"],a:"serais"},
+  {q:"Je te ___ dès que j'aurai la réponse.",o:["dirai","dirais"],a:"dirai"},
+  {q:"Selon les sondages, le oui ___ en tête.",o:["serait","sera"],a:"serait"},
+  {q:"S'il fait beau samedi, on ___ au Salève.",o:["ira","irait"],a:"ira",n:"si + présent → futur (real condition)."}
+ ]},
+/* ------------------------------------------------ CONDITIONNEL PASSÉ */
+ at_cpa_forme:{type:"fill",title:"1 · La forme",instr:"Write the past conditional (auxiliary + participle). Agree the participle where needed.",items:[
+  {q:"Nous ___ plus tôt, mais il y avait des bouchons."+mini("partir"),a:["serions partis","serions parties"]},
+  {q:"J'___ ce contrat sans hésiter."+mini("signer"),a:["aurais signé"]},
+  {q:"Elle ___ plus longtemps à Ajaccio."+mini("rester"),a:["serait restée"]},
+  {q:"Vous ___ la réunion."+mini("manquer"),a:["auriez manqué"]},
+  {q:"Ils ___ le projet sans notre aide."+mini("abandonner"),a:["auraient abandonné"]},
+  {q:"Tu ___ ravi de la rencontrer."+mini("être"),a:["aurais été"],n:"être takes avoir."},
+  {q:"On ___ peur à ta place."+mini("avoir"),a:["aurait eu"]},
+  {q:"Je ___ volontiers."+mini("venir"),a:["serais venu","serais venue"]},
+  {q:"Elles se ___ bien à la fête."+mini("amuser"),a:["seraient amusées"]},
+  {q:"Il ___ te prévenir."+mini("pouvoir"),a:["aurait pu"]},
+  {q:"Nous ___ appeler le client."+mini("devoir"),a:["aurions dû"]},
+  {q:"Sans GPS, vous vous ___ de route."+mini("tromper"),a:["seriez trompés","seriez trompées","seriez trompé","seriez trompée"]},
+  {q:"J'___ ce livre en une nuit."+mini("lire"),a:["aurais lu"]},
+  {q:"Ils ___ le colis lundi."+mini("recevoir"),a:["auraient reçu"]},
+  {q:"Elle ___ à Londres pour le lancement."+mini("aller"),a:["serait allée"]},
+  {q:"Tu ___ quoi, à ma place ?"+mini("faire"),a:["aurais fait"]},
+  {q:"Il ___ tout le week-end."+mini("pleuvoir"),a:["aurait plu"]},
+  {q:"Nous ___ le train de 7 h."+mini("prendre"),a:["aurions pris"]},
+  {q:"Il ___ annuler la commande."+mini("falloir"),a:["aurait fallu"]},
+  {q:"Vous ___ ce qu'il fallait dire."+mini("savoir"),a:["auriez su"]}
+ ]},
+ at_cpa_si:{type:"fill",title:"2 · Si + plus-que-parfait → conditionnel passé",instr:"It's over, it didn't happen. Fill the missing half.",items:[
+  {q:"Si j'___ le prix, je n'aurais pas commandé."+mini("connaître"),a:["avais connu"]},
+  {q:"Si j'avais connu le prix, je n'___ pas commandé."+mini("avoir"),a:["aurais"]},
+  {q:"Si le fournisseur avait livré à temps, nous ___ en mars."+mini("lancer"),a:["aurions lancé"]},
+  {q:"Si vous ___ plus tôt, vous auriez vu le directeur."+mini("arriver"),a:["étiez arrivé","étiez arrivée","étiez arrivés","étiez arrivées"]},
+  {q:"S'il ___, nous serions allés au lac."+mini("ne pas pleuvoir"),a:["n'avait pas plu"]},
+  {q:"Si tu m'avais écouté, tu ___ moins d'argent."+mini("perdre"),a:["aurais perdu"]},
+  {q:"Si elle ___ le train de 8 h, elle serait arrivée à l'heure."+mini("prendre"),a:["avait pris"]},
+  {q:"Si nous avions testé le prix, nous ___ cette erreur."+mini("éviter"),a:["aurions évité"]},
+  {q:"Si l'alarme avait fonctionné, les cambrioleurs ___."+mini("être arrêtés"),a:["auraient été arrêtés"]},
+  {q:"Si on m'___, je serais venu."+mini("inviter"),a:["avait invité"]},
+  {q:"Si vous aviez répondu au mail, nous ___ le contrat."+mini("signer"),a:["aurions signé"]},
+  {q:"Si j'avais su, je ___."+mini("ne pas venir"),a:["ne serais pas venu","ne serais pas venue"]},
+  {q:"Si nous ___ ce distributeur, nous aurions doublé nos ventes."+mini("choisir"),a:["avions choisi"]},
+  {q:"Si tu avais pris ton parapluie, tu n'___ trempé."+mini("ne… pas · être"),a:["aurais pas été"],n:"Tu n'aurais pas été trempé."}
+ ]},
+ at_cpa_regret:{type:"fill",title:"3 · Regrets et reproches",instr:"aurais dû (should have), aurais pu (could have), aurais aimé (would have liked), aurait fallu (should have been done).",items:[
+  {q:"Tu ne m'as pas prévenu ! Tu ___ me prévenir !",a:["aurais pu","aurais dû"]},
+  {q:"Je n'ai pas vu ce film. Dommage, j'___ le voir.",a:["aurais aimé","aurais bien aimé"]},
+  {q:"Vous n'avez pas lu le contrat ? Vous ___ le lire !",a:["auriez dû"]},
+  {q:"Nous n'avons pas réservé : il ___ réserver plus tôt.",a:["aurait fallu"]},
+  {q:"Elle n'est pas venue ; elle ___ venir, pourtant.",a:["aurait pu"]},
+  {q:"Ils n'ont pas testé le produit : ils ___ le tester avant le lancement.",a:["auraient dû"]},
+  {q:"J'ai raté le train. J'___ partir plus tôt.",a:["aurais dû"]},
+  {q:"On n'a pas pris de photos. On ___ en prendre !",a:["aurait dû"]},
+  {q:"Tu n'as pas demandé de remise ? Tu ___ en obtenir une.",a:["aurais pu"]},
+  {q:"Je ne savais pas que c'était son anniversaire. J'___ lui apporter un cadeau.",a:["aurais aimé","aurais dû","aurais pu"]},
+  {q:"Nous n'avons pas visité la Corse. Nous ___ y aller.",a:["aurions aimé","aurions dû","aurions pu"]}
+ ]},
+ at_cpa_presse:{type:"fill",title:"4 · Les faits divers",instr:"Unconfirmed past events: past conditional.",items:[
+  {q:"Selon la police, les cambrioleurs ___ par le jardin."+mini("entrer"),a:["seraient entrés"]},
+  {q:"D'après un voisin, une voiture ___ devant le portail."+mini("stationner"),a:["aurait stationné"]},
+  {q:"Le PDG ___ sa démission hier soir."+mini("présenter"),a:["aurait présenté"]},
+  {q:"Selon nos informations, le concurrent ___ une usine en Pologne."+mini("racheter"),a:["aurait racheté"]},
+  {q:"L'incendie ___ trois hectares de maquis en Corse."+mini("détruire"),a:["aurait détruit"]},
+  {q:"Les deux hommes se ___ dans un bar d'Ouchy."+mini("battre"),a:["seraient battus"]},
+  {q:"La victime ___ son agresseur."+mini("reconnaître"),a:["aurait reconnu"]},
+  {q:"Il y ___ plus de 500 personnes à la manifestation."+mini("avoir"),a:["aurait eu"]},
+  {q:"L'escroc ___ plus de cinquante retraités."+mini("tromper"),a:["aurait trompé"]}
+ ]},
+ at_cpa_accord:{type:"fill",title:"5 · L'accord",instr:"Write the participle with the right agreement (or none).",items:[
+  {q:"Anna, tu serais ___ plus longtemps ?"+mini("rester"),a:["restée"]},
+  {q:"Les factures ? Je les aurais ___ si j'avais eu le temps."+mini("payer"),a:["payées"],n:"les before the verb → agreement."},
+  {q:"La lettre que vous auriez ___ n'est jamais arrivée."+mini("envoyer"),a:["envoyée"],n:"que = la lettre, before the verb."},
+  {q:"Mes collègues se seraient ___ de date."+mini("tromper"),a:["trompés"]},
+  {q:"Nous, les filles, nous serions ___ plus tôt."+mini("partir"),a:["parties"]},
+  {q:"Elle aurait ___ la nouvelle par la radio."+mini("apprendre"),a:["appris"]},
+  {q:"Les clientes se seraient ___ du retard."+mini("plaindre"),a:["plaintes"]},
+  {q:"Les photos qu'il aurait ___ ? Introuvables."+mini("prendre"),a:["prises"]},
+  {q:"La victime se serait ___."+mini("enfuir"),a:["enfuie"]},
+  {q:"Ils auraient ___ une excellente raclette."+mini("manger"),a:["mangé"],n:"Object after the verb: no agreement."},
+  {q:"Elles se seraient ___ au téléphone."+mini("parler"),a:["parlé"],n:"se = à elles (indirect): no agreement."}
+ ]},
+ at_cpa_mixte:{type:"choice",title:"6 · Type 3 ou mixte ?",instr:"Is the result in the past, or now?",items:[
+  {q:"Si j'avais accepté ce poste, je ___ aujourd'hui à Zurich.",o:["vivrais","aurais vécu"],a:"vivrais"},
+  {q:"Si j'avais accepté ce poste, j'___ à Zurich pendant trois ans.",o:["aurais vécu","vivrais"],a:"aurais vécu"},
+  {q:"Si nous avions investi en 2020, nous ___ riches maintenant.",o:["serions","aurions été"],a:"serions"},
+  {q:"Si elle avait appris l'allemand, elle ___ le poste l'an dernier.",o:["aurait eu","aurait"],a:"aurait eu"},
+  {q:"Si on avait signé en mars, on ___ déjà rentables.",o:["serait","aurait été"],a:"serait"},
+  {q:"Si j'étais plus organisé, j'___ fini hier.",o:["aurais","avais"],a:"aurais",n:"Present cause (imparfait), past result."},
+  {q:"Si tu parlais allemand, tu ___ la réunion de mardi.",o:["aurais animé","animerais"],a:"aurais animé"},
+  {q:"S'il n'avait pas plu, nous ___ encore au bord du lac.",o:["serions","aurions été"],a:"serions"},
+  {q:"Si tu n'avais pas raté le train, tu ___ là depuis une heure.",o:["serais","aurais été"],a:"serais"}
+ ]},
+ at_cpa_ordre:{type:"order",title:"7 · Construire la phrase",instr:"Put the pieces in order.",items:[
+  {t:"If we had launched in March, we would have been ready for summer.",seq:["Si nous","avions lancé","en mars,","nous aurions été","prêts","pour l'été"]},
+  {t:"You should have warned the client.",seq:["Tu","aurais dû","prévenir","le client"]},
+  {t:"Apparently the thieves came in through the window.",seq:["Les voleurs","seraient entrés","par","la fenêtre"]},
+  {t:"I would have liked to see the lake.",seq:["J'aurais","aimé","voir","le lac"]},
+  {t:"Without your help, we would have got lost.",seq:["Sans votre aide,","nous nous","serions","perdus"]},
+  {t:"Would you have had time to read the report?",seq:["Auriez-vous","eu le temps","de lire","le rapport ?"]}
+ ]},
+/* ------------------------------------------------ SUBJONCTIF */
+ at_sj_forme:{type:"fill",title:"1 · Les verbes réguliers",instr:"Present subjunctive: the ils stem + -e, -es, -e, -ions, -iez, -ent.",items:[
+  {q:"Il faut que je ___ le rapport avant midi."+mini("finir"),a:["finisse"]},
+  {q:"Il faut que tu ___ au client."+mini("répondre"),a:["répondes"]},
+  {q:"Il faut qu'il ___ français en réunion."+mini("parler"),a:["parle"]},
+  {q:"Il faut que nous ___ ce stock."+mini("vendre"),a:["vendions"]},
+  {q:"Il faut que vous ___ le bon fournisseur."+mini("choisir"),a:["choisissiez"]},
+  {q:"Il faut qu'ils ___ la réponse."+mini("attendre"),a:["attendent"]},
+  {q:"Il faut que je ___ un taxi."+mini("prendre"),a:["prenne"]},
+  {q:"Il faut que nous ___ le contrat."+mini("relire"),a:["relisions"]},
+  {q:"Il faut que tu ___ ce mail."+mini("écrire"),a:["écrives"]},
+  {q:"Il faut qu'elle ___ tôt."+mini("partir"),a:["parte"]},
+  {q:"Il faut qu'ils ___ la vérité."+mini("dire"),a:["disent"]},
+  {q:"Il faut que nous ___ la date."+mini("changer"),a:["changions"]},
+  {q:"Il faut que tu ___ la Corse."+mini("connaître"),a:["connaisses"]},
+  {q:"Il faut que vous ___ ce document à jour."+mini("mettre"),a:["mettiez"]},
+  {q:"Il faut que je ___ mon permis."+mini("réussir"),a:["réussisse"]},
+  {q:"Il faut que tu ___ ta mère."+mini("appeler"),a:["appelles"]}
+ ]},
+ at_sj_irr:{type:"fill",title:"2 · Les irréguliers",instr:"The forms you must know by heart.",items:[
+  {q:"Il faut que tu ___ patient."+mini("être"),a:["sois"]},
+  {q:"Je veux que vous ___ confiance."+mini("avoir"),a:["ayez"],n:"No i: ayez."},
+  {q:"Il faut que nous ___ à Berne demain."+mini("aller"),a:["allions"]},
+  {q:"Pourvu qu'il ___ beau samedi !"+mini("faire"),a:["fasse"]},
+  {q:"Bien qu'elle ___ venir, elle reste chez elle."+mini("pouvoir"),a:["puisse"]},
+  {q:"Il faut que je ___ la réponse avant lundi."+mini("savoir"),a:["sache"]},
+  {q:"Je doute qu'ils ___ signer."+mini("vouloir"),a:["veuillent"]},
+  {q:"Il est possible qu'il ___ demain."+mini("pleuvoir"),a:["pleuve"]},
+  {q:"Je ne pense pas que ça ___ la peine d'attendre."+mini("valoir"),a:["vaille"]},
+  {q:"Il faut que vous ___ avec nous."+mini("venir"),a:["veniez"]},
+  {q:"Il faut qu'elles ___ le directeur."+mini("voir"),a:["voient"]},
+  {q:"Je veux que tu ___ ce verre d'eau."+mini("boire"),a:["boives"]},
+  {q:"Il est important que nous ___ vos commentaires."+mini("recevoir"),a:["recevions"]},
+  {q:"Je ne crois pas qu'il ___ ton histoire."+mini("croire"),a:["croie"]},
+  {q:"Il faut que vous ___ le loyer avant le 5."+mini("payer"),a:["payiez"]},
+  {q:"Bien que nous ___ fatigués, nous continuons."+mini("être"),a:["soyons"]},
+  {q:"Il est normal qu'ils ___ attendre un peu."+mini("devoir"),a:["doivent"]},
+  {q:"Il ne faut pas qu'il y ___ d'erreur."+mini("avoir"),a:["ait"]},
+  {q:"Il faudrait que vous ___ le devis aujourd'hui."+mini("envoyer"),a:["envoyiez"]},
+  {q:"Je ne pense pas qu'il ___ prendre un avocat."+mini("falloir"),a:["faille"]},
+  {q:"Il faut que tu ___ ta promesse."+mini("tenir"),a:["tiennes"],h:"tenir → tienn-"},
+  {q:"Il faut qu'ils ___ tôt demain."+mini("aller"),a:["aillent"]}
+ ]},
+ at_sj_decl:{type:"fill",title:"3 · Les déclencheurs",instr:"Every trigger family: wish, necessity, feeling, doubt, conjunction.",items:[
+  {q:"Je te prête la voiture à condition que tu la ___ demain."+mini("rendre"),a:["rendes"]},
+  {q:"Nous partirons avant qu'il ne ___ nuit."+mini("faire"),a:["fasse"]},
+  {q:"Je parle lentement pour que vous me ___."+mini("comprendre"),a:["compreniez"]},
+  {q:"Bien qu'il ___ tard, on continue."+mini("être"),a:["soit"]},
+  {q:"À moins que vous n'___ une meilleure idée, on garde le plan."+mini("avoir"),a:["ayez"]},
+  {q:"Je suis content que tu ___ là."+mini("être"),a:["sois"]},
+  {q:"Je regrette que vous ___ partir si tôt."+mini("devoir"),a:["deviez"]},
+  {q:"Cela m'étonnerait qu'il ___ le temps."+mini("avoir"),a:["ait"]},
+  {q:"Il est parti sans que je le ___."+mini("savoir"),a:["sache"]},
+  {q:"Attends ici jusqu'à ce que je ___."+mini("revenir"),a:["revienne"]},
+  {q:"Je déteste qu'on me ___ au pied du mur."+mini("mettre"),a:["mette"]},
+  {q:"J'aimerais que tu ___ à la réunion."+mini("venir"),a:["viennes"]},
+  {q:"Il est essentiel que le produit ___ conforme aux normes."+mini("être"),a:["soit"]},
+  {q:"Je doute que ce ___ possible avant vendredi."+mini("être"),a:["soit"]},
+  {q:"En supposant qu'il ___ accepter, quand commence-t-on ?"+mini("vouloir"),a:["veuille"]},
+  {q:"Je ne crois pas que nous ___ le temps."+mini("avoir"),a:["ayons"]},
+  {q:"Le client exige que nous ___ avant Noël."+mini("livrer"),a:["livrions"]},
+  {q:"C'est dommage que tu ne ___ pas rester."+mini("pouvoir"),a:["puisses"]},
+  {q:"J'ai peur qu'il ne ___ trop tard."+mini("être"),a:["soit"],n:"ne explétif after avoir peur que."},
+  {q:"C'est le meilleur fournisseur que je ___."+mini("connaître"),a:["connaisse"],n:"After a superlative: subjunctive (le meilleur… que)."}
+ ]},
+ at_sj_ind:{type:"choice",title:"4 · Subjonctif ou indicatif ?",instr:"The look-alike triggers. Choose the mood the rule wants.",items:[
+  {q:"J'espère que tu ___ bien.",o:["vas","ailles"],a:"vas",n:"espérer → indicative."},
+  {q:"Je souhaite que tu ___ bien.",o:["ailles","vas"],a:"ailles"},
+  {q:"Je pense qu'il ___ raison.",o:["a","ait"],a:"a"},
+  {q:"Je ne pense pas qu'il ___ raison.",o:["ait","a"],a:"ait"},
+  {q:"Il est probable qu'elle ___.",o:["viendra","vienne"],a:"viendra"},
+  {q:"Il est possible qu'elle ___.",o:["vienne","viendra"],a:"vienne"},
+  {q:"Après qu'il ___ signé, on a ouvert le champagne.",o:["a","ait"],a:"a"},
+  {q:"Avant qu'il ___ signé, rien n'est sûr.",o:["ait","a"],a:"ait"},
+  {q:"Je suis sûr qu'il ___ le temps.",o:["a","ait"],a:"a"},
+  {q:"Je ne suis pas sûr qu'il ___ le temps.",o:["ait","a"],a:"ait"},
+  {q:"Il me semble que c'___ une bonne idée.",o:["est","soit"],a:"est",n:"il me semble que → indicative."},
+  {q:"Il semble que ce ___ une bonne idée.",o:["soit","est"],a:"soit"},
+  {q:"Pensez-vous que ce ___ possible ?",o:["soit","est"],a:"soit"},
+  {q:"Même si c'___ cher, on le prend.",o:["est","soit"],a:"est"},
+  {q:"Je crois que nous ___ prêts.",o:["sommes","soyons"],a:"sommes"},
+ ]},
+ at_sj_inf:{type:"choice",title:"5 · Infinitif ou subjonctif ?",instr:"Same subject in both halves → infinitive. Different subject → que + subjunctive.",items:[
+  {q:"Je veux ___ tôt.",o:["partir","que je parte"],a:"partir"},
+  {q:"Je veux que tu ___ tôt.",o:["partes","partir"],a:"partes"},
+  {q:"Je suis content d'___ là.",o:["être","que je sois"],a:"être"},
+  {q:"Je suis content que vous ___ là.",o:["soyez","être"],a:"soyez"},
+  {q:"Elle travaille pour ___ une maison.",o:["acheter","qu'elle achète"],a:"acheter"},
+  {q:"Elle travaille pour que ses enfants ___ à l'université.",o:["aillent","aller"],a:"aillent"},
+  {q:"Avant de ___, éteins la lumière.",o:["partir","que tu partes"],a:"partir"},
+  {q:"Avant que tu ___, je dois te parler.",o:["partes","partir"],a:"partes"},
+  {q:"J'ai peur de ___ en retard.",o:["être","que je sois"],a:"être"},
+  {q:"J'ai peur qu'il ne ___ en retard.",o:["soit","être"],a:"soit"}
+ ]},
+ at_sj_passe:{type:"fill",title:"6 · Le subjonctif passé",instr:"que + avoir/être in the subjunctive + participle: the action is finished.",items:[
+  {q:"Je suis content que tu ___ venir hier."+mini("pouvoir"),a:["aies pu"]},
+  {q:"Je regrette qu'il ___ si tôt."+mini("partir"),a:["soit parti"]},
+  {q:"Bien qu'elle ___ son travail, elle reste au bureau."+mini("finir"),a:["ait fini"]},
+  {q:"Il faut que vous ___ le rapport avant lundi."+mini("terminer"),a:["ayez terminé"]},
+  {q:"Je ne crois pas qu'ils ___ le mail."+mini("recevoir"),a:["aient reçu"]},
+  {q:"En supposant qu'il se ___ en chemin, il arrivera tard."+mini("perdre"),a:["soit perdu"]},
+  {q:"Je doute qu'elle ___ la nouvelle."+mini("apprendre"),a:["ait appris"]},
+  {q:"Nous sommes ravis que vous ___ notre offre."+mini("accepter"),a:["ayez accepté"]},
+  {q:"C'est dommage que vous ___ la fondue."+mini("rater"),a:["ayez raté"]},
+  {q:"Attends que les invités ___ avant de servir."+mini("arriver"),a:["soient arrivés"]},
+  {q:"Il est possible qu'elle ___ le train de 8 h."+mini("prendre"),a:["ait pris"]},
+  {q:"Je suis désolé que vous vous ___ de route."+mini("tromper"),a:["soyez trompé","soyez trompée","soyez trompés","soyez trompées"]}
+ ]},
+/* ------------------------------------------------ MÉLANGE */
+ at_mx_3:{type:"choice",title:"1 · Trois routes",instr:"Indicative, subjunctive or conditional?",items:[
+  {q:"Si tu ___ libre ce soir, on va au cinéma.",o:["es","sois","serais"],a:"es"},
+  {q:"Au cas où vous ___ libre, appelez-moi.",o:["seriez","soyez","êtes"],a:"seriez"},
+  {q:"À condition que vous ___ libre, on se voit jeudi.",o:["soyez","seriez","êtes"],a:"soyez"},
+  {q:"Je pense que nous ___ prêts.",o:["sommes","soyons","serions"],a:"sommes"},
+  {q:"Je ne pense pas que nous ___ prêts.",o:["soyons","sommes","serions"],a:"soyons"},
+  {q:"Sans votre aide, nous ne ___ jamais prêts.",o:["serions","soyons","sommes"],a:"serions"},
+  {q:"Il faut que la boutique en ligne ___ prête lundi.",o:["soit","sera","serait"],a:"soit"},
+  {q:"Le concurrent ___ en difficulté, mais ce n'est pas confirmé.",o:["serait","soit","est"],a:"serait"},
+  {q:"Bien que le budget ___ limité, on lance.",o:["soit","est","serait"],a:"soit"},
+  {q:"Même si le budget ___ limité, on lance.",o:["est","soit","serait"],a:"est"},
+  {q:"J'aimerais que vous m'___ le devis.",o:["envoyiez","enverriez","envoyez"],a:"envoyiez"},
+  {q:"Il avait dit qu'il ___ le devis, mais rien n'est arrivé.",o:["enverrait","envoie","envoyait"],a:"enverrait"},
+  {q:"Je doute que le client ___ d'accord.",o:["soit","sera","serait"],a:"soit"},
+  {q:"J'espère que le client ___ d'accord.",o:["sera","soit","serait"],a:"sera"},
+  {q:"Dans l'hypothèse où le client ___, que ferions-nous ?",o:["refuserait","refuse","refusera"],a:"refuserait"},
+  {q:"Pourvu que le client ___ !",o:["accepte","acceptera","accepterait"],a:"accepte"},
+  {q:"Il est probable que le client ___.",o:["acceptera","accepte","accepterait"],a:"acceptera"},
+  {q:"Si le client ___, nous lancerions en mars.",o:["acceptait","acceptât","accepterait"],a:"acceptait"}
+ ]},
+ at_mx_verbe:{type:"fill",title:"2 · Les quatre formes",instr:"Present or past conditional, present or past subjunctive: the context decides.",items:[
+  {q:"Si j'avais su, je ___."+mini("venir"),a:["serais venu","serais venue"]},
+  {q:"Il faut que tu ___ ton permis."+mini("réussir"),a:["réussisses"]},
+  {q:"Au cas où il ___, prends un parapluie."+mini("pleuvoir"),a:["pleuvrait"]},
+  {q:"Je suis ravi que vous ___ notre invitation hier."+mini("accepter"),a:["ayez accepté"]},
+  {q:"Selon la radio, l'accident ___ trois blessés hier soir."+mini("faire"),a:["aurait fait"]},
+  {q:"Si nous ___ moins chers, nous vendrions plus."+mini("être"),a:["étions"]},
+  {q:"Bien qu'il se ___ tard hier, il est arrivé à l'heure."+mini("coucher"),a:["soit couché"]},
+  {q:"J'___ volontiers un café."+mini("prendre"),a:["prendrais"]},
+  {q:"Pourvu qu'ils ___ à l'heure !"+mini("arriver"),a:["arrivent"]},
+  {q:"Tu ___ m'appeler, je t'aurais aidé !"+mini("pouvoir"),a:["aurais pu"]},
+  {q:"Je ne crois pas qu'elle ___ la bonne personne pour ce poste."+mini("être"),a:["soit"]},
+  {q:"Si tu étais venu, tu ___ Mathieu."+mini("rencontrer"),a:["aurais rencontré"]},
+  {q:"À condition que nous ___ le budget, nous lancerons en mars."+mini("obtenir"),a:["obtenions"]},
+  {q:"Il a promis qu'il ___ le contrat avant Noël."+mini("signer"),a:["signerait"]},
+  {q:"Je voudrais que vous ___ ce document."+mini("relire"),a:["relisiez"]},
+  {q:"Si on avait signé en mars, on ___ déjà rentables."+mini("être"),a:["serait"]},
+  {q:"Nous partirons avant qu'il ne ___ nuit."+mini("faire"),a:["fasse"]},
+  {q:"En supposant qu'il ___ le train de 7 h, il sera là à 9 h."+mini("prendre"),a:["ait pris"]},
+  {q:"Sans GPS, nous nous ___ hier."+mini("perdre"),a:["serions perdus","serions perdues"]},
+  {q:"Il faudrait que tu ___ plus souvent."+mini("sortir"),a:["sortes"]},
+  {q:"Je pensais que tu ___ à la fête."+mini("venir"),a:["viendrais"]},
+  {q:"C'est dommage que le colis ne ___ pas encore arrivé."+mini("être"),a:["soit"],n:"Subjonctif passé: ne soit pas encore arrivé."}
+ ]},
+ at_mx_faux:{type:"choice",title:"3 · Correct ou faux ?",instr:"The classic mistakes, mixed with correct sentences.",o:CF,keep:true,items:[
+  {q:"Si j'aurais su, je serais venu.",a:"Faux",n:"si j'avais su."},
+  {q:"Au cas où il pleuve, reste à la maison.",a:"Faux",n:"au cas où il pleuvrait."},
+  {q:"Il faut que tu viens.",a:"Faux",n:"que tu viennes."},
+  {q:"Je voudrais que tu viennes.",a:"Correct"},
+  {q:"J'espère que tu viennes.",a:"Faux",n:"que tu viendras / viens."},
+  {q:"Bien qu'il est tard, on continue.",a:"Faux",n:"bien qu'il soit."},
+  {q:"Il a dit qu'il viendrait.",a:"Correct"},
+  {q:"Je serais resté plus longtemps.",a:"Correct"},
+  {q:"J'aurais resté plus longtemps.",a:"Faux",n:"rester → être."},
+  {q:"Il faut que nous soyons prêts.",a:"Correct"},
+  {q:"Il faut que nous sommes prêts.",a:"Faux",n:"soyons."},
+  {q:"Pourvu qu'il fait beau !",a:"Faux",n:"pourvu qu'il fasse."},
+  {q:"À condition que vous avez le temps.",a:"Faux",n:"ayez."},
+  {q:"Je ne pense pas que ce soit possible.",a:"Correct"},
+  {q:"Elles se seraient enfui.",a:"Faux",n:"enfuies."},
+  {q:"Il est probable qu'il vienne.",a:"Faux",n:"The norm: il est probable qu'il viendra."},
+  {q:"Qu'ils ayent fini avant midi !",a:"Faux",n:"aient."},
+  {q:"Il aurait fallu réserver plus tôt.",a:"Correct"}
+ ]},
+ at_mx_trad:{type:"choice",title:"4 · Comment dit-on… ?",instr:"Choose the correct French.",items:[
+  {q:"I would have liked to come.",o:["J'aurais aimé venir.","J'aimerais être venu.","J'aurais aimé de venir."],a:"J'aurais aimé venir."},
+  {q:"We need you to sign today.",o:["Il faut que vous signiez aujourd'hui.","Il faut que vous signez aujourd'hui.","Il faudrait vous signiez aujourd'hui."],a:"Il faut que vous signiez aujourd'hui."},
+  {q:"In case you didn't know…",o:["Au cas où tu ne le saurais pas…","Au cas où tu ne le saches pas…","Si tu ne le saurais pas…"],a:"Au cas où tu ne le saurais pas…"},
+  {q:"Apparently the CEO has resigned.",o:["Le PDG aurait démissionné.","Le PDG ait démissionné.","Le PDG a démissionné, il paraît que."],a:"Le PDG aurait démissionné."},
+  {q:"I'm glad you came.",o:["Je suis content que tu sois venu.","Je suis content que tu es venu.","Je suis content que tu serais venu."],a:"Je suis content que tu sois venu."},
+  {q:"You should have told me!",o:["Tu aurais dû me le dire !","Tu devrais m'avoir dit !","Tu as dû me le dire !"],a:"Tu aurais dû me le dire !"},
+  {q:"If I were you, I'd wait.",o:["Si j'étais toi, j'attendrais.","Si je serais toi, j'attendrais.","Si j'étais toi, j'attende."],a:"Si j'étais toi, j'attendrais."},
+  {q:"I hope it will work.",o:["J'espère que ça marchera.","J'espère que ça marcherait.","Je souhaite que ça marchera."],a:"J'espère que ça marchera."},
+  {q:"Although he is tired, he keeps working.",o:["Bien qu'il soit fatigué, il continue.","Bien qu'il est fatigué, il continue.","Bien qu'il serait fatigué, il continue."],a:"Bien qu'il soit fatigué, il continue."},
+  {q:"He said he would call back.",o:["Il a dit qu'il rappellerait.","Il a dit qu'il rappelerait.","Il a dit qu'il rappelle."],a:"Il a dit qu'il rappellerait.",n:"Double l, like il rappelle."},
+  {q:"It would be better for us to wait.",o:["Il vaudrait mieux que nous attendions.","Il vaudrait mieux que nous attendons.","Il vaut mieux que nous attendrions."],a:"Il vaudrait mieux que nous attendions."},
+  {q:"Let's hope the delivery arrives on time!",o:["Pourvu que la livraison arrive à temps !","Pourvu que la livraison arrivera à temps !","Pourvu que la livraison arriverait à temps !"],a:"Pourvu que la livraison arrive à temps !"}
+ ]},
+ at_mx_ordre:{type:"order",title:"5 · Deux modes dans une phrase",instr:"Build the sentence. Spot which verb is conditional and which is subjunctive.",items:[
+  {t:"I'd like you to call the supplier before he changes his mind.",seq:["J'aimerais","que tu appelles","le fournisseur","avant qu'il","ne change","d'avis"]},
+  {t:"It would be better for us to wait for the board's decision.",seq:["Il vaudrait mieux","que nous attendions","la décision","du conseil"]},
+  {t:"He promised he would send the quote, but I doubt he has done it.",seq:["Il a promis","qu'il enverrait","le devis,","mais je doute","qu'il","l'ait fait"]},
+  {t:"Take an umbrella in case it rains, unless you'd rather stay.",seq:["Prends un parapluie","au cas où","il pleuvrait,","à moins que","tu ne préfères","rester"]},
+  {t:"Although the market is difficult, we would launch if the budget allowed it.",seq:["Bien que","le marché","soit difficile,","nous lancerions","si le budget","le permettait"]},
+  {t:"I'm sorry you couldn't come: you would have loved the fondue.",seq:["Je regrette","que tu n'aies pas pu","venir :","tu aurais adoré","la fondue"]}
+ ]},
+ at_mx_texte:{type:"fill",title:"6 · Le compte rendu de réunion",instr:"A debrief after a product launch. Fill every verb: all four forms appear.",items:[
+  {q:"Si nous ___ plus de temps l'an dernier, nous aurions testé le prix."+mini("avoir"),a:["avions eu"]},
+  {q:"Avec le recul, il ___ commencer par un seul canal."+mini("falloir"),a:["aurait fallu"]},
+  {q:"Aujourd'hui, il faut que l'équipe se ___ sur Amazon."+mini("concentrer"),a:["concentre"]},
+  {q:"Je voudrais que chacun ___ une proposition avant vendredi."+mini("faire"),a:["fasse"]},
+  {q:"Au cas où vous ___ des questions, je reste disponible."+mini("avoir"),a:["auriez"]},
+  {q:"Selon l'agence, nos ventes ___ de 15 % le mois dernier."+mini("augmenter"),a:["auraient augmenté"]},
+  {q:"Je ne pense pas que ce chiffre ___ fiable."+mini("être"),a:["soit"]},
+  {q:"Si les chiffres étaient confirmés, nous ___ investir davantage."+mini("pouvoir"),a:["pourrions"]},
+  {q:"À condition que le budget ___ validé, nous lancerons en Allemagne."+mini("être"),a:["soit"]},
+  {q:"Le distributeur a promis qu'il nous ___ avant Noël."+mini("répondre"),a:["répondrait"]},
+  {q:"Pourvu qu'il ___ parole !"+mini("tenir"),a:["tienne"]},
+  {q:"Je suis content que nous ___ ce bilan ensemble."+mini("faire"),a:["ayons fait"]},
+  {q:"Bien que la concurrence ___ forte, je suis confiant."+mini("être"),a:["soit"]},
+  {q:"Sans votre engagement, ce lancement n'___ possible."+mini("ne… jamais · être"),a:["aurait jamais été"],n:"n'aurait jamais été possible."}
+ ]},
+/* ------------------------------------------------ DÉFIS */
+ at_d_temps:{type:"stream",title:"Quel temps ?",instr:"Name the form.",buckets:["Cond. présent","Cond. passé","Subj. présent","Subj. passé"],items:[
+  {t:"il finirait",b:0},{t:"il aurait fini",b:1},{t:"qu'il finisse",b:2},{t:"qu'il ait fini",b:3},
+  {t:"nous serions",b:0},{t:"que nous soyons",b:2},{t:"nous serions partis",b:1},{t:"que nous soyons partis",b:3},
+  {t:"tu viendrais",b:0},{t:"que tu viennes",b:2},{t:"tu serais venu",b:1},{t:"que tu sois venu",b:3},
+  {t:"elle aurait",b:0},{t:"qu'elle ait",b:2},{t:"elle aurait eu",b:1},{t:"qu'elle ait eu",b:3},
+  {t:"ils feraient",b:0},{t:"qu'ils fassent",b:2},{t:"vous auriez pu",b:1},{t:"que vous ayez pu",b:3},
+  {t:"il faudrait",b:0},{t:"qu'il faille",b:2},{t:"je me serais trompé",b:1},{t:"que je me sois trompé",b:3}
+ ]},
+ at_d_route:{type:"stream",title:"Quelle route ?",instr:"Which mood follows?",buckets:["Indicatif","Subjonctif","Conditionnel"],items:[
+  {t:"si",b:0},{t:"au cas où",b:2},{t:"il faut que",b:1},{t:"j'espère que",b:0},{t:"je souhaite que",b:1},
+  {t:"bien que",b:1},{t:"même si",b:0},{t:"selon la police, le suspect…",b:2},{t:"il a dit qu'il…",s:"(future)",b:2},
+  {t:"je pense que",b:0},{t:"je ne pense pas que",b:1},{t:"il est probable que",b:0},{t:"il est possible que",b:1},
+  {t:"à condition que",b:1},{t:"sauf si",b:0},{t:"dans l'hypothèse où",b:2},{t:"pour que",b:1},{t:"après que",b:0},
+  {t:"avant que",b:1},{t:"Si j'étais toi, je…",b:2},{t:"je suis ravi que",b:1},{t:"il me semble que",b:0},{t:"il semble que",b:1},{t:"pourvu que",b:1}
+ ]},
+ at_d_aux:{type:"stream",title:"Avoir ou être ?",instr:"Which auxiliary in the compound forms?",buckets:["avoir","être"],items:[
+  {t:"rester",b:1},{t:"dormir",b:0},{t:"partir",b:1},{t:"être",b:0},{t:"avoir",b:0},{t:"aller",b:1},{t:"faire",b:0},
+  {t:"se tromper",b:1},{t:"naître",b:1},{t:"pleuvoir",b:0},{t:"mourir",b:1},{t:"courir",b:0},{t:"devenir",b:1},
+  {t:"tenir",b:0},{t:"tomber",b:1},{t:"s'amuser",b:1},{t:"signer",b:0},{t:"arriver",b:1},{t:"sortir la poubelle",b:0,n:"With an object → avoir."},
+  {t:"sortir ce soir",b:1},{t:"monter les valises",b:0},{t:"monter au 3e étage",b:1},{t:"se plaindre",b:1},{t:"vivre",b:0}
+ ]},
+ at_d_rr:{type:"stream",title:"-rr- ou -r- ?",instr:"In the conditional, does the stem have a double r?",buckets:["-rr-","-r-"],items:[
+  {t:"pouvoir",s:"je pou…ais",b:0},{t:"courir",s:"je cou…ais",b:0},{t:"voir",s:"je ve…ais",b:0},{t:"envoyer",s:"j'enve…ais",b:0},{t:"mourir",s:"il mou…ait",b:0},{t:"acquérir",s:"j'acque…ais",b:0},
+  {t:"devoir",s:"je dev…ais",b:1},{t:"savoir",s:"je sau…ais",b:1},{t:"recevoir",s:"je recev…ais",b:1},{t:"vouloir",s:"je voud…ais",b:1},{t:"venir",s:"je viend…ais",b:1},
+  {t:"avoir",s:"j'au…ais",b:1},{t:"être",s:"je se…ais",b:1},{t:"faire",s:"je fe…ais",b:1},{t:"aller",s:"j'i…ais",b:1},{t:"pleuvoir",s:"il pleuv…ait",b:1},{t:"falloir",s:"il faud…ait",b:1},
+  {t:"finir",s:"je fini…ais",b:1},{t:"tenir",s:"je tiend…ais",b:1},{t:"apercevoir",s:"j'apercev…ais",b:1}
+ ]},
+ at_d_mode:{type:"stream",title:"Quelle forme ?",instr:"Is this verb form subjunctive, conditional or indicative?",buckets:["Subjonctif","Conditionnel","Indicatif"],items:[
+  {t:"qu'il fasse",b:0},{t:"il ferait",b:1},{t:"il fait",b:2},{t:"que tu sois",b:0},{t:"tu serais",b:1},
+  {t:"que nous ayons",b:0},{t:"nous aurions",b:1},{t:"nous avions",b:2},{t:"qu'elle puisse",b:0},{t:"elle pourrait",b:1},
+  {t:"qu'il pleuve",b:0},{t:"il pleuvrait",b:1},{t:"que vous alliez",b:0},{t:"vous iriez",b:1},{t:"vous allez",b:2},
+  {t:"que je sache",b:0},{t:"je saurais",b:1},{t:"je saurai",b:2,n:"Future: -ai."},{t:"qu'ils viennent",b:0},{t:"ils viendraient",b:1},
+  {t:"que vous preniez",b:0},{t:"vous prendriez",b:1},{t:"qu'il faille",b:0},{t:"il faudra",b:2}
+ ]},
+/* ------------------------------------------------ PARLER */
+ at_oral:{type:"speak",title:"Situations",instr:"Say it out loud, then compare with the model.",items:[
+  {p:"Ask a supplier, very politely, whether they could send samples this week.",m:"Pourriez-vous nous envoyer des échantillons cette semaine ?",t:"Cond. présent."},
+  {p:"Tell your team you'd like everyone to send a proposal before Friday.",m:"J'aimerais que chacun envoie une proposition avant vendredi.",t:"Conditional + subjunctive."},
+  {p:"Post-mortem: if we had tested the price, we would have avoided the drop in margin.",m:"Si nous avions testé le prix, nous aurions évité la baisse de marge.",t:"Type 3."},
+  {p:"Mixed: if we had signed in March, we would already be profitable.",m:"Si on avait signé en mars, on serait déjà rentables.",t:""},
+  {p:"Say you doubt the figure is reliable.",m:"Je doute que ce chiffre soit fiable.",t:"Subjunctive."},
+  {p:"Say you hope the client will accept.",m:"J'espère que le client acceptera.",t:"espérer → indicative."},
+  {p:"Report a rumour: the competitor is reportedly preparing a takeover.",m:"Le concurrent préparerait un rachat, mais ce n'est pas confirmé.",t:""},
+  {p:"Report a past rumour: the CEO apparently resigned last night.",m:"Le PDG aurait démissionné hier soir.",t:""},
+  {p:"Reproach a colleague gently: you could have warned me.",m:"Tu aurais pu me prévenir.",t:""},
+  {p:"Regret: you would have liked to visit Corsica this year.",m:"J'aurais aimé visiter la Corse cette année.",t:""},
+  {p:"Tell your teenager they can have the car provided they bring it back by midnight.",m:"Tu peux prendre la voiture, à condition que tu la ramènes avant minuit.",t:""},
+  {p:"Leave a message: in case you're late, call me.",m:"Au cas où tu serais en retard, appelle-moi.",t:""},
+  {p:"Say it would be better for us to wait for the board's decision.",m:"Il vaudrait mieux que nous attendions la décision du conseil.",t:""},
+  {p:"Say you're glad they were able to come yesterday.",m:"Je suis content que vous ayez pu venir hier.",t:"Subj. passé."},
+  {p:"Reported speech: the bank said the transfer would arrive the next day.",m:"La banque a dit que le virement arriverait le lendemain.",t:"Future in the past."},
+  {p:"Advice to a friend: if I were you, I'd ask for a second quote.",m:"Si j'étais toi, je demanderais un deuxième devis.",t:""},
+  {p:"Although the market is difficult, say you're confident.",m:"Bien que le marché soit difficile, je suis confiant.",t:""},
+  {p:"Let's hope it doesn't rain on Saturday!",m:"Pourvu qu'il ne pleuve pas samedi !",t:""}
+ ]}
+};
+Kit.mount(SETS);
+/* item counts per block */
+function cnt(ids){return ids.reduce(function(n,k){var d=SETS[k];return n+(d.items?d.items.length:d.pairs?d.pairs.length:0);},0);}
+var BL={present:"at_cp_",passe:"at_cpa_",subj:"at_sj_",mix:"at_mx_"};
+Object.keys(BL).forEach(function(b){var ids=Object.keys(SETS).filter(function(k){return k.indexOf(BL[b])===0&&!(b==="present"&&k.indexOf("at_cpa_")===0);});var el=document.getElementById("cnt-"+b);if(el)el.textContent=cnt(ids)+" exercices";});
+})();
+</script>
+</body>
+</html>

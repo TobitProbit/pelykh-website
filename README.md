@@ -39,6 +39,7 @@ Switching to Ukrainian changes their costumes to П Е Л И Х and sends K on p
 | `french/echange-45/` | Unit hub (warm-up) and seven kit lessons |
 | `french/echange-47/` | Unit hub (warm-up) and four kit lessons: faire faire, the past conditional, money, idioms |
 | `french/echange-48/` | Unit hub (warm-up) and six kit lessons: the past conditional and si, conditions, conditional vs subjunctive (trigger finder), justice, phone and formal email, comparisons and foot idioms |
+| `french/atelier/conditionnel-subjonctif/` | Ateliers: deep-dive page on the present/past conditional and the subjunctive (cheat sheet, 60-verb conjugator, timed trainer, 300+ exercises) |
 | `french/piliers/` | B1 → B2 pillars (pronouns, subjunctive, si). `piliers.css` is its compiled Tailwind |
 
 **Adding a lesson** (e.g. Échange 49): make a folder, copy a kit lesson from `echange-48/` as the template,
