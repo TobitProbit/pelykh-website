@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le subjonctif · Le Salon</title>
+<meta name="description" content="The French subjunctive: triggers, forms, the look-alikes that take the indicative, a verb gym and over 400 exercises in short series.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css?v=2026-12-22">
+<script src="/french/salon.js?v=2026-12-22"></script>
+<style>
+.vt td:first-child{color:var(--muted);white-space:nowrap}
+.vt td b{color:var(--plum)}
+.vt .o{background:var(--blue-soft);border-radius:5px;padding:0 5px}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:10px 0}
+.fam div{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--plum);border-radius:14px;padding:12px 14px;font-size:15.5px}
+.fam b.h{display:block;font:700 18px/1.2 var(--display);margin-bottom:4px}
+.pairs td{width:50%}
+.pairs td:first-child b{color:#9a5d00}.pairs td:last-child b{color:var(--plum)}
+.flow{counter-reset:s;display:grid;gap:8px;margin:12px 0}
+.flow div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px;position:relative}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--cream);font:800 14px/26px var(--body);text-align:center}
+.cjg select{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--cream)}
+
+</style>
+</head>
+<body data-slug="subjonctif" data-lesson="subjonctif">
+
+<header class="hdr" data-big="que">
+  <div class="in">
+    <div class="crumbs"><span></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Je veux, je ressens, je doute</p>
+    <h1>Le <em>subjonctif</em></h1>
+    <p class="lede" lang="en">French uses it when something passes through someone's mind: a wish, a need, a feeling, a doubt. Learn the signs that call for it, make the seven irregular verbs automatic, then tell it apart from the indicative.</p>
+    <nav class="tabs" aria-label="Sections de la leçon">
+      <a href="#comprendre">Comprendre</a>
+      <a href="#gym">La gym des verbes</a>
+      <a href="#decouvrir">① Découvrir</a>
+      <a href="#pratiquer">② Pratiquer</a>
+      <a href="#polir">③ Polir</a>
+      <a href="#parler">Parler</a>
+      <a href="#vocabulaire">Vocabulaire</a>
+      <a href="#revision">Révision <span class="badge" data-review-badge hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view" id="comprendre">
+  <h2>L'idée : deux façons de voir</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Indicatif : « Je constate. »</h3><p lang="en">Facts, certainty, hearsay, opinions stated as true.</p><p class="fr"><span class="tts">Je sais qu'il vient.</span></p></div>
+    <div class="card"><h3 style="margin-top:0">Subjonctif : « Je veux, je ressens, je doute. »</h3><p lang="en">The world as it passes through someone's mind.</p><p class="fr"><span class="tts">Il faut qu'il vienne.</span></p></div>
+  </div>
+  <div class="callout plum" lang="en"><span class="tip-t">🇺🇦🇵🇱 Your shortcut: щоб / żeby</span><span class="bridge">
+    <b>Я хочу, щоб ти прийшов · Chcę, żebyś przyszedł</b> → <i>Je veux que tu viennes.</i> It almost always works.<br>
+    <b>One gap:</b> feelings use <b>що / że</b> in your languages (<i>cieszę się, że przyszedłeś</i>), but French still wants the subjunctive: <i>Je suis content que tu <b>sois</b> venu.</i></span></div>
+
+  <h2 style="margin-top:1.1em">Le chemin en quatre questions</h2>
+  <div class="flow" lang="en">
+    <div><b>Is there a <i>que</i> (or <i>qui, où, dont</i>) linking two verbs?</b> No → no subjunctive.</div>
+    <div><b>Same person on both sides?</b> → infinitive: <i>Je veux <b>partir</b>. Je suis content <b>de partir</b>.</i> English "I want you to come" can't do that: <i>Je veux <b>que tu viennes</b>.</i></div>
+    <div><b>A fact, certainty, probability, hearsay, or a positive opinion?</b> → indicative.</div>
+    <div><b>A wish, need, feeling, order, doubt, goal, or something imagined?</b> → subjunctive.</div>
+  </div>
+
+  <h2 style="margin-top:1.1em">Les signes qui l'appellent</h2>
+  <div class="fam">
+    <div><b class="h">Volonté, ordre</b>vouloir, souhaiter, préférer, aimer mieux, exiger, demander, proposer, permettre, interdire que · s'opposer à ce que</div>
+    <div><b class="h">Émotion</b>être content, ravi, triste, déçu, surpris, fier que · regretter, craindre, avoir peur que · ça m'étonne, ça m'agace que</div>
+    <div><b class="h">Nécessité, jugement</b>il faut, il vaut mieux, il est temps, il est important, normal, rare, possible que · c'est dommage que · il semble que</div>
+    <div><b class="h">Doute, négation</b>douter que · <b>ne pas</b> penser, croire, trouver que · ne pas être sûr que · nier que</div>
+    <div><b class="h">Conjonctions</b>pour que, afin que · avant que, jusqu'à ce que, en attendant que · bien que, quoique · à condition que, à moins que, pourvu que · sans que, de peur que</div>
+    <div><b class="h">Ce qui n'existe pas (encore)</b><i>Je cherche un hôtel qui <b>soit</b> calme.</i> · <i>Il n'y a personne qui <b>sache</b>.</i> · a wish on its own: <i>Que tu réussisses !</i></div>
+  </div>
+
+  <h2 style="margin-top:1.1em">Les formes</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">La recette (90 % des verbes)</h3>
+      <p lang="en">Present <b>ils</b> form, drop <b>-ent</b>, add <b>-e, -es, -e, -ions, -iez, -ent</b>.</p>
+      <p>ils <b>finiss</b>ent → <span class="tts">que je finisse</span>, <span class="tts">que nous finissions</span></p>
+      <p lang="en"><b>Boot verbs</b> have two stems. <i>Nous</i> and <i>vous</i> keep the <i>nous</i> stem: <i>que je <b>vienn</b>e, que nous <b>ven</b>ions · que je <b>prenn</b>e, que nous <b>pren</b>ions</i>. Also devoir, voir, boire, croire, recevoir, obtenir.</p></div>
+    <div class="card cjg"><h3 style="margin-top:0">Le petit conjugueur</h3><select id="cjV" aria-label="Verbe"></select><table class="vt" id="cjT"></table><p class="mini" id="cjN" lang="en"></p></div>
+  </div>
+  <div class="card tw"><h3 style="margin-top:0">Les sept de tous les jours</h3><table class="vt">
+    <tr><th></th><th>être</th><th>avoir</th><th>aller</th><th>faire</th><th>pouvoir</th><th>savoir</th><th>vouloir</th></tr>
+    <tr><td>je</td><td>sois</td><td>aie</td><td>aille</td><td>fasse</td><td>puisse</td><td>sache</td><td>veuille</td></tr>
+    <tr><td>tu</td><td>sois</td><td>aies</td><td>ailles</td><td>fasses</td><td>puisses</td><td>saches</td><td>veuilles</td></tr>
+    <tr><td>il</td><td>soit</td><td>ait</td><td>aille</td><td>fasse</td><td>puisse</td><td>sache</td><td>veuille</td></tr>
+    <tr><td>nous</td><td>soyons</td><td>ayons</td><td><span class="o">allions</span></td><td>fassions</td><td>puissions</td><td>sachions</td><td><span class="o">voulions</span></td></tr>
+    <tr><td>vous</td><td>soyez</td><td>ayez</td><td><span class="o">alliez</span></td><td>fassiez</td><td>puissiez</td><td>sachiez</td><td><span class="o">vouliez</span></td></tr>
+    <tr><td>ils</td><td>soient</td><td>aient</td><td>aillent</td><td>fassent</td><td>puissent</td><td>sachent</td><td>veuillent</td></tr>
+  </table><p class="mini" lang="en"><i>soyons, ayons</i>: no i. Two more worth knowing: <i>qu'il faille</i> (falloir) and <i>qu'il pleuve</i> (pleuvoir).</p></div>
+  <div class="grid g2">
+    <div class="callout" lang="en"><span class="tip-t">🎧 Heard or written?</span><i>aie, aies, ait, aient</i> sound the same, and so do <i>sois, soit, soient</i>. The ending is a spelling problem only. And <i>que nous allions</i> looks exactly like the imparfait: only the trigger tells you which it is.</div>
+    <div class="callout" lang="en"><span class="tip-t">✍️ Small spelling traps</span><i>que tu ram<b>è</b>nes</i> but <i>que nous ram<b>e</b>nions</i> · <i>que nous nagions</i> (no e) · <i>que vous peign<b>i</b>ez</i> · <i>que nous vo<b>yi</b>ons</i> · <i>qu'il interromp<b>e</b></i>.</div>
+  </div>
+
+  <h2 style="margin-top:1.1em">Les paires à connaître</h2>
+  <p class="lead" lang="en">Learn them in twos: the contrast is what you remember.</p>
+  <div class="card tw"><table class="pairs">
+    <thead><tr><th>Indicatif</th><th>Subjonctif</th></tr></thead><tbody>
+    <tr><td>Je pense qu'il <b>a</b> raison.</td><td>Je <u>ne</u> pense <u>pas</u> qu'il <b>ait</b> raison.</td></tr>
+    <tr><td>J'espère que tu <b>pourras</b> venir.</td><td>Je souhaite que tu <b>puisses</b> venir.</td></tr>
+    <tr><td>Il est probable qu'il <b>pleuvra</b>.</td><td>Il est possible qu'il <b>pleuve</b>.</td></tr>
+    <tr><td>Il <u>me</u> semble qu'il <b>est</b> malade.</td><td>Il semble qu'il <b>soit</b> malade.</td></tr>
+    <tr><td>Il paraît qu'il <b>est</b> malade.</td><td>Je doute qu'il <b>soit</b> malade.</td></tr>
+    <tr><td>après que tu <b>es</b> parti</td><td>avant que tu <b>partes</b></td></tr>
+    <tr><td>parce que tu <b>es</b> là</td><td>pour que tu <b>sois</b> là</td></tr>
+    <tr><td>J'ai un hôtel qui <b>est</b> au bord du lac.</td><td>Je cherche un hôtel qui <b>soit</b> au bord du lac.</td></tr>
+    <tr><td>J'aimerais <u>le</u> disque qui <b>a</b> tant de succès. <span class="mini" lang="en">(it exists)</span></td><td>Il n'y a rien qui lui <b>plaise</b>.</td></tr>
+    </tbody></table></div>
+  <div class="callout blue" lang="en"><span class="tip-t">A nuance you will hear</span><i>Il ne croit pas qu'il <b>pourra</b> venir</i> is also accepted: the future sounds more certain. <i>Qu'il <b>puisse</b></i> sounds more doubtful.</div>
+
+  <h2 style="margin-top:1.1em">Passé et passif</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Déjà fait ? Subjonctif passé</h3><p><span class="tts">Je suis content qu'il vienne.</span> <span class="mini" lang="en">now or later</span></p><p><span class="tts">Je suis content qu'il soit venu.</span> <span class="mini" lang="en">already happened</span></p><p class="mini" lang="en">avoir / être in the subjunctive + past participle: <i>qu'il ait téléphoné, qu'elle soit partie</i>.</p></div>
+    <div class="card"><h3 style="margin-top:0">Au passif</h3><p>qu'on prépare les tables → <span class="tts">que les tables soient préparées</span></p><p>Il n'accepte pas qu'on <u>le</u> critique → <span class="tts">Il n'accepte pas d'être critiqué.</span></p><p class="mini" lang="en">When <i>le</i> is the main subject, the two subjects are the same person: use the infinitive.</p></div>
+  </div>
+  <p><a href="#decouvrir" data-go="decouvrir" class="btn solid">Commencer les séries →</a></p>
+</section>
+
+<section class="view" id="gym" data-steps>
+  <h2>La gym des verbes</h2>
+  <p class="lead" lang="en">Start with the seven irregulars until they are boring, then the boot verbs. Five to ten minutes, often.</p>
+  <div data-set="sj_irr"></div>
+  <div data-set="sj_boot"></div>
+  <div data-set="sj_dictee"></div>
+  <div data-set="sj_reg"></div>
+</section>
+
+<section class="view" id="decouvrir" data-steps>
+  <h2>① Découvrir</h2>
+  <p class="lead" lang="en">The signs first, then the forms in easy sentences.</p>
+  <div data-set="pj_0e_c"></div>
+  <div data-set="pj_0e_f"></div>
+  <div data-set="sj_tri"></div>
+  <div data-set="sj_c0"></div>
+  <div data-set="sj_c1"></div>
+  <div data-set="sj_c2"></div>
+  <div data-set="pj_1e_c"></div>
+  <div data-set="pj_1e_f"></div>
+  <div data-set="pj_2e_f"></div>
+</section>
+
+<section class="view" id="pratiquer" data-steps>
+  <h2>② Pratiquer</h2>
+  <p class="lead" lang="en">The course exercises, then the choices that matter: which mood, real or imagined, before or after.</p>
+  <div data-set="sj_c3"></div>
+  <div data-set="sj_c4"></div>
+  <div data-set="sj_c5"></div>
+  <div data-set="sj_ctx"></div>
+  <div data-set="sj_mood"></div>
+  <div data-set="pj_3e_c"></div>
+  <div data-set="pj_3e_f"></div>
+  <div data-set="sj_rel"></div>
+  <div data-set="sj_tense"></div>
+  <div data-set="sj_trans"></div>
+</section>
+
+<section class="view" id="polir" data-steps>
+  <h2>③ Polir</h2>
+  <p class="lead" lang="en">Come back a few days later: mixed questions, from memory.</p>
+  <div data-set="pj_0q_c"></div>
+  <div data-set="pj_0q_f"></div>
+  <div data-set="pj_1q_f"></div>
+  <div data-set="pj_2q_f"></div>
+  <div data-set="pj_3q_c"></div>
+  <div data-set="pj_3q_f"></div>
+  <div data-set="pj_sq_c"></div>
+  <div data-set="pj_sq_f"></div>
+</section>
+
+<section class="view" id="parler">
+  <h2>Parler</h2>
+  <p class="lead" lang="en">Work, home, a canoe trip, and quick reactions. The prompt is in English: say the French sentence in full, then compare.</p>
+  <div data-set="sj_oral"></div>
+</section>
+
+<section class="view" id="vocabulaire" data-steps>
+  <h2>Vocabulaire</h2>
+  <p class="lead" lang="en">The words of Échange 43.7, and everything « poil » can mean.</p>
+  <div data-set="sj_dord"></div>
+  <div data-set="sj_poil"></div>
+  <div data-set="sj_v0"></div>
+  <div data-set="sj_v1"></div>
+  <div data-set="sj_v2"></div>
+</section>
+
+<section class="view" id="revision">
+  <h2>Révision</h2>
+  <div data-review></div>
+</section>
+</main>
+
+<script src="/french/assets/kit.js?v=2026-12-22"></script>
+<script>
+Kit.define({
+ sj_tri:{"type":"stream","src":"Swiss French School · Échange 43.7","title":"Trier les déclencheurs","instr":"Subjunctive or indicative? Decide on the trigger alone.","buckets":["Subjonctif","Indicatif"],items:[
+  {"t":"il faut que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « il faut que… »|S"},
+  {"t":"je veux que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « je veux que… »|S"},
+  {"t":"j'espère que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « j'espère que… »|I"},
+  {"t":"je pense que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « je pense que… »|I"},
+  {"t":"je ne pense pas que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « je ne pense pas que… »|S"},
+  {"t":"il paraît que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « il paraît que… »|I"},
+  {"t":"il semble que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « il semble que… »|S"},
+  {"t":"il me semble que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « il me semble que… »|I"},
+  {"t":"c'est dommage que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « c'est dommage que… »|S"},
+  {"t":"je suis sûr que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « je suis sûr que… »|I"},
+  {"t":"il est possible que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « il est possible que… »|S"},
+  {"t":"il est probable que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « il est probable que… »|I"},
+  {"t":"bien que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « bien que… »|S"},
+  {"t":"parce que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « parce que… »|I"},
+  {"t":"pour que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « pour que… »|S"},
+  {"t":"pendant que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « pendant que… »|I"},
+  {"t":"après que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « après que… »|I"},
+  {"t":"avant que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « avant que… »|S"},
+  {"t":"je doute que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « je doute que… »|S"},
+  {"t":"je sais que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « je sais que… »|I"},
+  {"t":"cela m'étonne que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « cela m'étonne que… »|S"},
+  {"t":"il est évident que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « il est évident que… »|I"},
+  {"t":"j'ai peur que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « j'ai peur que… »|S"},
+  {"t":"il vaut mieux que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « il vaut mieux que… »|S"},
+  {"t":"je cherche quelqu'un qui…","b":0,"k":"subjonctif (s) ou indicatif (i)? « je cherche quelqu'un qui… »|S"},
+  {"t":"je connais quelqu'un qui…","b":1,"k":"subjonctif (s) ou indicatif (i)? « je connais quelqu'un qui… »|I"},
+  {"t":"il n'y a personne qui…","b":0,"k":"subjonctif (s) ou indicatif (i)? « il n'y a personne qui… »|S"},
+  {"t":"je crois que…","b":1,"k":"subjonctif (s) ou indicatif (i)? « je crois que… »|I"},
+  {"t":"s'opposer à ce que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « s'opposer à ce que… »|S"},
+  {"t":"exiger que…","b":0,"k":"subjonctif (s) ou indicatif (i)? « exiger que… »|S"}
+ ]},
+ sj_irr:{"type":"fill","title":"Les sept irréguliers","instr":"The seven you use every day, all six persons. Go for automatic.",items:[
+  {"q":"<span class=\"mini\">(être)<\/span> que je ___","a":"sois","k":"(être) que je ___|sois","n":"Unique: soyons, soyez have no i."},
+  {"q":"<span class=\"mini\">(être)<\/span> que tu ___","a":"sois","k":"(être) que tu ___|sois","n":"Unique: soyons, soyez have no i."},
+  {"q":"<span class=\"mini\">(être)<\/span> qu'il ___","a":"soit","k":"(être) qu'il ___|soit","n":"Unique: soyons, soyez have no i."},
+  {"q":"<span class=\"mini\">(être)<\/span> que nous ___","a":"soyons","k":"(être) que nous ___|soyons","n":"Unique: soyons, soyez have no i."},
+  {"q":"<span class=\"mini\">(être)<\/span> que vous ___","a":"soyez","k":"(être) que vous ___|soyez","n":"Unique: soyons, soyez have no i."},
+  {"q":"<span class=\"mini\">(être)<\/span> qu'ils ___","a":"soient","k":"(être) qu'ils ___|soient","n":"Unique: soyons, soyez have no i."},
+  {"q":"<span class=\"mini\">(avoir)<\/span> que j'___","a":"aie","k":"(avoir) que je ___|aie","n":"Unique: ayons, ayez have no i."},
+  {"q":"<span class=\"mini\">(avoir)<\/span> que tu ___","a":"aies","k":"(avoir) que tu ___|aies","n":"Unique: ayons, ayez have no i."},
+  {"q":"<span class=\"mini\">(avoir)<\/span> qu'il ___","a":"ait","k":"(avoir) qu'il ___|ait","n":"Unique: ayons, ayez have no i."},
+  {"q":"<span class=\"mini\">(avoir)<\/span> que nous ___","a":"ayons","k":"(avoir) que nous ___|ayons","n":"Unique: ayons, ayez have no i."},
+  {"q":"<span class=\"mini\">(avoir)<\/span> que vous ___","a":"ayez","k":"(avoir) que vous ___|ayez","n":"Unique: ayons, ayez have no i."},
+  {"q":"<span class=\"mini\">(avoir)<\/span> qu'ils ___","a":"aient","k":"(avoir) qu'ils ___|aient","n":"Unique: ayons, ayez have no i."},
+  {"q":"<span class=\"mini\">(aller)<\/span> que j'___","a":"aille","k":"(aller) que je ___|aille","n":"Boot shape: aill- inside, all- for nous / vous."},
+  {"q":"<span class=\"mini\">(aller)<\/span> que tu ___","a":"ailles","k":"(aller) que tu ___|ailles","n":"Boot shape: aill- inside, all- for nous / vous."},
+  {"q":"<span class=\"mini\">(aller)<\/span> qu'il ___","a":"aille","k":"(aller) qu'il ___|aille","n":"Boot shape: aill- inside, all- for nous / vous."},
+  {"q":"<span class=\"mini\">(aller)<\/span> que nous ___","a":"allions","k":"(aller) que nous ___|allions","n":"Boot shape: aill- inside, all- for nous / vous."},
+  {"q":"<span class=\"mini\">(aller)<\/span> que vous ___","a":"alliez","k":"(aller) que vous ___|alliez","n":"Boot shape: aill- inside, all- for nous / vous."},
+  {"q":"<span class=\"mini\">(aller)<\/span> qu'ils ___","a":"aillent","k":"(aller) qu'ils ___|aillent","n":"Boot shape: aill- inside, all- for nous / vous."},
+  {"q":"<span class=\"mini\">(faire)<\/span> que je ___","a":"fasse","k":"(faire) que je ___|fasse","n":"One stem everywhere: fass-."},
+  {"q":"<span class=\"mini\">(faire)<\/span> que tu ___","a":"fasses","k":"(faire) que tu ___|fasses","n":"One stem everywhere: fass-."},
+  {"q":"<span class=\"mini\">(faire)<\/span> qu'il ___","a":"fasse","k":"(faire) qu'il ___|fasse","n":"One stem everywhere: fass-."},
+  {"q":"<span class=\"mini\">(faire)<\/span> que nous ___","a":"fassions","k":"(faire) que nous ___|fassions","n":"One stem everywhere: fass-."},
+  {"q":"<span class=\"mini\">(faire)<\/span> que vous ___","a":"fassiez","k":"(faire) que vous ___|fassiez","n":"One stem everywhere: fass-."},
+  {"q":"<span class=\"mini\">(faire)<\/span> qu'ils ___","a":"fassent","k":"(faire) qu'ils ___|fassent","n":"One stem everywhere: fass-."},
+  {"q":"<span class=\"mini\">(pouvoir)<\/span> que je ___","a":"puisse","k":"(pouvoir) que je ___|puisse","n":"One stem everywhere: puiss-."},
+  {"q":"<span class=\"mini\">(pouvoir)<\/span> que tu ___","a":"puisses","k":"(pouvoir) que tu ___|puisses","n":"One stem everywhere: puiss-."},
+  {"q":"<span class=\"mini\">(pouvoir)<\/span> qu'il ___","a":"puisse","k":"(pouvoir) qu'il ___|puisse","n":"One stem everywhere: puiss-."},
+  {"q":"<span class=\"mini\">(pouvoir)<\/span> que nous ___","a":"puissions","k":"(pouvoir) que nous ___|puissions","n":"One stem everywhere: puiss-."},
+  {"q":"<span class=\"mini\">(pouvoir)<\/span> que vous ___","a":"puissiez","k":"(pouvoir) que vous ___|puissiez","n":"One stem everywhere: puiss-."},
+  {"q":"<span class=\"mini\">(pouvoir)<\/span> qu'ils ___","a":"puissent","k":"(pouvoir) qu'ils ___|puissent","n":"One stem everywhere: puiss-."},
+  {"q":"<span class=\"mini\">(savoir)<\/span> que je ___","a":"sache","k":"(savoir) que je ___|sache","n":"One stem everywhere: sach-."},
+  {"q":"<span class=\"mini\">(savoir)<\/span> que tu ___","a":"saches","k":"(savoir) que tu ___|saches","n":"One stem everywhere: sach-."},
+  {"q":"<span class=\"mini\">(savoir)<\/span> qu'il ___","a":"sache","k":"(savoir) qu'il ___|sache","n":"One stem everywhere: sach-."},
+  {"q":"<span class=\"mini\">(savoir)<\/span> que nous ___","a":"sachions","k":"(savoir) que nous ___|sachions","n":"One stem everywhere: sach-."},
+  {"q":"<span class=\"mini\">(savoir)<\/span> que vous ___","a":"sachiez","k":"(savoir) que vous ___|sachiez","n":"One stem everywhere: sach-."},
+  {"q":"<span class=\"mini\">(savoir)<\/span> qu'ils ___","a":"sachent","k":"(savoir) qu'ils ___|sachent","n":"One stem everywhere: sach-."},
+  {"q":"<span class=\"mini\">(vouloir)<\/span> que je ___","a":"veuille","k":"(vouloir) que je ___|veuille","n":"Boot shape: veuill- inside, voul- for nous / vous."},
+  {"q":"<span class=\"mini\">(vouloir)<\/span> que tu ___","a":"veuilles","k":"(vouloir) que tu ___|veuilles","n":"Boot shape: veuill- inside, voul- for nous / vous."},
+  {"q":"<span class=\"mini\">(vouloir)<\/span> qu'il ___","a":"veuille","k":"(vouloir) qu'il ___|veuille","n":"Boot shape: veuill- inside, voul- for nous / vous."},
+  {"q":"<span class=\"mini\">(vouloir)<\/span> que nous ___","a":"voulions","k":"(vouloir) que nous ___|voulions","n":"Boot shape: veuill- inside, voul- for nous / vous."},
+  {"q":"<span class=\"mini\">(vouloir)<\/span> que vous ___","a":"vouliez","k":"(vouloir) que vous ___|vouliez","n":"Boot shape: veuill- inside, voul- for nous / vous."},
+  {"q":"<span class=\"mini\">(vouloir)<\/span> qu'ils ___","a":"veuillent","k":"(vouloir) qu'ils ___|veuillent","n":"Boot shape: veuill- inside, voul- for nous / vous."}
+ ]},
+ sj_boot:{"type":"fill","title":"Les verbes « botte »","instr":"Two stems: ils for most persons, nous for nous / vous.",items:[
+  {"q":"<span class=\"mini\">(venir)<\/span> que je ___","a":"vienne","k":"(venir) que je ___|vienne"},
+  {"q":"<span class=\"mini\">(venir)<\/span> que tu ___","a":"viennes","k":"(venir) que tu ___|viennes"},
+  {"q":"<span class=\"mini\">(venir)<\/span> qu'il ___","a":"vienne","k":"(venir) qu'il ___|vienne"},
+  {"q":"<span class=\"mini\">(venir)<\/span> que nous ___","a":"venions","k":"(venir) que nous ___|venions"},
+  {"q":"<span class=\"mini\">(venir)<\/span> que vous ___","a":"veniez","k":"(venir) que vous ___|veniez"},
+  {"q":"<span class=\"mini\">(venir)<\/span> qu'ils ___","a":"viennent","k":"(venir) qu'ils ___|viennent"},
+  {"q":"<span class=\"mini\">(prendre)<\/span> que je ___","a":"prenne","k":"(prendre) que je ___|prenne"},
+  {"q":"<span class=\"mini\">(prendre)<\/span> que tu ___","a":"prennes","k":"(prendre) que tu ___|prennes"},
+  {"q":"<span class=\"mini\">(prendre)<\/span> qu'il ___","a":"prenne","k":"(prendre) qu'il ___|prenne"},
+  {"q":"<span class=\"mini\">(prendre)<\/span> que nous ___","a":"prenions","k":"(prendre) que nous ___|prenions"},
+  {"q":"<span class=\"mini\">(prendre)<\/span> que vous ___","a":"preniez","k":"(prendre) que vous ___|preniez"},
+  {"q":"<span class=\"mini\">(prendre)<\/span> qu'ils ___","a":"prennent","k":"(prendre) qu'ils ___|prennent"},
+  {"q":"<span class=\"mini\">(apprendre)<\/span> que j'___","a":"apprenne","k":"(apprendre) que je ___|apprenne"},
+  {"q":"<span class=\"mini\">(apprendre)<\/span> que tu ___","a":"apprennes","k":"(apprendre) que tu ___|apprennes"},
+  {"q":"<span class=\"mini\">(apprendre)<\/span> qu'il ___","a":"apprenne","k":"(apprendre) qu'il ___|apprenne"},
+  {"q":"<span class=\"mini\">(apprendre)<\/span> que nous ___","a":"apprenions","k":"(apprendre) que nous ___|apprenions"},
+  {"q":"<span class=\"mini\">(apprendre)<\/span> que vous ___","a":"appreniez","k":"(apprendre) que vous ___|appreniez"},
+  {"q":"<span class=\"mini\">(apprendre)<\/span> qu'ils ___","a":"apprennent","k":"(apprendre) qu'ils ___|apprennent"},
+  {"q":"<span class=\"mini\">(devoir)<\/span> que je ___","a":"doive","k":"(devoir) que je ___|doive"},
+  {"q":"<span class=\"mini\">(devoir)<\/span> que tu ___","a":"doives","k":"(devoir) que tu ___|doives"},
+  {"q":"<span class=\"mini\">(devoir)<\/span> qu'il ___","a":"doive","k":"(devoir) qu'il ___|doive"},
+  {"q":"<span class=\"mini\">(devoir)<\/span> que nous ___","a":"devions","k":"(devoir) que nous ___|devions"},
+  {"q":"<span class=\"mini\">(devoir)<\/span> que vous ___","a":"deviez","k":"(devoir) que vous ___|deviez"},
+  {"q":"<span class=\"mini\">(devoir)<\/span> qu'ils ___","a":"doivent","k":"(devoir) qu'ils ___|doivent"},
+  {"q":"<span class=\"mini\">(voir)<\/span> que je ___","a":"voie","k":"(voir) que je ___|voie","n":"voyions, voyiez: y + i."},
+  {"q":"<span class=\"mini\">(voir)<\/span> que tu ___","a":"voies","k":"(voir) que tu ___|voies","n":"voyions, voyiez: y + i."},
+  {"q":"<span class=\"mini\">(voir)<\/span> qu'il ___","a":"voie","k":"(voir) qu'il ___|voie","n":"voyions, voyiez: y + i."},
+  {"q":"<span class=\"mini\">(voir)<\/span> que nous ___","a":"voyions","k":"(voir) que nous ___|voyions","n":"voyions, voyiez: y + i."},
+  {"q":"<span class=\"mini\">(voir)<\/span> que vous ___","a":"voyiez","k":"(voir) que vous ___|voyiez","n":"voyions, voyiez: y + i."},
+  {"q":"<span class=\"mini\">(voir)<\/span> qu'ils ___","a":"voient","k":"(voir) qu'ils ___|voient","n":"voyions, voyiez: y + i."},
+  {"q":"<span class=\"mini\">(croire)<\/span> que je ___","a":"croie","k":"(croire) que je ___|croie","n":"croyions, croyiez, like voir."},
+  {"q":"<span class=\"mini\">(croire)<\/span> que tu ___","a":"croies","k":"(croire) que tu ___|croies","n":"croyions, croyiez, like voir."},
+  {"q":"<span class=\"mini\">(croire)<\/span> qu'il ___","a":"croie","k":"(croire) qu'il ___|croie","n":"croyions, croyiez, like voir."},
+  {"q":"<span class=\"mini\">(croire)<\/span> que nous ___","a":"croyions","k":"(croire) que nous ___|croyions","n":"croyions, croyiez, like voir."},
+  {"q":"<span class=\"mini\">(croire)<\/span> que vous ___","a":"croyiez","k":"(croire) que vous ___|croyiez","n":"croyions, croyiez, like voir."},
+  {"q":"<span class=\"mini\">(croire)<\/span> qu'ils ___","a":"croient","k":"(croire) qu'ils ___|croient","n":"croyions, croyiez, like voir."},
+  {"q":"<span class=\"mini\">(boire)<\/span> que je ___","a":"boive","k":"(boire) que je ___|boive"},
+  {"q":"<span class=\"mini\">(boire)<\/span> que tu ___","a":"boives","k":"(boire) que tu ___|boives"},
+  {"q":"<span class=\"mini\">(boire)<\/span> qu'il ___","a":"boive","k":"(boire) qu'il ___|boive"},
+  {"q":"<span class=\"mini\">(boire)<\/span> que nous ___","a":"buvions","k":"(boire) que nous ___|buvions"},
+  {"q":"<span class=\"mini\">(boire)<\/span> que vous ___","a":"buviez","k":"(boire) que vous ___|buviez"},
+  {"q":"<span class=\"mini\">(boire)<\/span> qu'ils ___","a":"boivent","k":"(boire) qu'ils ___|boivent"},
+  {"q":"<span class=\"mini\">(recevoir)<\/span> que je ___","a":"reçoive","k":"(recevoir) que je ___|reçoive","n":"ç before o: reçoive, but recevions."},
+  {"q":"<span class=\"mini\">(recevoir)<\/span> que tu ___","a":"reçoives","k":"(recevoir) que tu ___|reçoives","n":"ç before o: reçoive, but recevions."},
+  {"q":"<span class=\"mini\">(recevoir)<\/span> qu'il ___","a":"reçoive","k":"(recevoir) qu'il ___|reçoive","n":"ç before o: reçoive, but recevions."},
+  {"q":"<span class=\"mini\">(recevoir)<\/span> que nous ___","a":"recevions","k":"(recevoir) que nous ___|recevions","n":"ç before o: reçoive, but recevions."},
+  {"q":"<span class=\"mini\">(recevoir)<\/span> que vous ___","a":"receviez","k":"(recevoir) que vous ___|receviez","n":"ç before o: reçoive, but recevions."},
+  {"q":"<span class=\"mini\">(recevoir)<\/span> qu'ils ___","a":"reçoivent","k":"(recevoir) qu'ils ___|reçoivent","n":"ç before o: reçoive, but recevions."},
+  {"q":"<span class=\"mini\">(obtenir)<\/span> que j'___","a":"obtienne","k":"(obtenir) que je ___|obtienne"},
+  {"q":"<span class=\"mini\">(obtenir)<\/span> que tu ___","a":"obtiennes","k":"(obtenir) que tu ___|obtiennes"},
+  {"q":"<span class=\"mini\">(obtenir)<\/span> qu'il ___","a":"obtienne","k":"(obtenir) qu'il ___|obtienne"},
+  {"q":"<span class=\"mini\">(obtenir)<\/span> que nous ___","a":"obtenions","k":"(obtenir) que nous ___|obtenions"},
+  {"q":"<span class=\"mini\">(obtenir)<\/span> que vous ___","a":"obteniez","k":"(obtenir) que vous ___|obteniez"},
+  {"q":"<span class=\"mini\">(obtenir)<\/span> qu'ils ___","a":"obtiennent","k":"(obtenir) qu'ils ___|obtiennent"},
+  {"q":"<span class=\"mini\">(ramener)<\/span> que je ___","a":"ramène","k":"(ramener) que je ___|ramène","n":"è when the ending is silent, e for nous / vous."},
+  {"q":"<span class=\"mini\">(ramener)<\/span> que tu ___","a":"ramènes","k":"(ramener) que tu ___|ramènes","n":"è when the ending is silent, e for nous / vous."},
+  {"q":"<span class=\"mini\">(ramener)<\/span> qu'il ___","a":"ramène","k":"(ramener) qu'il ___|ramène","n":"è when the ending is silent, e for nous / vous."},
+  {"q":"<span class=\"mini\">(ramener)<\/span> que nous ___","a":"ramenions","k":"(ramener) que nous ___|ramenions","n":"è when the ending is silent, e for nous / vous."},
+  {"q":"<span class=\"mini\">(ramener)<\/span> que vous ___","a":"rameniez","k":"(ramener) que vous ___|rameniez","n":"è when the ending is silent, e for nous / vous."},
+  {"q":"<span class=\"mini\">(ramener)<\/span> qu'ils ___","a":"ramènent","k":"(ramener) qu'ils ___|ramènent","n":"è when the ending is silent, e for nous / vous."}
+ ]},
+ sj_reg:{"type":"fill","title":"Les réguliers","instr":"Present ils form, minus -ent, plus -e, -es, -e, -ions, -iez, -ent.",items:[
+  {"q":"<span class=\"mini\">(parler)<\/span> que je ___","a":"parle","k":"(parler) que je ___|parle"},
+  {"q":"<span class=\"mini\">(parler)<\/span> que tu ___","a":"parles","k":"(parler) que tu ___|parles"},
+  {"q":"<span class=\"mini\">(parler)<\/span> qu'il ___","a":"parle","k":"(parler) qu'il ___|parle"},
+  {"q":"<span class=\"mini\">(parler)<\/span> que nous ___","a":"parlions","k":"(parler) que nous ___|parlions"},
+  {"q":"<span class=\"mini\">(parler)<\/span> que vous ___","a":"parliez","k":"(parler) que vous ___|parliez"},
+  {"q":"<span class=\"mini\">(parler)<\/span> qu'ils ___","a":"parlent","k":"(parler) qu'ils ___|parlent"},
+  {"q":"<span class=\"mini\">(finir)<\/span> que je ___","a":"finisse","k":"(finir) que je ___|finisse"},
+  {"q":"<span class=\"mini\">(finir)<\/span> que tu ___","a":"finisses","k":"(finir) que tu ___|finisses"},
+  {"q":"<span class=\"mini\">(finir)<\/span> qu'il ___","a":"finisse","k":"(finir) qu'il ___|finisse"},
+  {"q":"<span class=\"mini\">(finir)<\/span> que nous ___","a":"finissions","k":"(finir) que nous ___|finissions"},
+  {"q":"<span class=\"mini\">(finir)<\/span> que vous ___","a":"finissiez","k":"(finir) que vous ___|finissiez"},
+  {"q":"<span class=\"mini\">(finir)<\/span> qu'ils ___","a":"finissent","k":"(finir) qu'ils ___|finissent"},
+  {"q":"<span class=\"mini\">(choisir)<\/span> que je ___","a":"choisisse","k":"(choisir) que je ___|choisisse"},
+  {"q":"<span class=\"mini\">(choisir)<\/span> que tu ___","a":"choisisses","k":"(choisir) que tu ___|choisisses"},
+  {"q":"<span class=\"mini\">(choisir)<\/span> qu'il ___","a":"choisisse","k":"(choisir) qu'il ___|choisisse"},
+  {"q":"<span class=\"mini\">(choisir)<\/span> que nous ___","a":"choisissions","k":"(choisir) que nous ___|choisissions"},
+  {"q":"<span class=\"mini\">(choisir)<\/span> que vous ___","a":"choisissiez","k":"(choisir) que vous ___|choisissiez"},
+  {"q":"<span class=\"mini\">(choisir)<\/span> qu'ils ___","a":"choisissent","k":"(choisir) qu'ils ___|choisissent"},
+  {"q":"<span class=\"mini\">(réussir)<\/span> que je ___","a":"réussisse","k":"(réussir) que je ___|réussisse"},
+  {"q":"<span class=\"mini\">(réussir)<\/span> que tu ___","a":"réussisses","k":"(réussir) que tu ___|réussisses"},
+  {"q":"<span class=\"mini\">(réussir)<\/span> qu'il ___","a":"réussisse","k":"(réussir) qu'il ___|réussisse"},
+  {"q":"<span class=\"mini\">(réussir)<\/span> que nous ___","a":"réussissions","k":"(réussir) que nous ___|réussissions"},
+  {"q":"<span class=\"mini\">(réussir)<\/span> que vous ___","a":"réussissiez","k":"(réussir) que vous ___|réussissiez"},
+  {"q":"<span class=\"mini\">(réussir)<\/span> qu'ils ___","a":"réussissent","k":"(réussir) qu'ils ___|réussissent"},
+  {"q":"<span class=\"mini\">(attendre)<\/span> que j'___","a":"attende","k":"(attendre) que je ___|attende"},
+  {"q":"<span class=\"mini\">(attendre)<\/span> que tu ___","a":"attendes","k":"(attendre) que tu ___|attendes"},
+  {"q":"<span class=\"mini\">(attendre)<\/span> qu'il ___","a":"attende","k":"(attendre) qu'il ___|attende"},
+  {"q":"<span class=\"mini\">(attendre)<\/span> que nous ___","a":"attendions","k":"(attendre) que nous ___|attendions"},
+  {"q":"<span class=\"mini\">(attendre)<\/span> que vous ___","a":"attendiez","k":"(attendre) que vous ___|attendiez"},
+  {"q":"<span class=\"mini\">(attendre)<\/span> qu'ils ___","a":"attendent","k":"(attendre) qu'ils ___|attendent"},
+  {"q":"<span class=\"mini\">(perdre)<\/span> que je ___","a":"perde","k":"(perdre) que je ___|perde"},
+  {"q":"<span class=\"mini\">(perdre)<\/span> que tu ___","a":"perdes","k":"(perdre) que tu ___|perdes"},
+  {"q":"<span class=\"mini\">(perdre)<\/span> qu'il ___","a":"perde","k":"(perdre) qu'il ___|perde"},
+  {"q":"<span class=\"mini\">(perdre)<\/span> que nous ___","a":"perdions","k":"(perdre) que nous ___|perdions"},
+  {"q":"<span class=\"mini\">(perdre)<\/span> que vous ___","a":"perdiez","k":"(perdre) que vous ___|perdiez"},
+  {"q":"<span class=\"mini\">(perdre)<\/span> qu'ils ___","a":"perdent","k":"(perdre) qu'ils ___|perdent"},
+  {"q":"<span class=\"mini\">(dire)<\/span> que je ___","a":"dise","k":"(dire) que je ___|dise"},
+  {"q":"<span class=\"mini\">(dire)<\/span> que tu ___","a":"dises","k":"(dire) que tu ___|dises"},
+  {"q":"<span class=\"mini\">(dire)<\/span> qu'il ___","a":"dise","k":"(dire) qu'il ___|dise"},
+  {"q":"<span class=\"mini\">(dire)<\/span> que nous ___","a":"disions","k":"(dire) que nous ___|disions"},
+  {"q":"<span class=\"mini\">(dire)<\/span> que vous ___","a":"disiez","k":"(dire) que vous ___|disiez"},
+  {"q":"<span class=\"mini\">(dire)<\/span> qu'ils ___","a":"disent","k":"(dire) qu'ils ___|disent"},
+  {"q":"<span class=\"mini\">(mettre)<\/span> que je ___","a":"mette","k":"(mettre) que je ___|mette"},
+  {"q":"<span class=\"mini\">(mettre)<\/span> que tu ___","a":"mettes","k":"(mettre) que tu ___|mettes"},
+  {"q":"<span class=\"mini\">(mettre)<\/span> qu'il ___","a":"mette","k":"(mettre) qu'il ___|mette"},
+  {"q":"<span class=\"mini\">(mettre)<\/span> que nous ___","a":"mettions","k":"(mettre) que nous ___|mettions"},
+  {"q":"<span class=\"mini\">(mettre)<\/span> que vous ___","a":"mettiez","k":"(mettre) que vous ___|mettiez"},
+  {"q":"<span class=\"mini\">(mettre)<\/span> qu'ils ___","a":"mettent","k":"(mettre) qu'ils ___|mettent"},
+  {"q":"<span class=\"mini\">(partir)<\/span> que je ___","a":"parte","k":"(partir) que je ___|parte"},
+  {"q":"<span class=\"mini\">(partir)<\/span> que tu ___","a":"partes","k":"(partir) que tu ___|partes"},
+  {"q":"<span class=\"mini\">(partir)<\/span> qu'il ___","a":"parte","k":"(partir) qu'il ___|parte"},
+  {"q":"<span class=\"mini\">(partir)<\/span> que nous ___","a":"partions","k":"(partir) que nous ___|partions"},
+  {"q":"<span class=\"mini\">(partir)<\/span> que vous ___","a":"partiez","k":"(partir) que vous ___|partiez"},
+  {"q":"<span class=\"mini\">(partir)<\/span> qu'ils ___","a":"partent","k":"(partir) qu'ils ___|partent"},
+  {"q":"<span class=\"mini\">(sortir)<\/span> que je ___","a":"sorte","k":"(sortir) que je ___|sorte"},
+  {"q":"<span class=\"mini\">(sortir)<\/span> que tu ___","a":"sortes","k":"(sortir) que tu ___|sortes"},
+  {"q":"<span class=\"mini\">(sortir)<\/span> qu'il ___","a":"sorte","k":"(sortir) qu'il ___|sorte"},
+  {"q":"<span class=\"mini\">(sortir)<\/span> que nous ___","a":"sortions","k":"(sortir) que nous ___|sortions"},
+  {"q":"<span class=\"mini\">(sortir)<\/span> que vous ___","a":"sortiez","k":"(sortir) que vous ___|sortiez"},
+  {"q":"<span class=\"mini\">(sortir)<\/span> qu'ils ___","a":"sortent","k":"(sortir) qu'ils ___|sortent"},
+  {"q":"<span class=\"mini\">(ouvrir)<\/span> que j'___","a":"ouvre","k":"(ouvrir) que je ___|ouvre"},
+  {"q":"<span class=\"mini\">(ouvrir)<\/span> que tu ___","a":"ouvres","k":"(ouvrir) que tu ___|ouvres"},
+  {"q":"<span class=\"mini\">(ouvrir)<\/span> qu'il ___","a":"ouvre","k":"(ouvrir) qu'il ___|ouvre"},
+  {"q":"<span class=\"mini\">(ouvrir)<\/span> que nous ___","a":"ouvrions","k":"(ouvrir) que nous ___|ouvrions"},
+  {"q":"<span class=\"mini\">(ouvrir)<\/span> que vous ___","a":"ouvriez","k":"(ouvrir) que vous ___|ouvriez"},
+  {"q":"<span class=\"mini\">(ouvrir)<\/span> qu'ils ___","a":"ouvrent","k":"(ouvrir) qu'ils ___|ouvrent"},
+  {"q":"<span class=\"mini\">(accueillir)<\/span> que j'___","a":"accueille","k":"(accueillir) que je ___|accueille"},
+  {"q":"<span class=\"mini\">(accueillir)<\/span> que tu ___","a":"accueilles","k":"(accueillir) que tu ___|accueilles"},
+  {"q":"<span class=\"mini\">(accueillir)<\/span> qu'il ___","a":"accueille","k":"(accueillir) qu'il ___|accueille"},
+  {"q":"<span class=\"mini\">(accueillir)<\/span> que nous ___","a":"accueillions","k":"(accueillir) que nous ___|accueillions"},
+  {"q":"<span class=\"mini\">(accueillir)<\/span> que vous ___","a":"accueilliez","k":"(accueillir) que vous ___|accueilliez"},
+  {"q":"<span class=\"mini\">(accueillir)<\/span> qu'ils ___","a":"accueillent","k":"(accueillir) qu'ils ___|accueillent"},
+  {"q":"<span class=\"mini\">(nager)<\/span> que je ___","a":"nage","k":"(nager) que je ___|nage","n":"nagions: no e (indicative nous nageons)."},
+  {"q":"<span class=\"mini\">(nager)<\/span> que tu ___","a":"nages","k":"(nager) que tu ___|nages","n":"nagions: no e (indicative nous nageons)."},
+  {"q":"<span class=\"mini\">(nager)<\/span> qu'il ___","a":"nage","k":"(nager) qu'il ___|nage","n":"nagions: no e (indicative nous nageons)."},
+  {"q":"<span class=\"mini\">(nager)<\/span> que nous ___","a":"nagions","k":"(nager) que nous ___|nagions","n":"nagions: no e (indicative nous nageons)."},
+  {"q":"<span class=\"mini\">(nager)<\/span> que vous ___","a":"nagiez","k":"(nager) que vous ___|nagiez","n":"nagions: no e (indicative nous nageons)."},
+  {"q":"<span class=\"mini\">(nager)<\/span> qu'ils ___","a":"nagent","k":"(nager) qu'ils ___|nagent","n":"nagions: no e (indicative nous nageons)."},
+  {"q":"<span class=\"mini\">(peigner)<\/span> que je ___","a":"peigne","k":"(peigner) que je ___|peigne","n":"peignions, peigniez: gn + i."},
+  {"q":"<span class=\"mini\">(peigner)<\/span> que tu ___","a":"peignes","k":"(peigner) que tu ___|peignes","n":"peignions, peigniez: gn + i."},
+  {"q":"<span class=\"mini\">(peigner)<\/span> qu'il ___","a":"peigne","k":"(peigner) qu'il ___|peigne","n":"peignions, peigniez: gn + i."},
+  {"q":"<span class=\"mini\">(peigner)<\/span> que nous ___","a":"peignions","k":"(peigner) que nous ___|peignions","n":"peignions, peigniez: gn + i."},
+  {"q":"<span class=\"mini\">(peigner)<\/span> que vous ___","a":"peigniez","k":"(peigner) que vous ___|peigniez","n":"peignions, peigniez: gn + i."},
+  {"q":"<span class=\"mini\">(peigner)<\/span> qu'ils ___","a":"peignent","k":"(peigner) qu'ils ___|peignent","n":"peignions, peigniez: gn + i."},
+  {"q":"<span class=\"mini\">(interrompre)<\/span> que j'___","a":"interrompe","k":"(interrompre) que je ___|interrompe","n":"Indicative il interrompt, subjunctive qu'il interrompe."},
+  {"q":"<span class=\"mini\">(interrompre)<\/span> que tu ___","a":"interrompes","k":"(interrompre) que tu ___|interrompes","n":"Indicative il interrompt, subjunctive qu'il interrompe."},
+  {"q":"<span class=\"mini\">(interrompre)<\/span> qu'il ___","a":"interrompe","k":"(interrompre) qu'il ___|interrompe","n":"Indicative il interrompt, subjunctive qu'il interrompe."},
+  {"q":"<span class=\"mini\">(interrompre)<\/span> que nous ___","a":"interrompions","k":"(interrompre) que nous ___|interrompions","n":"Indicative il interrompt, subjunctive qu'il interrompe."},
+  {"q":"<span class=\"mini\">(interrompre)<\/span> que vous ___","a":"interrompiez","k":"(interrompre) que vous ___|interrompiez","n":"Indicative il interrompt, subjunctive qu'il interrompe."},
+  {"q":"<span class=\"mini\">(interrompre)<\/span> qu'ils ___","a":"interrompent","k":"(interrompre) qu'ils ___|interrompent","n":"Indicative il interrompt, subjunctive qu'il interrompe."},
+  {"q":"<span class=\"mini\">(plaire)<\/span> que je ___","a":"plaise","k":"(plaire) que je ___|plaise"},
+  {"q":"<span class=\"mini\">(plaire)<\/span> que tu ___","a":"plaises","k":"(plaire) que tu ___|plaises"},
+  {"q":"<span class=\"mini\">(plaire)<\/span> qu'il ___","a":"plaise","k":"(plaire) qu'il ___|plaise"},
+  {"q":"<span class=\"mini\">(plaire)<\/span> que nous ___","a":"plaisions","k":"(plaire) que nous ___|plaisions"},
+  {"q":"<span class=\"mini\">(plaire)<\/span> que vous ___","a":"plaisiez","k":"(plaire) que vous ___|plaisiez"},
+  {"q":"<span class=\"mini\">(plaire)<\/span> qu'ils ___","a":"plaisent","k":"(plaire) qu'ils ___|plaisent"},
+  {"q":"<span class=\"mini\">(connaître)<\/span> que je ___","a":"connaisse","k":"(connaître) que je ___|connaisse"},
+  {"q":"<span class=\"mini\">(connaître)<\/span> que tu ___","a":"connaisses","k":"(connaître) que tu ___|connaisses"},
+  {"q":"<span class=\"mini\">(connaître)<\/span> qu'il ___","a":"connaisse","k":"(connaître) qu'il ___|connaisse"},
+  {"q":"<span class=\"mini\">(connaître)<\/span> que nous ___","a":"connaissions","k":"(connaître) que nous ___|connaissions"},
+  {"q":"<span class=\"mini\">(connaître)<\/span> que vous ___","a":"connaissiez","k":"(connaître) que vous ___|connaissiez"},
+  {"q":"<span class=\"mini\">(connaître)<\/span> qu'ils ___","a":"connaissent","k":"(connaître) qu'ils ___|connaissent"},
+  {"q":"<span class=\"mini\">(écrire)<\/span> que j'___","a":"écrive","k":"(écrire) que je ___|écrive"},
+  {"q":"<span class=\"mini\">(écrire)<\/span> que tu ___","a":"écrives","k":"(écrire) que tu ___|écrives"},
+  {"q":"<span class=\"mini\">(écrire)<\/span> qu'il ___","a":"écrive","k":"(écrire) qu'il ___|écrive"},
+  {"q":"<span class=\"mini\">(écrire)<\/span> que nous ___","a":"écrivions","k":"(écrire) que nous ___|écrivions"},
+  {"q":"<span class=\"mini\">(écrire)<\/span> que vous ___","a":"écriviez","k":"(écrire) que vous ___|écriviez"},
+  {"q":"<span class=\"mini\">(écrire)<\/span> qu'ils ___","a":"écrivent","k":"(écrire) qu'ils ___|écrivent"}
+ ]},
+ sj_dictee:{"type":"fill","title":"Dictée de formes","instr":"Listen, then write the verb form only. This trains your ear for the sounds that hide a spelling.",items:[
+  {"q":"<span class=\"mini\">(être)<\/span> ___","audio":"que nous soyons","a":["soyons","que nous soyons"],"n":"que nous soyons."},
+  {"q":"<span class=\"mini\">(avoir)<\/span> ___","audio":"qu'il ait","a":["ait","qu'il ait"],"n":"qu'il ait."},
+  {"q":"<span class=\"mini\">(aller)<\/span> ___","audio":"que nous allions","a":["allions","que nous allions"],"n":"que nous allions."},
+  {"q":"<span class=\"mini\">(faire)<\/span> ___","audio":"que vous fassiez","a":["fassiez","que vous fassiez"],"n":"que vous fassiez."},
+  {"q":"<span class=\"mini\">(pouvoir)<\/span> ___","audio":"que nous puissions","a":["puissions","que nous puissions"],"n":"que nous puissions."},
+  {"q":"<span class=\"mini\">(savoir)<\/span> ___","audio":"que tu saches","a":["saches","que tu saches"],"n":"que tu saches."},
+  {"q":"<span class=\"mini\">(vouloir)<\/span> ___","audio":"qu'ils veuillent","a":["veuillent","qu'ils veuillent"],"n":"qu'ils veuillent."},
+  {"q":"<span class=\"mini\">(venir)<\/span> ___","audio":"que vous veniez","a":["veniez","que vous veniez"],"n":"que vous veniez."},
+  {"q":"<span class=\"mini\">(prendre)<\/span> ___","audio":"qu'il prenne","a":["prenne","qu'il prenne"],"n":"qu'il prenne."},
+  {"q":"<span class=\"mini\">(voir)<\/span> ___","audio":"que nous voyions","a":["voyions","que nous voyions"],"n":"que nous voyions."},
+  {"q":"<span class=\"mini\">(recevoir)<\/span> ___","audio":"que je reçoive","a":["reçoive","que je reçoive"],"n":"que je reçoive."},
+  {"q":"<span class=\"mini\">(ramener)<\/span> ___","audio":"que nous ramenions","a":["ramenions","que nous ramenions"],"n":"que nous ramenions."},
+  {"q":"<span class=\"mini\">(ramener)<\/span> ___","audio":"que tu ramènes","a":["ramènes","que tu ramènes"],"n":"que tu ramènes."},
+  {"q":"<span class=\"mini\">(peigner)<\/span> ___","audio":"que vous peigniez","a":["peigniez","que vous peigniez"],"n":"que vous peigniez."},
+  {"q":"<span class=\"mini\">(nager)<\/span> ___","audio":"que nous nagions","a":["nagions","que nous nagions"],"n":"que nous nagions."},
+  {"q":"<span class=\"mini\">(dire)<\/span> ___","audio":"que vous disiez","a":["disiez","que vous disiez"],"n":"que vous disiez."},
+  {"q":"<span class=\"mini\">(finir)<\/span> ___","audio":"qu'il finisse","a":["finisse","qu'il finisse"],"n":"qu'il finisse."},
+  {"q":"<span class=\"mini\">(devoir)<\/span> ___","audio":"qu'ils doivent","a":["doivent","qu'ils doivent"],"n":"qu'ils doivent."},
+  {"q":"<span class=\"mini\">(croire)<\/span> ___","audio":"que nous croyions","a":["croyions","que nous croyions"],"n":"que nous croyions."},
+  {"q":"<span class=\"mini\">(ouvrir)<\/span> ___","audio":"que j'ouvre","a":["ouvre","que j'ouvre"],"n":"que j'ouvre."},
+  {"q":"<span class=\"mini\">(interrompre)<\/span> ___","audio":"qu'il interrompe","a":["interrompe","qu'il interrompe"],"n":"qu'il interrompe."},
+  {"q":"<span class=\"mini\">(être)<\/span> ___","audio":"qu'ils soient","a":["soient","qu'ils soient"],"n":"qu'ils soient."},
+  {"q":"<span class=\"mini\">(avoir)<\/span> ___","audio":"que vous ayez","a":["ayez","que vous ayez"],"n":"que vous ayez."},
+  {"q":"<span class=\"mini\">(aller)<\/span> ___","audio":"que j'aille","a":["aille","que j'aille"],"n":"que j'aille."}
+ ]},
+ sj_c0:{"type":"fill","src":"Swiss French School · Échange 43.7","title":"Pour partir en canoë","instr":"Write the verb in the subjunctive.",items:[
+  {"q":"Il faut que nous ___ de la chance. <span class=\"mini\">(avoir)<\/span>","a":"ayons","k":"il faut que nous ___ de la chance. (avoir)|ayons"},
+  {"q":"Elle veut que vous ___ sages. <span class=\"mini\">(être)<\/span>","a":"soyez","k":"elle veut que vous ___ sages. (être)|soyez"},
+  {"q":"Je veux que tu ___ à l'heure au rendez-vous. <span class=\"mini\">(être)<\/span>","a":"sois","k":"je veux que tu ___ à l'heure au rendez-vous. (être)|sois"},
+  {"q":"Pour partir en canoë, il faut qu'ils ___ beau temps. <span class=\"mini\">(avoir)<\/span>","a":"aient","k":"pour partir en canoë, il faut qu'ils ___ beau temps. (avoir)|aient"},
+  {"q":"Gilbert veut que tu ___ un gilet de sauvetage. <span class=\"mini\">(avoir)<\/span>","a":"aies","k":"gilbert veut que tu ___ un gilet de sauvetage. (avoir)|aies"},
+  {"q":"Il faut qu'il y ___ de l'eau dans la rivière. <span class=\"mini\">(avoir)<\/span>","a":"ait","k":"il faut qu'il y ___ de l'eau dans la rivière. (avoir)|ait"},
+  {"q":"Gilbert ne veut pas que nous ___ ensemble. <span class=\"mini\">(être)<\/span>","a":"soyons","k":"gilbert ne veut pas que nous ___ ensemble. (être)|soyons"}
+ ]},
+ sj_c1:{"type":"fill","src":"Swiss French School · Échange 43.7","title":"Le sport","instr":"Write the verb in the subjunctive.",items:[
+  {"q":"Il faut que tu ___ le tennis. <span class=\"mini\">(apprendre)<\/span>","a":"apprennes","k":"il faut que tu ___ le tennis. (apprendre)|apprennes"},
+  {"q":"Le moniteur veut que nous ___ dans le grand bassin. <span class=\"mini\">(nager)<\/span>","a":"nagions","k":"le moniteur veut que nous ___ dans le grand bassin. (nager)|nagions"},
+  {"q":"Il ne faut pas que vous ___ courage. <span class=\"mini\">(perdre)<\/span>","a":"perdiez","k":"il ne faut pas que vous ___ courage. (perdre)|perdiez"},
+  {"q":"Il faut absolument que nous ___ ce match. <span class=\"mini\">(voir)<\/span>","a":"voyions","k":"il faut absolument que nous ___ ce match. (voir)|voyions"},
+  {"q":"Le professeur de tennis veut que tu ___ une bonne raquette. <span class=\"mini\">(choisir)<\/span>","a":"choisisses","k":"le professeur de tennis veut que tu ___ une bonne raquette. (choisir)|choisisses"},
+  {"q":"L'entraîneur veut que j'___ la médaille d'or. <span class=\"mini\">(obtenir)<\/span>","a":"obtienne","k":"l'entraîneur veut que j'___ la médaille d'or. (obtenir)|obtienne"},
+  {"q":"Il faut qu'ils ___ avant de jouer. <span class=\"mini\">(se reposer)<\/span>","a":"se reposent","k":"il faut qu'ils ___ avant de jouer. (se reposer)|se reposent"}
+ ]},
+ sj_c2:{"type":"fill","src":"Swiss French School · Échange 43.7","title":"Pour faire de l'hydrospeed","instr":"Write the verb in the subjunctive.",items:[
+  {"q":"Cela m'étonne que Janine ___ faire de l'hydrospeed, elle est tellement peureuse ! <span class=\"mini\">(vouloir)<\/span>","a":"veuille","k":"cela m'étonne que janine ___ faire de l'hydrospeed, elle est tellement peureuse! (vouloir)|veuille"},
+  {"q":"Il faut qu'elle ___ essayer si elle en a envie. <span class=\"mini\">(pouvoir)<\/span>","a":"puisse","k":"il faut qu'elle ___ essayer si elle en a envie. (pouvoir)|puisse"},
+  {"q":"Mais il faut qu'elle ___ que c'est risqué. <span class=\"mini\">(savoir)<\/span>","a":"sache","k":"mais il faut qu'elle ___ que c'est risqué. (savoir)|sache"},
+  {"q":"Elle veut que tu ___ avec elle. <span class=\"mini\">(aller)<\/span>","a":"ailles","k":"elle veut que tu ___ avec elle. (aller)|ailles"},
+  {"q":"Quoi ? Elle veut que je ___ le zozo dans l'eau ? <span class=\"mini\">(faire)<\/span>","a":"fasse","k":"quoi? elle veut que je ___ le zozo dans l'eau? (faire)|fasse"},
+  {"q":"Elle sera très déçue que tu ne ___ pas. <span class=\"mini\">(vouloir)<\/span>","a":"veuilles","k":"elle sera très déçue que tu ne ___ pas. (vouloir)|veuilles"}
+ ]},
+ sj_c3:{"type":"fill","src":"Swiss French School · Échange 43.7","title":"Randonnée équestre","instr":"Write the verb in the subjunctive.",items:[
+  {"q":"Après la leçon d'équitation, il faut que tu ___ le cheval à l'écurie. <span class=\"mini\">(ramener)<\/span>","a":"ramènes","k":"après la leçon d'équitation, il faut que tu ___ le cheval à l'écurie. (ramener)|ramènes"},
+  {"q":"Je veux que vous lui ___ le poil. <span class=\"mini\">(brosser)<\/span>","a":"brossiez","k":"je veux que vous lui ___ le poil. (brosser)|brossiez"},
+  {"q":"…et que vous ___ sa crinière. <span class=\"mini\">(peigner)<\/span>","a":"peigniez","k":"…et que vous ___ sa crinière. (peigner)|peigniez"},
+  {"q":"Pour que tu ___ monter à cheval, tu as besoin d'une selle. <span class=\"mini\">(pouvoir)<\/span>","a":"puisses","k":"pour que tu ___ monter à cheval, tu as besoin d'une selle. (pouvoir)|puisses"},
+  {"q":"C'est dommage que nous ne ___ pas encore galoper. <span class=\"mini\">(savoir)<\/span>","a":"sachions","k":"c'est dommage que nous ne ___ pas encore galoper. (savoir)|sachions"},
+  {"q":"J'ai envie que vous ___ avec moi faire une randonnée en roulotte. <span class=\"mini\">(venir)<\/span>","a":"veniez","k":"j'ai envie que vous ___ avec moi faire une randonnée en roulotte. (venir)|veniez"},
+  {"q":"Mais il faut qu'on ___ nos sacs de couchage. <span class=\"mini\">(prendre)<\/span>","a":"prenne","k":"mais il faut qu'on ___ nos sacs de couchage. (prendre)|prenne"}
+ ]},
+ sj_c4:{"type":"fill","src":"Swiss French School · Échange 43.7","title":"Une entreprise autoritaire","instr":"Write the verb in the subjunctive.",items:[
+  {"q":"Vous permettez que j'___ une cigarette ? <span class=\"mini\">(allumer)<\/span>","a":"allume","k":"vous permettez que j'___ une cigarette? (allumer)|allume"},
+  {"q":"Le chef demande qu'on ne ___ pas dans les bureaux. <span class=\"mini\">(fumer)<\/span>","a":"fume","k":"le chef demande qu'on ne ___ pas dans les bureaux. (fumer)|fume"},
+  {"q":"Est-ce qu'il admet qu'on ___ une pause de temps en temps ? <span class=\"mini\">(faire)<\/span>","a":"fasse","k":"est-ce qu'il admet qu'on ___ une pause de temps en temps? (faire)|fasse"},
+  {"q":"Il exige que vous ___ à l'heure. <span class=\"mini\">(arriver)<\/span>","a":"arriviez","k":"il exige que vous ___ à l'heure. (arriver)|arriviez"},
+  {"q":"Est-ce qu'il autorise qu'on ___ 5 semaines de suite l'été ? <span class=\"mini\">(partir)<\/span>","a":"parte","k":"est-ce qu'il autorise qu'on ___ 5 semaines de suite l'été? (partir)|parte"},
+  {"q":"Il s'oppose à ce qu'on ___ absent si longtemps. <span class=\"mini\">(être)<\/span>","a":"soit","k":"il s'oppose à ce qu'on ___ absent si longtemps. (être)|soit"},
+  {"q":"Alors il vaut mieux que j'___ voir ailleurs ! <span class=\"mini\">(aller)<\/span>","a":"aille","k":"alors il vaut mieux que j'___ voir ailleurs! (aller)|aille"}
+ ]},
+ sj_c5:{"type":"fill","src":"Swiss French School · Échange 43.7","title":"Quelle autorité !","instr":"Write the verb in the subjunctive.",items:[
+  {"q":"Vous permettez que j'___ la fenêtre ? <span class=\"mini\">(ouvrir)<\/span>","a":"ouvre","k":"vous permettez que j'___ la fenêtre? (ouvrir)|ouvre"},
+  {"q":"Le président conseille qu'on ne l'___ pas pendant son entretien. <span class=\"mini\">(interrompre)<\/span>","a":"interrompe","k":"le président conseille qu'on ne l'___ pas pendant son entretien. (interrompre)|interrompe"},
+  {"q":"Sa femme exige qu'il ___ la vaisselle. <span class=\"mini\">(faire)<\/span>","a":"fasse","k":"sa femme exige qu'il ___ la vaisselle. (faire)|fasse"},
+  {"q":"Le policier ordonne que vous ___ vos papiers. <span class=\"mini\">(montrer)<\/span>","a":"montriez","k":"le policier ordonne que vous ___ vos papiers. (montrer)|montriez"},
+  {"q":"Le magistrat ordonne que l'accusé ___ la vérité. <span class=\"mini\">(dire)<\/span>","a":"dise","k":"le magistrat ordonne que l'accusé ___ la vérité. (dire)|dise"},
+  {"q":"Le professeur autorise que les étudiants ___ un dictionnaire. <span class=\"mini\">(avoir)<\/span>","a":"aient","k":"le professeur autorise que les étudiants ___ un dictionnaire. (avoir)|aient"},
+  {"q":"Il interdit qu'on ___ pendant l'examen. <span class=\"mini\">(sortir)<\/span>","a":"sorte","k":"il interdit qu'on ___ pendant l'examen. (sortir)|sorte"}
+ ]},
+ sj_ctx:{"type":"fill","title":"En contexte","instr":"Everyday sentences with the verbs you need most.",items:[
+  {"q":"Il faut que tu ___ à l'heure demain matin. <span class=\"mini\">(être)<\/span>","a":"sois","k":"il faut que tu ___ à l'heure demain matin. (être)|sois"},
+  {"q":"Je suis content que vous ___ là. <span class=\"mini\">(être)<\/span>","a":"soyez","k":"je suis content que vous ___ là. (être)|soyez"},
+  {"q":"Il faut que nous ___ prêts à 8 heures. <span class=\"mini\">(être)<\/span>","a":"soyons","k":"il faut que nous ___ prêts à 8 heures. (être)|soyons"},
+  {"q":"C'est dommage qu'ils ne ___ pas libres ce week-end. <span class=\"mini\">(être)<\/span>","a":"soient","k":"c'est dommage qu'ils ne ___ pas libres ce week-end. (être)|soient"},
+  {"q":"Je ne pense pas que ce ___ une bonne idée. <span class=\"mini\">(être)<\/span>","a":"soit","k":"je ne pense pas que ce ___ une bonne idée. (être)|soit"},
+  {"q":"Il faut que j'___ mon passeport pour le voyage. <span class=\"mini\">(avoir)<\/span>","a":"aie","k":"il faut que j'___ mon passeport pour le voyage. (avoir)|aie"},
+  {"q":"Je voudrais que tu ___ un peu plus de patience. <span class=\"mini\">(avoir)<\/span>","a":"aies","k":"je voudrais que tu ___ un peu plus de patience. (avoir)|aies"},
+  {"q":"Il est possible qu'il y ___ des bouchons sur l'autoroute. <span class=\"mini\">(avoir)<\/span>","a":"ait","k":"il est possible qu'il y ___ des bouchons sur l'autoroute. (avoir)|ait"},
+  {"q":"Il faut que nous ___ une réponse avant vendredi. <span class=\"mini\">(avoir)<\/span>","a":"ayons","k":"il faut que nous ___ une réponse avant vendredi. (avoir)|ayons"},
+  {"q":"Je doute qu'ils ___ le temps de venir. <span class=\"mini\">(avoir)<\/span>","a":"aient","k":"je doute qu'ils ___ le temps de venir. (avoir)|aient"},
+  {"q":"Il faut que j'___ à la banque cet après-midi. <span class=\"mini\">(aller)<\/span>","a":"aille","k":"il faut que j'___ à la banque cet après-midi. (aller)|aille"},
+  {"q":"Il vaut mieux que tu ___ chez le médecin. <span class=\"mini\">(aller)<\/span>","a":"ailles","k":"il vaut mieux que tu ___ chez le médecin. (aller)|ailles"},
+  {"q":"Le guide ne veut pas que nous ___ trop vite. <span class=\"mini\">(aller)<\/span>","a":"allions","k":"le guide ne veut pas que nous ___ trop vite. (aller)|allions"},
+  {"q":"Il faut absolument que vous ___ voir ce film. <span class=\"mini\">(aller)<\/span>","a":"alliez","k":"il faut absolument que vous ___ voir ce film. (aller)|alliez"},
+  {"q":"Il est temps que les enfants ___ se coucher. <span class=\"mini\">(aller)<\/span>","a":"aillent","k":"il est temps que les enfants ___ se coucher. (aller)|aillent"},
+  {"q":"Il faut que je ___ les courses ce soir. <span class=\"mini\">(faire)<\/span>","a":"fasse","k":"il faut que je ___ les courses ce soir. (faire)|fasse"},
+  {"q":"Je veux que tu ___ tes devoirs avant de sortir. <span class=\"mini\">(faire)<\/span>","a":"fasses","k":"je veux que tu ___ tes devoirs avant de sortir. (faire)|fasses"},
+  {"q":"Pour la randonnée, il faut qu'il ___ beau. <span class=\"mini\">(faire)<\/span>","a":"fasse","k":"pour la randonnée, il faut qu'il ___ beau. (faire)|fasse"},
+  {"q":"Il faut que nous ___ attention aux rapides. <span class=\"mini\">(faire)<\/span>","a":"fassions","k":"il faut que nous ___ attention aux rapides. (faire)|fassions"},
+  {"q":"Il est important que vous ___ une pause. <span class=\"mini\">(faire)<\/span>","a":"fassiez","k":"il est important que vous ___ une pause. (faire)|fassiez"},
+  {"q":"Je suis ravi que tu ___ venir. <span class=\"mini\">(pouvoir)<\/span>","a":"puisses","k":"je suis ravi que tu ___ venir. (pouvoir)|puisses"},
+  {"q":"Il faut qu'on ___ parler franchement. <span class=\"mini\">(pouvoir)<\/span>","a":"puisse","k":"il faut qu'on ___ parler franchement. (pouvoir)|puisse"},
+  {"q":"Je parle lentement pour que vous ___ comprendre. <span class=\"mini\">(pouvoir)<\/span>","a":"puissiez","k":"je parle lentement pour que vous ___ comprendre. (pouvoir)|puissiez"},
+  {"q":"Il n'y a rien qu'ils ___ faire. <span class=\"mini\">(pouvoir)<\/span>","a":"puissent","k":"il n'y a rien qu'ils ___ faire. (pouvoir)|puissent"},
+  {"q":"Il faut que tu ___ nager pour faire du canoë. <span class=\"mini\">(savoir)<\/span>","a":"saches","k":"il faut que tu ___ nager pour faire du canoë. (savoir)|saches"},
+  {"q":"Je veux que vous ___ la vérité. <span class=\"mini\">(savoir)<\/span>","a":"sachiez","k":"je veux que vous ___ la vérité. (savoir)|sachiez"},
+  {"q":"Je ne pense pas qu'il ___ conduire. <span class=\"mini\">(savoir)<\/span>","a":"sache","k":"je ne pense pas qu'il ___ conduire. (savoir)|sache"},
+  {"q":"Il est important que nous ___ où aller. <span class=\"mini\">(savoir)<\/span>","a":"sachions","k":"il est important que nous ___ où aller. (savoir)|sachions"},
+  {"q":"Cela m'étonne qu'elle ___ partir si tôt. <span class=\"mini\">(vouloir)<\/span>","a":"veuille","k":"cela m'étonne qu'elle ___ partir si tôt. (vouloir)|veuille"},
+  {"q":"Je ne crois pas qu'ils ___ venir. <span class=\"mini\">(vouloir)<\/span>","a":"veuillent","k":"je ne crois pas qu'ils ___ venir. (vouloir)|veuillent"},
+  {"q":"Elle sera déçue que tu ne ___ pas venir. <span class=\"mini\">(vouloir)<\/span>","a":"veuilles","k":"elle sera déçue que tu ne ___ pas venir. (vouloir)|veuilles"},
+  {"q":"Bien que vous ___ rester, il faut partir. <span class=\"mini\">(vouloir)<\/span>","a":"vouliez","k":"bien que vous ___ rester, il faut partir. (vouloir)|vouliez"},
+  {"q":"Je veux que tu ___ avec moi. <span class=\"mini\">(venir)<\/span>","a":"viennes","k":"je veux que tu ___ avec moi. (venir)|viennes"},
+  {"q":"C'est dommage que vous ne ___ pas ce soir. <span class=\"mini\">(venir)<\/span>","a":"veniez","k":"c'est dommage que vous ne ___ pas ce soir. (venir)|veniez"},
+  {"q":"Il faut qu'ils ___ nous chercher à la gare. <span class=\"mini\">(venir)<\/span>","a":"viennent","k":"il faut qu'ils ___ nous chercher à la gare. (venir)|viennent"},
+  {"q":"Il vaut mieux que tu ___ le train. <span class=\"mini\">(prendre)<\/span>","a":"prennes","k":"il vaut mieux que tu ___ le train. (prendre)|prennes"},
+  {"q":"Il faut que nous ___ une décision aujourd'hui. <span class=\"mini\">(prendre)<\/span>","a":"prenions","k":"il faut que nous ___ une décision aujourd'hui. (prendre)|prenions"},
+  {"q":"Mais il faut qu'on ___ nos sacs de couchage. <span class=\"mini\">(prendre)<\/span>","a":"prenne","k":"mais il faut qu'on ___ nos sacs de couchage. (prendre)|prenne"},
+  {"q":"C'est dommage que tu ___ partir. <span class=\"mini\">(devoir)<\/span>","a":"doives","k":"c'est dommage que tu ___ partir. (devoir)|doives"},
+  {"q":"Je ne pense pas que nous ___ payer l'entrée. <span class=\"mini\">(devoir)<\/span>","a":"devions","k":"je ne pense pas que nous ___ payer l'entrée. (devoir)|devions"},
+  {"q":"Il faut que tu me ___ la vérité. <span class=\"mini\">(dire)<\/span>","a":"dises","k":"il faut que tu me ___ la vérité. (dire)|dises"},
+  {"q":"J'aimerais que vous me ___ ce que vous en pensez. <span class=\"mini\">(dire)<\/span>","a":"disiez","k":"j'aimerais que vous me ___ ce que vous en pensez. (dire)|disiez"},
+  {"q":"Il faut absolument que vous ___ ce match. <span class=\"mini\">(voir)<\/span>","a":"voyiez","k":"il faut absolument que vous ___ ce match. (voir)|voyiez"},
+  {"q":"Je veux que tu ___ ça de tes propres yeux. <span class=\"mini\">(voir)<\/span>","a":"voies","k":"je veux que tu ___ ça de tes propres yeux. (voir)|voies"},
+  {"q":"Avant d'embarquer, il faut que je ___ mon gilet de sauvetage. <span class=\"mini\">(mettre)<\/span>","a":"mette","k":"avant d'embarquer, il faut que je ___ mon gilet de sauvetage. (mettre)|mette"},
+  {"q":"Je suis triste qu'elle ___ si tôt. <span class=\"mini\">(partir)<\/span>","a":"parte","k":"je suis triste qu'elle ___ si tôt. (partir)|parte"},
+  {"q":"Le chef exige que nous ___ le rapport ce soir. <span class=\"mini\">(finir)<\/span>","a":"finissions","k":"le chef exige que nous ___ le rapport ce soir. (finir)|finissions"},
+  {"q":"Je préfère que tu m'___ devant la gare. <span class=\"mini\">(attendre)<\/span>","a":"attendes","k":"je préfère que tu m'___ devant la gare. (attendre)|attendes"}
+ ]},
+ sj_mood:{"type":"choice","src":"Swiss French School · Échange 43.7","title":"Subjonctif, indicatif ou infinitif ?","instr":"Look at what comes before the gap, and at who does what.",items:[
+  {"q":"Je pense qu'il ___ raison.","o":["a","ait"],"a":"a","n":"Affirmative opinion (penser) → indicatif.","k":"je pense qu'il ___ raison|a"},
+  {"q":"Je ne pense pas qu'il ___ raison.","o":["a","ait"],"a":"ait","n":"Negated opinion → subjonctif.","k":"je ne pense pas qu'il ___ raison|ait"},
+  {"q":"J'espère que tu ___ venir samedi.","o":["pourras","puisses"],"a":"pourras","n":"Espérer → indicatif (often future).","k":"j'espère que tu ___ venir samedi|pourras"},
+  {"q":"Je souhaite que tu ___ venir samedi.","o":["pourras","puisses"],"a":"puisses","n":"Souhaiter = wish → subjonctif.","k":"je souhaite que tu ___ venir samedi|puisses"},
+  {"q":"Il paraît qu'il ___ neiger demain.","o":["va","aille"],"a":"va","n":"Il paraît que (hearsay) → indicatif.","k":"il paraît qu'il ___ neiger demain|va"},
+  {"q":"Il semble qu'il y ___ un problème.","o":["a","ait"],"a":"ait","n":"Il semble que (impersonal, uncertain) → subjonctif.","k":"il semble qu'il y ___ un problème|ait"},
+  {"q":"Il me semble qu'il y ___ un problème.","o":["a","ait"],"a":"a","n":"Il me semble = je pense → indicatif.","k":"il me semble qu'il y ___ un problème|a"},
+  {"q":"Il ne me semble pas qu'il y ___ un problème.","o":["a","ait"],"a":"ait","n":"Negative → subjonctif.","k":"il ne me semble pas qu'il y ___ un problème|ait"},
+  {"q":"Je suis sûr qu'elle ___ la vérité.","o":["dit","dise"],"a":"dit","n":"Certainty → indicatif.","k":"je suis sûr qu'elle ___ la vérité|dit"},
+  {"q":"Je ne suis pas sûr qu'elle ___ la vérité.","o":["dit","dise"],"a":"dise","n":"Uncertainty → subjonctif.","k":"je ne suis pas sûr qu'elle ___ la vérité|dise"},
+  {"q":"Il est probable qu'il ___ en retard.","o":["sera","soit"],"a":"sera","n":"Probable = close to certain → indicatif (classic trap).","k":"il est probable qu'il ___ en retard|sera"},
+  {"q":"Il est possible qu'il ___ en retard.","o":["sera","soit"],"a":"soit","n":"Possible = doubt → subjonctif.","k":"il est possible qu'il ___ en retard|soit"},
+  {"q":"Il est évident qu'il ___ fatigué.","o":["est","soit"],"a":"est","n":"Évident = certain → indicatif.","k":"il est évident qu'il ___ fatigué|est"},
+  {"q":"Je suis content ___ ici.","o":["d'être","que je sois"],"a":"d'être","n":"Same subject → de + infinitif.","k":"je suis content ___ ici|d'être"},
+  {"q":"Je suis content que tu ___ ici.","o":["es","sois"],"a":"sois","n":"Emotion + different subject → subjonctif.","k":"je suis content que tu ___ ici|sois"},
+  {"q":"Je veux ___ à l'heure.","o":["être","que je sois"],"a":"être","n":"Same subject → infinitif (no preposition after vouloir).","k":"je veux ___ à l'heure|être"},
+  {"q":"Il vaut mieux que vous ___ un taxi.","o":["prenez","preniez"],"a":"preniez","n":"Il vaut mieux que → subjonctif.","k":"il vaut mieux que vous ___ un taxi|preniez"},
+  {"q":"Quand il faisait beau, nous ___ au lac.","o":["allions","allons"],"a":"allions","n":"Here allions is the IMPARFAIT (habit in the past): same form as the subjunctive!","k":"quand il faisait beau, nous ___ au lac|allions"},
+  {"q":"Il faut que nous ___ au lac demain.","o":["allons","allions"],"a":"allions","n":"Il faut que → subjonctif (looks like the imparfait).","k":"il faut que nous ___ au lac demain|allions"},
+  {"q":"Je travaille ___ ma famille vive bien.","o":["pour que","parce que"],"a":"pour que","n":"Purpose → pour que + subjonctif (vive).","k":"je travaille ___ ma famille vive bien|pour que"},
+  {"q":"Je reste à la maison parce qu'il ___.","o":["pleut","pleuve"],"a":"pleut","n":"Parce que (fact, cause) → indicatif.","k":"je reste à la maison parce qu'il ___|pleut"},
+  {"q":"Partons avant qu'il ___.","o":["pleut","pleuve"],"a":"pleuve","n":"Avant que → subjonctif.","k":"partons avant qu'il ___|pleuve"},
+  {"q":"Je crois qu'il ___ demain.","o":["viendra","vienne"],"a":"viendra","n":"Affirmative belief → indicatif.","k":"je crois qu'il ___ demain|viendra"},
+  {"q":"Vous ne vous souvenez plus que nous ___ les châteaux de la Loire en 1968 ?","o":["avons visité","ayons visité"],"a":"avons visité","n":"A forgotten fact is still a fact → indicatif.","k":"vous ne vous souvenez plus que nous ___ les châteaux de la loire en 1968|avons visité"},
+  {"q":"Je ne pense pas que cela ___ possible en 1968.","o":["a été","ait été"],"a":"ait été","n":"Negated opinion about the past → past subjunctive.","k":"je ne pense pas que cela ___ possible en 1968|ait été"},
+  {"q":"J'imagine qu'il n'___ pas le temps.","o":["a","ait"],"a":"a","n":"Imaginer que (= I suppose) → indicatif.","k":"j'imagine qu'il n'___ pas le temps|a"},
+  {"q":"Je ne pense pas qu'il ___ si occupé quand il s'agit de jouer au golf !","o":["est","soit"],"a":"soit","n":"Negated opinion → subjonctif.","k":"je ne pense pas qu'il ___ si occupé quand il s'agit de jouer au golf|soit"}
+ ]},
+ sj_rel:{"type":"choice","src":"Swiss French School · Échange 43.7","title":"Fiction ou réalité ?","instr":"Does the thing exist (indicative), or is it wished for, searched for, missing (subjunctive)?",items:[
+  {"q":"Je rêve d'un hôtel qui ___ au bord de la mer.","o":["est","soit"],"a":"soit","n":"A dream hotel (not yet real) → subjonctif.","k":"je rêve d'un hôtel qui ___ au bord de la mer|soit"},
+  {"q":"Je dors dans un hôtel qui ___ au bord de la mer.","o":["est","soit"],"a":"est","n":"A real hotel → indicatif.","k":"je dors dans un hôtel qui ___ au bord de la mer|est"},
+  {"q":"Je ne connais pas de femme qui ___ plus rousse que toi.","o":["est","soit"],"a":"soit","n":"Non-existent → subjonctif.","k":"je ne connais pas de femme qui ___ plus rousse que toi|soit"},
+  {"q":"J'ai épousé une femme qui ___ plus rousse que toi.","o":["est","soit"],"a":"est","n":"Real person → indicatif.","k":"j'ai épousé une femme qui ___ plus rousse que toi|est"},
+  {"q":"Imagine un monde où il n'y ___ que des hommes.","o":["a","ait"],"a":"ait","n":"Imagined world → subjonctif.","k":"imagine un monde où il n'y ___ que des hommes|ait"},
+  {"q":"C'est une entreprise macho où il n'y ___ que des hommes.","o":["a","ait"],"a":"a","n":"Real company → indicatif.","k":"c'est une entreprise macho où il n'y ___ que des hommes|a"},
+  {"q":"J'ai déjà une voiture de course qui ___ rapide.","o":["est","soit"],"a":"est","n":"I own it → indicatif.","k":"j'ai déjà une voiture de course qui ___ rapide|est"},
+  {"q":"Mais je voudrais une voiture qui ___ décapotable.","o":["est","soit"],"a":"soit","n":"Wished-for car (une) → subjonctif.","k":"mais je voudrais une voiture qui ___ décapotable|soit"},
+  {"q":"Il a un travail dont il ___ content.","o":["est","soit"],"a":"est","n":"Real job → indicatif.","k":"il a un travail dont il ___ content|est"},
+  {"q":"Mais il aimerait un poste dont il ___ être fier.","o":["peut","puisse"],"a":"puisse","n":"Wished-for job → subjonctif.","k":"mais il aimerait un poste dont il ___ être fier|puisse"},
+  {"q":"J'aimerais acheter le dernier disque de raï qui ___ tant de succès.","o":["a","ait"],"a":"a","n":"A specific, real record (le) → indicatif. Only the buying is wished.","k":"j'aimerais acheter le dernier disque de raï qui ___ tant de succès|a"},
+  {"q":"Je cherche un appartement qui ___ près du lac.","o":["est","soit"],"a":"soit","n":"Searching (un) → subjonctif.","k":"je cherche un appartement qui ___ près du lac|soit"},
+  {"q":"J'habite dans un appartement qui ___ près du lac.","o":["est","soit"],"a":"est","n":"Real → indicatif.","k":"j'habite dans un appartement qui ___ près du lac|est"},
+  {"q":"Il n'y a personne ici qui ___ parler allemand.","o":["sait","sache"],"a":"sache","n":"Negative antecedent → subjonctif.","k":"il n'y a personne ici qui ___ parler allemand|sache"}
+ ]},
+ sj_tense:{"type":"choice","title":"Présent ou passé ?","instr":"Is the action done already? Then the past subjunctive.",items:[
+  {"q":"Je suis content que tu ___ demain.","o":["viennes","sois venu"],"a":"viennes","n":"Future/now → present subjunctive.","k":"je suis content que tu ___ demain|viennes"},
+  {"q":"Je suis content que tu ___ hier.","o":["viennes","sois venu"],"a":"sois venu","n":"Already happened → past subjunctive.","k":"je suis content que tu ___ hier|sois venu"},
+  {"q":"C'est dommage que tu ___ le train ce matin.","o":["rates","aies raté"],"a":"aies raté","n":"This morning, finished → past subjunctive.","k":"c'est dommage que tu ___ le train ce matin|aies raté"},
+  {"q":"Il n'y a personne qui ___ hier soir.","o":["téléphone","ait téléphoné"],"a":"ait téléphoné","n":"Personne n'a téléphoné → past subjunctive.","k":"il n'y a personne qui ___ hier soir|ait téléphoné"},
+  {"q":"Il n'y a rien qui lui ___ dans ce magasin.","o":["plaise","ait plu"],"a":"plaise","n":"Rien ne lui plaît (present) → present subjunctive.","k":"il n'y a rien qui lui ___ dans ce magasin|plaise"},
+  {"q":"Je ne pense pas qu'elle ___ déjà partie.","o":["soit","ait"],"a":"soit","n":"partir takes être → soit partie.","k":"je ne pense pas qu'elle ___ déjà partie|soit"},
+  {"q":"Je doute qu'ils ___ fini le travail.","o":["aient","soient"],"a":"aient","n":"finir takes avoir → aient fini.","k":"je doute qu'ils ___ fini le travail|aient"},
+  {"q":"Je suis ravi que vous ___ venir ce soir.","o":["puissiez","ayez pu"],"a":"puissiez","n":"Tonight (future) → present.","k":"je suis ravi que vous ___ venir ce soir|puissiez"}
+ ]},
+ sj_trans:{"type":"fill","src":"Swiss French School · Échange 43.7","title":"Transformer la phrase","instr":"Rewrite the whole sentence from the cue.",items:[
+  {"q":"<b>Quand on me fait des compliments, j'adore ça.<\/b> <span class=\"mini\">→ J'adore que…<\/span>","a":["J'adore qu'on me fasse des compliments."],"k":"transforme: quand on me fait des compliments, j'adore ça. → j'adore que…|J'adore qu'on me fasse des compliments.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Quand on ne regarde pas Isabelle, ça l'exaspère.<\/b> <span class=\"mini\">→ Ça exaspère…<\/span>","a":["Ça exaspère Isabelle qu'on ne la regarde pas.","Cela exaspère Isabelle qu'on ne la regarde pas."],"k":"transforme: quand on ne regarde pas isabelle, ça l'exaspère. → ça exaspère…|Ça exaspère Isabelle qu'on ne la regarde pas.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Quand Isabelle fait des caprices, cela m'amuse.<\/b> <span class=\"mini\">→ Cela m'amuse…<\/span>","a":["Cela m'amuse qu'Isabelle fasse des caprices."],"k":"transforme: quand isabelle fait des caprices, cela m'amuse. → cela m'amuse…|Cela m'amuse qu'Isabelle fasse des caprices.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Tu dois partir, c'est dommage.<\/b> <span class=\"mini\">→ C'est dommage…<\/span>","a":["C'est dommage que tu doives partir."],"k":"transforme: tu dois partir, c'est dommage. → c'est dommage…|C'est dommage que tu doives partir.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Les vacances se finissent, les enfants sont tristes.<\/b> <span class=\"mini\">→ Les enfants…<\/span>","a":["Les enfants sont tristes que les vacances se finissent."],"k":"transforme: les vacances se finissent, les enfants sont tristes. → les enfants…|Les enfants sont tristes que les vacances se finissent.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Le père retourne travailler, il est ravi.<\/b> <span class=\"mini\">→ same subject!<\/span>","a":["Le père est ravi de retourner travailler."],"k":"transforme: le père retourne travailler, il est ravi. → same subject|Le père est ravi de retourner travailler.","h":"same subject → infinitive; different subjects → que + subjunctive","n":"Same subject → de + infinitif."},
+  {"q":"<b>Cédric sait faire du canoë, il est fier.<\/b> <span class=\"mini\">→ same subject!<\/span>","a":["Cédric est fier de savoir faire du canoë."],"k":"transforme: cédric sait faire du canoë, il est fier. → same subject|Cédric est fier de savoir faire du canoë.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Il pleut, cela m'ennuie.<\/b> <span class=\"mini\">→ Cela m'ennuie…<\/span>","a":["Cela m'ennuie qu'il pleuve."],"k":"transforme: il pleut, cela m'ennuie. → cela m'ennuie…|Cela m'ennuie qu'il pleuve.","h":"same subject → infinitive; different subjects → que + subjunctive","n":"pleuvoir → qu'il pleuve."},
+  {"q":"<b>Je pars demain, je suis triste.<\/b> <span class=\"mini\">→ Je suis triste…<\/span>","a":["Je suis triste de partir demain."],"k":"transforme: je pars demain, je suis triste. → je suis triste…|Je suis triste de partir demain.","h":"same subject → infinitive; different subjects → que + subjunctive","n":"Same subject → de + infinitif."},
+  {"q":"<b>Elle part demain, je suis triste.<\/b> <span class=\"mini\">→ Je suis triste…<\/span>","a":["Je suis triste qu'elle parte demain."],"k":"transforme: elle part demain, je suis triste. → je suis triste…|Je suis triste qu'elle parte demain.","h":"same subject → infinitive; different subjects → que + subjunctive","n":"Different subjects → que + subjonctif."},
+  {"q":"<b>Nous sommes en retard, c'est normal.<\/b> <span class=\"mini\">→ C'est normal…<\/span>","a":["C'est normal que nous soyons en retard."],"k":"transforme: nous sommes en retard, c'est normal. → c'est normal…|C'est normal que nous soyons en retard.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Rien ne lui plaît.<\/b> <span class=\"mini\">→ Il n'y a rien…<\/span>","a":["Il n'y a rien qui lui plaise."],"k":"transforme: rien ne lui plaît. → il n'y a rien…|Il n'y a rien qui lui plaise.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Personne ne comprend.<\/b> <span class=\"mini\">→ Il n'y a personne…<\/span>","a":["Il n'y a personne qui comprenne."],"k":"transforme: personne ne comprend. → il n'y a personne…|Il n'y a personne qui comprenne.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Aucun hiver n'a été si froid.<\/b> <span class=\"mini\">→ Il n'y a aucun…<\/span>","a":["Il n'y a aucun hiver qui ait été si froid."],"k":"transforme: aucun hiver n'a été si froid. → il n'y a aucun…|Il n'y a aucun hiver qui ait été si froid.","h":"same subject → infinitive; different subjects → que + subjunctive","n":"Passé composé → past subjunctive."},
+  {"q":"<b>Personne n'a contesté les élections.<\/b> <span class=\"mini\">→ Il n'y a personne…<\/span>","a":["Il n'y a personne qui ait contesté les élections."],"k":"transforme: personne n'a contesté les élections. → il n'y a personne…|Il n'y a personne qui ait contesté les élections.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Le patron souhaite qu'on prépare les tables l'après-midi.<\/b> <span class=\"mini\">→ passive<\/span>","a":["Le patron souhaite que les tables soient préparées l'après-midi."],"k":"transforme: le patron souhaite qu'on prépare les tables l'après-midi. → passive|Le patron souhaite que les tables soient préparées l'après-midi.","h":"same subject → infinitive; different subjects → que + subjunctive","n":"Passive subjunctive: soient + participle (agreement -ées)."},
+  {"q":"<b>Il exige qu'on accueille les clients cordialement.<\/b> <span class=\"mini\">→ passive<\/span>","a":["Il exige que les clients soient accueillis cordialement."],"k":"transforme: il exige qu'on accueille les clients cordialement. → passive|Il exige que les clients soient accueillis cordialement.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Le chef exige qu'on finisse le rapport ce soir.<\/b> <span class=\"mini\">→ passive<\/span>","a":["Le chef exige que le rapport soit fini ce soir.","Le chef exige que le rapport soit terminé ce soir."],"k":"transforme: le chef exige qu'on finisse le rapport ce soir. → passive|Le chef exige que le rapport soit fini ce soir.","h":"same subject → infinitive; different subjects → que + subjunctive"},
+  {"q":"<b>Il n'accepte pas qu'on le critique.<\/b> <span class=\"mini\">→ passive<\/span>","a":["Il n'accepte pas d'être critiqué."],"k":"transforme: il n'accepte pas qu'on le critique. → passive|Il n'accepte pas d'être critiqué.","h":"same subject → infinitive; different subjects → que + subjunctive","n":"le = the subject → passive infinitive."},
+  {"q":"<b>Elle préfère qu'on l'invite.<\/b> <span class=\"mini\">→ passive<\/span>","a":["Elle préfère être invitée."],"k":"transforme: elle préfère qu'on l'invite. → passive|Elle préfère être invitée.","h":"same subject → infinitive; different subjects → que + subjunctive","n":"Passive infinitive, with agreement (invitée)."}
+ ]},
+ sj_oral:{"type":"speak","pl":"en","title":"Situations","instr":"Say the full sentence out loud, then compare with the model.",items:[
+  {"p":"Ask a colleague to send the report today. Start with « Il faut que… ».","m":"Il faut que tu envoies le rapport aujourd'hui.","t":"Au travail","k":"🗣 ask a colleague to send the report today. start with « il faut que… »|Il faut que tu envoies le rapport aujourd'hui."},
+  {"p":"Report that the boss demands that we're on time.","m":"Le chef exige que nous soyons à l'heure.","t":"Au travail","k":"🗣 report that the boss demands that we're on time|Le chef exige que nous soyons à l'heure."},
+  {"p":"Politely ask whether you may open the window.","m":"Vous permettez que j'ouvre la fenêtre ?","t":"Au travail","k":"🗣 politely ask whether you may open the window|Vous permettez que j'ouvre la fenêtre ?"},
+  {"p":"Advise a colleague to take a day off.","m":"Il vaut mieux que tu prennes un jour de congé.","t":"Au travail","k":"🗣 advise a colleague to take a day off|Il vaut mieux que tu prennes un jour de congé."},
+  {"p":"Express doubt that the project will be ready on time.","m":"Je ne pense pas que le projet soit prêt à temps.","t":"Au travail","k":"🗣 express doubt that the project will be ready on time|Je ne pense pas que le projet soit prêt à temps."},
+  {"p":"Pass on a rumour: apparently the meeting is cancelled.","m":"Il paraît que la réunion est annulée.","t":"Au travail","k":"🗣 pass on a rumour: apparently the meeting is cancelled|Il paraît que la réunion est annulée."},
+  {"p":"Say the boss doesn't accept being criticised.","m":"Le chef n'accepte pas d'être critiqué.","t":"Au travail","k":"🗣 say the boss doesn't accept being criticised|Le chef n'accepte pas d'être critiqué."},
+  {"p":"Tell your teenager you want them to do their homework before going out.","m":"Je veux que tu fasses tes devoirs avant de sortir.","t":"À la maison","k":"🗣 tell your teenager you want them to do their homework before going out|Je veux que tu fasses tes devoirs avant de sortir."},
+  {"p":"Say you need to go to the bank tomorrow (il faut que…).","m":"Il faut que j'aille à la banque demain.","t":"À la maison","k":"🗣 say you need to go to the bank tomorrow (il faut que…)|Il faut que j'aille à la banque demain."},
+  {"p":"Tell your family you're happy they're coming for Christmas.","m":"Je suis content que vous veniez pour Noël.","t":"À la maison","k":"🗣 tell your family you're happy they're coming for christmas|Je suis content que vous veniez pour Noël."},
+  {"p":"Now YOU are happy to go on holiday (same subject).","m":"Je suis content de partir en vacances.","t":"À la maison","k":"🗣 now you are happy to go on holiday (same subject)|Je suis content de partir en vacances."},
+  {"p":"It's time for the kids to go to bed.","m":"Il est temps que les enfants aillent se coucher.","t":"À la maison","k":"🗣 it's time for the kids to go to bed|Il est temps que les enfants aillent se coucher."},
+  {"p":"Before the canoe trip: everyone must wear a life jacket.","m":"Il faut que tout le monde porte un gilet de sauvetage.","t":"En Dordogne","k":"🗣 before the canoe trip: everyone must wear a life jacket|Il faut que tout le monde porte un gilet de sauvetage."},
+  {"p":"You're looking for a campsite by the river (an ideal one, not found yet).","m":"Je cherche un camping qui soit au bord de la rivière.","t":"En Dordogne","k":"🗣 you're looking for a campsite by the river (an ideal one, not found yet)|Je cherche un camping qui soit au bord de la rivière."},
+  {"p":"Nobody in the group knows how to swim.","m":"Il n'y a personne qui sache nager.","t":"En Dordogne","k":"🗣 nobody in the group knows how to swim|Il n'y a personne qui sache nager."},
+  {"p":"The instructor wants you (plural) to keep your balance.","m":"Le moniteur veut que vous gardiez l'équilibre.","t":"En Dordogne","k":"🗣 the instructor wants you (plural) to keep your balance|Le moniteur veut que vous gardiez l'équilibre."},
+  {"p":"You're afraid the canoe will overturn in the rapids.","m":"J'ai peur que le canoë se renverse dans les rapides.","t":"En Dordogne","k":"🗣 you're afraid the canoe will overturn in the rapids|J'ai peur que le canoë se renverse dans les rapides."},
+  {"p":"It's a pity we can't go horseback riding yet.","m":"C'est dommage que nous ne sachions pas encore monter à cheval.","t":"En Dordogne","k":"🗣 it's a pity we can't go horseback riding yet|C'est dommage que nous ne sachions pas encore monter à cheval."},
+  {"p":"Your friend leaves tomorrow: regret.","m":"C'est dommage que tu partes demain.","t":"Réagir","k":"🗣 your friend leaves tomorrow: regret|C'est dommage que tu partes demain."},
+  {"p":"Your friend got a promotion: joy (it already happened).","m":"Je suis ravi que tu aies eu une promotion !","t":"Réagir","k":"🗣 your friend got a promotion: joy (it already happened)|Je suis ravi que tu aies eu une promotion !"},
+  {"p":"Your neighbour makes noise at night: exasperation.","m":"Ça m'exaspère que le voisin fasse du bruit la nuit.","t":"Réagir","k":"🗣 your neighbour makes noise at night: exasperation|Ça m'exaspère que le voisin fasse du bruit la nuit."},
+  {"p":"Wish a friend luck before an exam, with just the subjunctive.","m":"Que tu réussisses !","t":"Réagir","k":"🗣 wish a friend luck before an exam, with just the subjunctive|Que tu réussisses !"},
+  {"p":"You're surprised a colleague is always in a bad mood (poil idiom).","m":"Ça m'étonne qu'il soit toujours de mauvais poil.","t":"Réagir","k":"🗣 you're surprised a colleague is always in a bad mood (poil idiom)|Ça m'étonne qu'il soit toujours de mauvais poil."},
+  {"p":"Contrast: you believe he'll come, but she doesn't believe he'll come.","m":"Je crois qu'il viendra, mais elle ne croit pas qu'il vienne.","t":"Réagir","k":"🗣 contrast: you believe he'll come, but she doesn't believe he'll come|Je crois qu'il viendra, mais elle ne croit pas qu'il vienne."}
+ ]},
+ sj_dord:{"type":"choice","src":"Swiss French School · Échange 43.7","title":"En Dordogne",items:[
+  {"q":"life jacket → ___","o":["le gilet de sauvetage","le gilet de sauvage"],"a":"le gilet de sauvetage","n":"sauvetage = rescue; sauvage = wild.","k":"life jacket → ___|le gilet de sauvetage"},
+  {"q":"balance → ___","o":["l'équilibre","la forme"],"a":"l'équilibre","n":"la forme = shape / fitness (être en forme).","k":"balance → ___|l'équilibre"},
+  {"q":"drop (in height) → ___","o":["la dénivellation","la déviation"],"a":"la dénivellation","n":"la déviation = road detour.","k":"drop (in height) → ___|la dénivellation"},
+  {"q":"rapids → ___","o":["le rapide","le courant"],"a":"le rapide","n":"usually plural: les rapides. le courant = the current.","k":"rapids → ___|le rapide"},
+  {"q":"to overturn → ___","o":["se renverser","embarquer"],"a":"se renverser","n":"embarquer = to get on board.","k":"to overturn → ___|se renverser"}
+ ]},
+ sj_poil:{"type":"choice","src":"Swiss French School · Échange 43.7","title":"Au poil, à poil, de mauvais poil",items:[
+  {"q":"Il fait −10° et il se baigne ___ ! Il est fou.","o":["à poil","au poil","de tout poil"],"a":"à poil","n":"à poil = naked.","k":"il fait −10° et il se baigne ___! il est fou|à poil"},
+  {"q":"Ton nouveau vélo ? Il est vraiment ___ !","o":["au poil","à poil","de mauvais poil"],"a":"au poil","n":"au poil = super. One letter from « à poil »!","k":"ton nouveau vélo? il est vraiment ___|au poil"},
+  {"q":"Ce festival attire des gens ___.","o":["de tout poil","au poil","à poil"],"a":"de tout poil","n":"of all sorts.","k":"ce festival attire des gens ___|de tout poil"},
+  {"q":"Ne lui parle pas ce matin, il est ___.","o":["de mauvais poil","au poil","de tout poil"],"a":"de mauvais poil","n":"in a bad mood.","k":"ne lui parle pas ce matin, il est ___|de mauvais poil"},
+  {"q":"Il ne fait jamais rien : il a ___.","o":["un poil dans la main","un poil au cœur","du poil de la bête"],"a":"un poil dans la main","n":"to be lazy.","k":"il ne fait jamais rien: il a ___|un poil dans la main"},
+  {"q":"Le canoë ne s'est pas renversé, mais ___ !","o":["à un poil près","au poil","à poil"],"a":"à un poil près","n":"very nearly, by a hair.","k":"le canoë ne s'est pas renversé, mais ___|à un poil près"}
+ ]},
+ sj_v0:{"type":"flash","title":"En Dordogne","instr":"Turn the card, be honest.",cards:[
+  {"f":"le gilet de sauvetage","b":"life jacket","x":"⚠ not « sauvage » (= wild)","k":"traduis en français: life jacket|le gilet de sauvetage"},
+  {"f":"l'équilibre (m.)","b":"balance","x":"garder / perdre l'équilibre","k":"traduis en français: balance|l'équilibre"},
+  {"f":"la dénivellation","b":"drop, difference in height","x":"⚠ not « la déviation » (= detour)","k":"traduis en français: drop, difference in height|la dénivellation"},
+  {"f":"les rapides (m.)","b":"rapids","x":"","k":"traduis en français: rapids|les rapides"},
+  {"f":"le courant","b":"the current","x":"","k":"traduis en français: the current|le courant"},
+  {"f":"se renverser","b":"to overturn, capsize","x":"le canoë s'est renversé","k":"traduis en français: to overturn, capsize|se renverser"},
+  {"f":"embarquer","b":"to get on board","x":"","k":"traduis en français: to get on board|embarquer"},
+  {"f":"l'hydrospeed (m.)","b":"riverboarding","x":"","k":"traduis en français: riverboarding|l'hydrospeed"},
+  {"f":"peureux / peureuse","b":"fearful, timid","x":"","k":"traduis en français: fearful, timid|peureux / peureuse"},
+  {"f":"faire le zozo","b":"to clown around","x":"informal","k":"traduis en français: to clown around|faire le zozo"},
+  {"f":"Jamais de la vie !","b":"No way!","x":"","k":"traduis en français: no way|Jamais de la vie !"}
+ ]},
+ sj_v1:{"type":"flash","title":"Au poil !","instr":"Turn the card, be honest.",cards:[
+  {"f":"à poil","b":"naked","x":"informal","k":"traduis en français: naked|à poil"},
+  {"f":"au poil","b":"super, perfect","x":"C'est au poil !","k":"traduis en français: super, perfect|au poil"},
+  {"f":"de tout poil","b":"of all sorts","x":"des gens de tout poil","k":"traduis en français: of all sorts|de tout poil"},
+  {"f":"être de mauvais poil","b":"to be in a bad mood","x":"","k":"traduis en français: to be in a bad mood|être de mauvais poil"},
+  {"f":"avoir un poil dans la main","b":"to be lazy","x":"","k":"traduis en français: to be lazy|avoir un poil dans la main"},
+  {"f":"à un poil près","b":"by a hair, very nearly","x":"bonus","k":"traduis en français: by a hair, very nearly|à un poil près"},
+  {"f":"reprendre du poil de la bête","b":"to get back on one's feet","x":"bonus","k":"traduis en français: to get back on one's feet|reprendre du poil de la bête"}
+ ]},
+ sj_v2:{"type":"flash","title":"Le vocabulaire des exercices","instr":"Turn the card, be honest.",cards:[
+  {"f":"la leçon d'équitation","b":"riding lesson","x":"","k":"traduis en français: riding lesson|la leçon d'équitation"},
+  {"f":"l'écurie (f.)","b":"stable","x":"","k":"traduis en français: stable|l'écurie"},
+  {"f":"la crinière","b":"mane","x":"","k":"traduis en français: mane|la crinière"},
+  {"f":"brosser le poil","b":"to brush the coat","x":"","k":"traduis en français: to brush the coat|brosser le poil"},
+  {"f":"peigner","b":"to comb","x":"","k":"traduis en français: to comb|peigner"},
+  {"f":"la selle","b":"saddle","x":"","k":"traduis en français: saddle|la selle"},
+  {"f":"galoper","b":"to gallop","x":"","k":"traduis en français: to gallop|galoper"},
+  {"f":"la roulotte","b":"horse-drawn caravan","x":"","k":"traduis en français: horse-drawn caravan|la roulotte"},
+  {"f":"le sac de couchage","b":"sleeping bag","x":"","k":"traduis en français: sleeping bag|le sac de couchage"},
+  {"f":"faire faillite","b":"to go bankrupt","x":"","k":"traduis en français: to go bankrupt|faire faillite"},
+  {"f":"fané(e)","b":"wilted","x":"","k":"traduis en français: wilted|fané(e)"},
+  {"f":"décapotable","b":"convertible","x":"","k":"traduis en français: convertible|décapotable"},
+  {"f":"faire des caprices","b":"to throw tantrums","x":"","k":"traduis en français: to throw tantrums|faire des caprices"},
+  {"f":"se rouler par terre","b":"to roll on the floor","x":"","k":"traduis en français: to roll on the floor|se rouler par terre"},
+  {"f":"exaspérer","b":"to exasperate","x":"","k":"traduis en français: to exasperate|exaspérer"},
+  {"f":"se réjouir (que)","b":"to be delighted (that)","x":"","k":"traduis en français: to be delighted (that)|se réjouir (que)"},
+  {"f":"gêné(e)","b":"embarrassed","x":"","k":"traduis en français: embarrassed|gêné(e)"},
+  {"f":"faire la vaisselle","b":"to do the dishes","x":"","k":"traduis en français: to do the dishes|faire la vaisselle"},
+  {"f":"l'entretien (m.)","b":"interview, meeting","x":"","k":"traduis en français: interview, meeting|l'entretien"},
+  {"f":"l'accusé(e)","b":"the defendant","x":"","k":"traduis en français: the defendant|l'accusé(e)"},
+  {"f":"se joindre à","b":"to join","x":"","k":"traduis en français: to join|se joindre à"},
+  {"f":"quand il s'agit de…","b":"when it comes to…","x":"","k":"traduis en français: when it comes to…|quand il s'agit de…"},
+  {"f":"il paraît que…","b":"apparently…","x":"+ indicatif","k":"traduis en français: apparently…|il paraît que…"},
+  {"f":"Quand on veut, on peut.","b":"Where there's a will, there's a way.","x":"","k":"traduis en français: where there's a will, there's a way|Quand on veut, on peut."}
+ ]},
+ pj_0e_c:{"type":"choice","src":"B1 → B2","title":"Les cinq familles · choisir",items:[
+  {"q":"Which of these triggers the subjunctive?","k":"subjunctive/triggers/ex/0","o":["J'espère que…","Il est important que…","Je sais que…","Il est certain que…"],"a":"Il est important que…","n":"Impersonal necessity/judgment → subjunctive."},
+  {"q":"Which triggers indicative (NOT subjunctive)?","k":"subjunctive/triggers/ex/1","o":["Bien que…","Pour que…","J'espère que…","Avant que…"],"a":"J'espère que…","n":"Espérer is the classic trap."},
+  {"q":"« Je pense qu'il ___ raison. »  Indicative or subjunctive form?","k":"subjunctive/triggers/ex/5","o":["a (indicative)","ait (subjunctive)"],"a":"a (indicative)","n":"Affirmative « je pense que » → indicative."},
+  {"q":"« Je ne pense pas qu'il ___ raison. »","k":"subjunctive/triggers/ex/6","o":["a (indicative)","ait (subjunctive)"],"a":"ait (subjunctive)","n":"Negative penser que → subjunctive."},
+  {"q":"« Il est dommage qu'elle ___ partir. »","k":"subjunctive/triggers/ex/10","o":["doit","doive","devra","devait"],"a":"doive","n":"Il est dommage que → subjunctive. devoir → doive (boot verb)."},
+  {"q":"Pick the form: « J'espère que le projet ___ bientôt. »","k":"subjunctive/triggers/ex/12","o":["finisse (subj)","finira (futur indic)"],"a":"finira (futur indic)","n":"Espérer que → indicative; future is natural here."},
+  {"q":"Which sentence is CORRECT?","k":"subjunctive/triggers/ex/14","o":["Il est certain qu'il vienne.","Il est certain qu'il vient.","Il est certain qu'il viendrait.","Il est certain qu'il vînt."],"a":"Il est certain qu'il vient.","n":"Certitude → indicative."}
+ ]},
+ pj_0e_f:{"type":"fill","src":"B1 → B2","title":"Les cinq familles · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Il faut que tu ___ (venir) au comité demain matin.","k":"subjunctive/triggers/ex/2","a":"viennes","h":"venir → boot verb. ils viennent → vienne, viennes, vienne, venions, veniez, viennent"},
+  {"q":"Je suis content que vous ___ (être) là.","k":"subjunctive/triggers/ex/3","a":"soyez","h":"être is irregular. Sois, sois, soit, soyons, soyez, soient"},
+  {"q":"Mon directeur veut que je ___ (faire) une présentation.","k":"subjunctive/triggers/ex/4","a":"fasse","h":"faire is irregular. fasse, fasses, fasse, fassions, fassiez, fassent"},
+  {"q":"Bien qu'il ___ (avoir) beaucoup d'expérience, il a fait une erreur.","k":"subjunctive/triggers/ex/7","a":"ait"},
+  {"q":"Pour que la fusion ___ (réussir), il faut une équipe unie.","k":"subjunctive/triggers/ex/8","a":"réussisse","h":"Regular -ir verb: stem from ils réussissent"},
+  {"q":"Je doute qu'elle ___ (pouvoir) finir à temps.","k":"subjunctive/triggers/ex/9","a":"puisse","h":"pouvoir → irregular. puisse, puisses, puisse, puissions, puissiez, puissent"},
+  {"q":"Avant que tu ___ (signer) le contrat, lisons-le ensemble.","k":"subjunctive/triggers/ex/11","a":"signes"},
+  {"q":"Il est nécessaire que nous ___ (analyser) les marges avant l'offre.","k":"subjunctive/triggers/ex/13","a":"analysions"}
+ ]},
+ pj_1e_c:{"type":"choice","src":"B1 → B2","title":"Les réguliers en phrase · choisir",items:[
+  {"q":"What's the « qu'ils » form of « venir »?","k":"subjunctive/regular/ex/11","o":["viennent","venient","viennient","viennaient"],"a":"viennent"}
+ ]},
+ pj_1e_f:{"type":"fill","src":"B1 → B2","title":"Les réguliers en phrase · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Il faut que je ___ (parler) à mon chef. (parler)","k":"subjunctive/regular/ex/0","a":"parle"},
+  {"q":"Il faut que nous ___ (parler) à mon chef.","k":"subjunctive/regular/ex/1","a":"parlions"},
+  {"q":"Il faut que tu ___ (finir) ce dossier. (finir)","k":"subjunctive/regular/ex/2","a":"finisses"},
+  {"q":"Il faut qu'elles ___ (finir) ce dossier.","k":"subjunctive/regular/ex/3","a":"finissent"},
+  {"q":"Bien que vous ___ (vendre) bien, les marges baissent. (vendre)","k":"subjunctive/regular/ex/4","a":"vendiez"},
+  {"q":"Je veux que tu ___ (boire) plus d'eau au bureau. (boire)","k":"subjunctive/regular/ex/5","a":"boives","h":"Boot verb. ils boivent → boive, boives"},
+  {"q":"Il est important que nous ___ (boire) plus d'eau. (boire)","k":"subjunctive/regular/ex/6","a":"buvions","h":"nous/vous use the NOUS-form stem: buvons → buvions"},
+  {"q":"Il faut que je ___ (prendre) une décision rapidement.","k":"subjunctive/regular/ex/7","a":"prenne"},
+  {"q":"Il faut que nous ___ (prendre) une décision.","k":"subjunctive/regular/ex/8","a":"prenions","h":"Boot: nous prenons → prenions"},
+  {"q":"Bien qu'il ___ (devoir) partir tôt, il finit la réunion.","k":"subjunctive/regular/ex/9","a":"doive"},
+  {"q":"Il est nécessaire que vous ___ (recevoir) ce mail.","k":"subjunctive/regular/ex/10","a":"receviez","h":"Boot: nous recevons → receviez"},
+  {"q":"Il faut que tu ___ (envoyer) le rapport au client. (envoyer)","k":"subjunctive/regular/ex/12","a":"envoies"},
+  {"q":"Il faut que je ___ (choisir) une stratégie. (choisir, -ir like finir)","k":"subjunctive/regular/ex/13","a":"choisisse"},
+  {"q":"Je veux que nous ___ (réfléchir) à cette option.","k":"subjunctive/regular/ex/14","a":"réfléchissions"}
+ ]},
+ pj_2e_f:{"type":"fill","src":"B1 → B2","title":"Les neuf irréguliers","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Il faut que tu ___ (être) à l'heure.","k":"subjunctive/irregular/ex/0","a":"sois"},
+  {"q":"Il faut que vous ___ (être) à l'heure.","k":"subjunctive/irregular/ex/1","a":"soyez"},
+  {"q":"Je suis content qu'il ___ (avoir) le poste.","k":"subjunctive/irregular/ex/2","a":"ait"},
+  {"q":"Bien que nous ___ (avoir) du retard, tout va bien.","k":"subjunctive/irregular/ex/3","a":"ayons"},
+  {"q":"Il est essentiel que vous ___ (aller) à cette conférence.","k":"subjunctive/irregular/ex/4","a":"alliez"},
+  {"q":"Mon directeur veut que je ___ (faire) la synthèse.","k":"subjunctive/irregular/ex/5","a":"fasse"},
+  {"q":"Bien que nous ___ (faire) de notre mieux, le client refuse.","k":"subjunctive/irregular/ex/6","a":"fassions"},
+  {"q":"Je doute qu'elle ___ (pouvoir) livrer à temps.","k":"subjunctive/irregular/ex/7","a":"puisse"},
+  {"q":"Il faut que nous ___ (pouvoir) compter sur lui.","k":"subjunctive/irregular/ex/8","a":"puissions"},
+  {"q":"Il est important que tu ___ (savoir) la vérité.","k":"subjunctive/irregular/ex/9","a":"saches"},
+  {"q":"Je veux que tu ___ (savoir) que je te soutiens.","k":"subjunctive/irregular/ex/10","a":"saches"},
+  {"q":"Bien qu'il ___ (vouloir) partir, il reste.","k":"subjunctive/irregular/ex/11","a":"veuille"},
+  {"q":"Il est rare que les actionnaires ___ (vouloir) attendre.","k":"subjunctive/irregular/ex/12","a":"veuillent"},
+  {"q":"Il faut qu'il ___ (falloir) du temps pour réussir.","k":"subjunctive/irregular/ex/13","a":"faille","h":"Falloir is impersonal — only « qu'il faille »"},
+  {"q":"Pourvu que ça ___ (valoir) la peine !","k":"subjunctive/irregular/ex/14","a":"vaille"}
+ ]},
+ pj_3e_c:{"type":"choice","src":"B1 → B2","title":"Subjonctif ou indicatif ? · choisir",items:[
+  {"q":"« Je pense qu'il ___ raison. » (affirmative)","k":"subjunctive/vs-indicative/ex/0","o":["a (indic)","ait (subj)"],"a":"a (indic)"},
+  {"q":"« Je ne pense pas qu'il ___ raison. »","k":"subjunctive/vs-indicative/ex/1","o":["a (indic)","ait (subj)"],"a":"ait (subj)"},
+  {"q":"« J'espère qu'il ___ demain. »","k":"subjunctive/vs-indicative/ex/2","o":["vienne (subj)","viendra (futur indic)"],"a":"viendra (futur indic)","n":"Espérer → ALWAYS indicatif."},
+  {"q":"« Il est certain qu'il ___ . »","k":"subjunctive/vs-indicative/ex/3","o":["vient","vienne"],"a":"vient"},
+  {"q":"« Il est possible qu'il ___ . »","k":"subjunctive/vs-indicative/ex/4","o":["vient","vienne"],"a":"vienne"},
+  {"q":"« Quand tu ___ , appelle-moi. »","k":"subjunctive/vs-indicative/ex/5","o":["arrives (subj)","arriveras (futur indic)"],"a":"arriveras (futur indic)","n":"quand + time → indicative; future tense is natural."},
+  {"q":"« Pour que tu ___ à l'heure, prends un taxi. »","k":"subjunctive/vs-indicative/ex/6","o":["arrives (subj)","arriveras (futur indic)"],"a":"arrives (subj)","n":"pour que → subjunctive."},
+  {"q":"Identify the trap — which is CORRECT?","k":"subjunctive/vs-indicative/ex/11","o":["J'espère qu'il vienne.","J'espère qu'il viendra.","J'espère qu'il vînt.","J'espère qu'il vînt-il."],"a":"J'espère qu'il viendra."},
+  {"q":"Pick the CORRECT one:","k":"subjunctive/vs-indicative/ex/14","o":["Bien qu'il soit malade, il vient.","Bien qu'il est malade, il vient."],"a":"Bien qu'il soit malade, il vient."}
+ ]},
+ pj_3e_f:{"type":"fill","src":"B1 → B2","title":"Subjonctif ou indicatif ? · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Il est peu probable qu'il ___ (réussir) sans aide.","k":"subjunctive/vs-indicative/ex/7","a":"réussisse","h":"« peu probable » → subjunctive"},
+  {"q":"Il est probable qu'il ___ (réussir) sans aide.","k":"subjunctive/vs-indicative/ex/8","a":"réussira","h":"« probable » → indicative (futur)"},
+  {"q":"Je crois qu'elle ___ (avoir) raison.","k":"subjunctive/vs-indicative/ex/9","a":"a"},
+  {"q":"Je ne crois pas qu'elle ___ (avoir) raison.","k":"subjunctive/vs-indicative/ex/10","a":"ait"},
+  {"q":"Avant qu'il ___ (partir), donne-lui le dossier.","k":"subjunctive/vs-indicative/ex/12","a":"parte"},
+  {"q":"Après qu'il ___ (signer), nous avons applaudi.","k":"subjunctive/vs-indicative/ex/13","a":"a signé","h":"Après que → indicative; passé composé is natural"}
+ ]},
+ pj_0q_c:{"type":"choice","src":"B1 → B2 · Quiz","title":"Les cinq familles, de mémoire · choisir",items:[
+  {"q":"Which expression requires subjunctive?","k":"subjunctive/triggers/quiz/0","o":["Je sais que…","Il faut que…","J'espère que…","Il est certain que…"],"a":"Il faut que…"},
+  {"q":"« Je crois qu'il ___ raison. » (affirmative)","k":"subjunctive/triggers/quiz/3","o":["a","ait"],"a":"a"},
+  {"q":"Identify the trap — which TAKES indicative?","k":"subjunctive/triggers/quiz/6","o":["pour que","avant que","espérer que","à moins que"],"a":"espérer que"}
+ ]},
+ pj_0q_f:{"type":"fill","src":"B1 → B2 · Quiz","title":"Les cinq familles, de mémoire · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Il est indispensable que l'acheteur ___ (comprendre) la valeur du portefeuille.","k":"subjunctive/triggers/quiz/1","a":"comprenne"},
+  {"q":"Je suis ravi que nous ___ (trouver) un accord.","k":"subjunctive/triggers/quiz/2","a":"trouvions"},
+  {"q":"Bien qu'il ___ (être) fatigué, il continue à travailler.","k":"subjunctive/triggers/quiz/4","a":"soit"},
+  {"q":"Mon chef veut que je ___ (faire) un rapport détaillé.","k":"subjunctive/triggers/quiz/5","a":"fasse"}
+ ]},
+ pj_1q_f:{"type":"fill","src":"B1 → B2 · Quiz","title":"Les réguliers en phrase, de mémoire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Il faut que tu ___ (finir) le rapport ce soir.","k":"subjunctive/regular/quiz/0","a":"finisses"},
+  {"q":"Il faut que nous ___ (parler) franchement.","k":"subjunctive/regular/quiz/1","a":"parlions"},
+  {"q":"Bien qu'il ___ (vendre) bien, sa marge diminue.","k":"subjunctive/regular/quiz/2","a":"vende"},
+  {"q":"Il est important que nous ___ (boire) plus d'eau. (boire)","k":"subjunctive/regular/quiz/3","a":"buvions"},
+  {"q":"Il faut que je ___ (prendre) une décision aujourd'hui.","k":"subjunctive/regular/quiz/4","a":"prenne"},
+  {"q":"Avant que vous ___ (partir), signez ici.","k":"subjunctive/regular/quiz/5","a":"partiez"},
+  {"q":"Je veux que tu ___ (choisir) avec soin.","k":"subjunctive/regular/quiz/6","a":"choisisses"}
+ ]},
+ pj_2q_f:{"type":"fill","src":"B1 → B2 · Quiz","title":"Les neuf irréguliers, de mémoire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Il faut que tu ___ (être) au bureau à 9h.","k":"subjunctive/irregular/quiz/0","a":"sois"},
+  {"q":"Je suis ravi qu'elle ___ (avoir) ce poste.","k":"subjunctive/irregular/quiz/1","a":"ait"},
+  {"q":"Il est important que nous ___ (aller) à Berne pour la réunion.","k":"subjunctive/irregular/quiz/2","a":"allions"},
+  {"q":"Bien que vous ___ (faire) un excellent travail, le budget est coupé.","k":"subjunctive/irregular/quiz/3","a":"fassiez"},
+  {"q":"Il faut que je ___ (pouvoir) compter sur ton aide.","k":"subjunctive/irregular/quiz/4","a":"puisse"},
+  {"q":"Il est rare qu'il ___ (savoir) la réponse aussi vite.","k":"subjunctive/irregular/quiz/5","a":"sache"},
+  {"q":"Bien qu'il ___ (vouloir) signer, son avocat hésite.","k":"subjunctive/irregular/quiz/6","a":"veuille"}
+ ]},
+ pj_3q_c:{"type":"choice","src":"B1 → B2 · Quiz","title":"Subjonctif ou indicatif ?, de mémoire · choisir",items:[
+  {"q":"« J'espère qu'il ___ . »","k":"subjunctive/vs-indicative/quiz/0","o":["vienne","viendra"],"a":"viendra"},
+  {"q":"« Je ne pense pas qu'il ___ raison. »","k":"subjunctive/vs-indicative/quiz/1","o":["a","ait"],"a":"ait"},
+  {"q":"« Il est certain que la fusion ___ . »","k":"subjunctive/vs-indicative/quiz/2","o":["réussit","réussisse"],"a":"réussit"},
+  {"q":"« Il est possible que la fusion ___ . »","k":"subjunctive/vs-indicative/quiz/3","o":["réussit","réussisse"],"a":"réussisse"}
+ ]},
+ pj_3q_f:{"type":"fill","src":"B1 → B2 · Quiz","title":"Subjonctif ou indicatif ?, de mémoire · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Pour que tu ___ (être) prêt, étudie ce dossier ce soir.","k":"subjunctive/vs-indicative/quiz/4","a":"sois"},
+  {"q":"Quand tu ___ (avoir) fini, envoie-moi le mail.","k":"subjunctive/vs-indicative/quiz/5","a":"auras","h":"quand + futur antérieur (indicative)"},
+  {"q":"Avant qu'il ___ (partir), donne-lui les chiffres.","k":"subjunctive/vs-indicative/quiz/6","a":"parte"}
+ ]},
+ pj_sq_c:{"type":"choice","src":"B1 → B2 · Quiz final","title":"Le grand mélange · choisir",items:[
+  {"q":"Which expression takes INDICATIVE?","k":"subjunctive/section/quiz/2","o":["bien que","il faut que","j'espère que","pour que"],"a":"j'espère que"},
+  {"q":"« Je pense qu'il ___ raison. »","k":"subjunctive/section/quiz/5","o":["a (indic)","ait (subj)"],"a":"a (indic)"},
+  {"q":"« Je ne pense pas qu'il ___ raison. »","k":"subjunctive/section/quiz/6","o":["a (indic)","ait (subj)"],"a":"ait (subj)"},
+  {"q":"Pick the form: « Quand le client ___ , on présentera l'offre. »","k":"subjunctive/section/quiz/11","o":["arrive (subj)","arrivera (futur indic)"],"a":"arrivera (futur indic)"},
+  {"q":"CORRECT sentence?","k":"subjunctive/section/quiz/14","o":["J'espère qu'il fasse beau.","J'espère qu'il fera beau."],"a":"J'espère qu'il fera beau."}
+ ]},
+ pj_sq_f:{"type":"fill","src":"B1 → B2 · Quiz final","title":"Le grand mélange · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Il est indispensable que l'acheteur ___ (comprendre) la valeur du portefeuille.","k":"subjunctive/section/quiz/0","a":"comprenne"},
+  {"q":"Je suis ravi que nous ___ (trouver) un accord sur la valorisation.","k":"subjunctive/section/quiz/1","a":"trouvions"},
+  {"q":"Il faut que tu ___ (être) à l'heure pour la réunion.","k":"subjunctive/section/quiz/3","a":"sois"},
+  {"q":"Je doute qu'il ___ (pouvoir) finir avant midi.","k":"subjunctive/section/quiz/4","a":"puisse"},
+  {"q":"Bien qu'il ___ (avoir) beaucoup d'expérience, il fait des erreurs.","k":"subjunctive/section/quiz/7","a":"ait"},
+  {"q":"Mon chef veut que je ___ (faire) le rapport pour vendredi.","k":"subjunctive/section/quiz/8","a":"fasse"},
+  {"q":"Il est important que nous ___ (aller) à Genève cette semaine.","k":"subjunctive/section/quiz/9","a":"allions"},
+  {"q":"Avant que tu ___ (signer) le contrat, lisons les annexes.","k":"subjunctive/section/quiz/10","a":"signes"},
+  {"q":"Il est rare qu'elle ___ (vouloir) déléguer.","k":"subjunctive/section/quiz/12","a":"veuille"},
+  {"q":"Il faut que nous ___ (prendre) une décision aujourd'hui.","k":"subjunctive/section/quiz/13","a":"prenions"}
+ ]}
+});
+Kit.mount();
+/* the small conjugator: 30-odd verbs, six forms */
+(function(){
+var V={"être":{"g":"irr","en":"to be","f":["sois","sois","soit","soyons","soyez","soient"]},"avoir":{"g":"irr","en":"to have","f":["aie","aies","ait","ayons","ayez","aient"]},"aller":{"g":"irr","en":"to go","f":["aille","ailles","aille","allions","alliez","aillent"]},"faire":{"g":"irr","en":"to do / make","f":["fasse","fasses","fasse","fassions","fassiez","fassent"]},"pouvoir":{"g":"irr","en":"can / to be able","f":["puisse","puisses","puisse","puissions","puissiez","puissent"]},"savoir":{"g":"irr","en":"to know (how)","f":["sache","saches","sache","sachions","sachiez","sachent"]},"vouloir":{"g":"irr","en":"to want","f":["veuille","veuilles","veuille","voulions","vouliez","veuillent"]},"venir":{"g":"boot","en":"to come","f":["vienne","viennes","vienne","venions","veniez","viennent"]},"prendre":{"g":"boot","en":"to take","f":["prenne","prennes","prenne","prenions","preniez","prennent"]},"apprendre":{"g":"boot","en":"to learn","f":["apprenne","apprennes","apprenne","apprenions","appreniez","apprennent"]},"devoir":{"g":"boot","en":"to have to","f":["doive","doives","doive","devions","deviez","doivent"]},"voir":{"g":"boot","en":"to see","f":["voie","voies","voie","voyions","voyiez","voient"]},"croire":{"g":"boot","en":"to believe","f":["croie","croies","croie","croyions","croyiez","croient"]},"boire":{"g":"boot","en":"to drink","f":["boive","boives","boive","buvions","buviez","boivent"]},"recevoir":{"g":"boot","en":"to receive","f":["reçoive","reçoives","reçoive","recevions","receviez","reçoivent"]},"obtenir":{"g":"boot","en":"to obtain","f":["obtienne","obtiennes","obtienne","obtenions","obteniez","obtiennent"]},"ramener":{"g":"boot","en":"to bring back","f":["ramène","ramènes","ramène","ramenions","rameniez","ramènent"]},"parler":{"g":"reg","en":"to speak","f":["parle","parles","parle","parlions","parliez","parlent"]},"finir":{"g":"reg","en":"to finish","f":["finisse","finisses","finisse","finissions","finissiez","finissent"]},"choisir":{"g":"reg","en":"to choose","f":["choisisse","choisisses","choisisse","choisissions","choisissiez","choisissent"]},"réussir":{"g":"reg","en":"to succeed","f":["réussisse","réussisses","réussisse","réussissions","réussissiez","réussissent"]},"attendre":{"g":"reg","en":"to wait","f":["attende","attendes","attende","attendions","attendiez","attendent"]},"perdre":{"g":"reg","en":"to lose","f":["perde","perdes","perde","perdions","perdiez","perdent"]},"dire":{"g":"reg","en":"to say","f":["dise","dises","dise","disions","disiez","disent"]},"mettre":{"g":"reg","en":"to put","f":["mette","mettes","mette","mettions","mettiez","mettent"]},"partir":{"g":"reg","en":"to leave","f":["parte","partes","parte","partions","partiez","partent"]},"sortir":{"g":"reg","en":"to go out","f":["sorte","sortes","sorte","sortions","sortiez","sortent"]},"ouvrir":{"g":"reg","en":"to open","f":["ouvre","ouvres","ouvre","ouvrions","ouvriez","ouvrent"]},"accueillir":{"g":"reg","en":"to welcome","f":["accueille","accueilles","accueille","accueillions","accueilliez","accueillent"]},"nager":{"g":"reg","en":"to swim","f":["nage","nages","nage","nagions","nagiez","nagent"]},"peigner":{"g":"reg","en":"to comb","f":["peigne","peignes","peigne","peignions","peigniez","peignent"]},"interrompre":{"g":"reg","en":"to interrupt","f":["interrompe","interrompes","interrompe","interrompions","interrompiez","interrompent"]},"plaire":{"g":"reg","en":"to please","f":["plaise","plaises","plaise","plaisions","plaisiez","plaisent"]},"connaître":{"g":"reg","en":"to know (sb)","f":["connaisse","connaisses","connaisse","connaissions","connaissiez","connaissent"]},"écrire":{"g":"reg","en":"to write","f":["écrive","écrives","écrive","écrivions","écriviez","écrivent"]}},P=["que je","que tu","qu'il / elle","que nous","que vous","qu'ils / elles"],sel=document.getElementById("cjV"),t=document.getElementById("cjT"),n=document.getElementById("cjN");
+sel.innerHTML=Object.keys(V).map(function(v){return "<option>"+v+"</option>";}).join("");
+function draw(){var d=V[sel.value];t.innerHTML=d.f.map(function(f,i){var j=i===0&&/^[aeiouyhéèêâîôû]/i.test(f);return "<tr><td>"+(j?"que j'":P[i])+"</td><td><b>"+f+"</b>"+Kit.sayBtn((j?"que j'":P[i].split(" /")[0]+" ")+f)+"</td></tr>";}).join("");n.textContent=d.en;}
+sel.onchange=draw;draw();
+window.SALON_EXTRA={lex:Object.keys(V).map(function(v){var f=V[v].f,j=/^[aeiouyhéèêâîôû]/i.test(f[0]);return {fr:v+" → "+(j?"que j'":"que je ")+f[0]+", que nous "+f[3],def:"subjonctif · "+f.join(", "),en:V[v].en,ex:"",g:"Verbes au subjonctif"};})};
+})();
+
+</script>
+</body>
+</html>

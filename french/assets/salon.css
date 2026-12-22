@@ -446,3 +446,67 @@ footer.foot button{background:none;border:0;color:var(--cream);opacity:.65;text-
   .grades{grid-template-columns:repeat(2,1fr)}
   .ss-steps{grid-template-columns:1fr}
 }
+
+/* =====================================================================================
+   Part 3 · short series, the five acts, L'entracte and La Scène
+   ===================================================================================== */
+.steps-nav{scroll-margin-top:62px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0 0}
+.sn-dots{display:flex;gap:4px;margin-bottom:8px}
+.sn-dots i{flex:1;height:6px;border-radius:3px;background:var(--line);min-width:3px}
+.sn-dots i.part{background:var(--gold)}.sn-dots i.ok{background:var(--green)}
+.sn-dots i.cur{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.steps-nav label{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.steps-nav label span{font-weight:700}
+.steps-nav select{font:inherit;color:var(--ink);flex:1;min-width:min(100%,220px);max-width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--cream)}
+.steps-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 20px}
+.set-h small.pt{font:700 14px var(--body);color:var(--muted)}
+
+/* the route: five acts and the final talk */
+.route{display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 26px;padding:0;list-style:none}
+.route li{position:relative;text-align:center}
+.route li::before{content:"";position:absolute;top:23px;left:-50%;width:100%;height:4px;background:var(--line);z-index:0}
+.route li.past::before{background:var(--green)}
+.route li:first-child::before{display:none}
+.route a{display:block;text-decoration:none;color:var(--ink);position:relative;z-index:1;padding:0 4px}
+.route .nd{width:50px;height:50px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font:800 17px/1 var(--display);background:conic-gradient(var(--green) calc(var(--p)*1%),var(--line) 0);position:relative}
+.route .nd span{width:40px;height:40px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center}
+.route .on .nd{box-shadow:0 0 0 5px var(--gold-soft),0 0 0 8px var(--gold)}
+.route .done .nd span{background:var(--green);color:#fff}
+.route .fin .nd{background:var(--ink)}.route .fin .nd span{background:var(--ink);color:var(--gold);font-size:22px}
+.route b{display:block;font:700 15px/1.2 var(--display)}
+.route small{font-size:12.5px;color:var(--muted)}
+
+.acte{background:var(--paper);border:1px solid var(--line);border-radius:22px;margin:0 0 14px;overflow:hidden;scroll-margin-top:16px}
+.acte>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:18px clamp(14px,2.4vw,24px)}
+.acte>summary::-webkit-details-marker{display:none}
+.acte>summary:hover{background:var(--cream)}
+.acte .no{font:italic 500 clamp(38px,6vw,58px)/1 var(--display);color:var(--red);min-width:1.35em;text-align:center}
+.acte h3{margin:0;font-size:clamp(23px,3vw,31px);font-weight:800;letter-spacing:-.01em}
+.acte summary p{margin:3px 0 0;font-size:15px;color:var(--ink-2)}
+.acte .pc{text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+.acte .pc b{display:block;font:800 26px/1 var(--display);color:var(--ink)}
+.acte .prog{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:10px}
+.acte .prog i{display:block;height:100%;background:var(--green)}
+.acte[open]>summary{border-bottom:1px solid var(--line)}
+.acte.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.lrow .ex{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--ink-2)}
+.entr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;padding:14px clamp(14px,2.4vw,22px);background:var(--ink);color:var(--cream)}
+.entr a{color:var(--cream);text-decoration:none;border:1.5px solid rgba(255,248,236,.25);border-radius:14px;padding:11px 14px;display:block}
+.entr a:hover{background:rgba(255,248,236,.1)}
+.entr a.hot{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.entr b{display:block;font:700 19px/1.2 var(--display)}
+.entr span{font-size:13.5px;opacity:.85}
+a.btn{text-decoration:none;display:inline-block;color:var(--ink)}a.btn.solid{color:var(--cream)}a.btn:hover{color:var(--cream)}
+.tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+@media (max-width:620px){
+  .tools{grid-template-columns:1fr 1fr;gap:8px}
+  .tool{padding:11px 12px;gap:10px;align-items:center}.tool b{font-size:17px}.tool .ic{font-size:22px}.tool span span{display:none}
+  .tool:first-child{grid-column:1/-1}.tool:first-child span span{display:block}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*clamp(16px,4vw,40px));padding-right:16px}.filters .chip{flex:none}
+  .route{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .route b,.route small{display:none}
+  .route .nd{width:44px;height:44px}.route .nd span{width:35px;height:35px}.route li::before{top:20px}
+  .acte>summary{grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+  .acte .pc{grid-column:2;text-align:left}.acte .pc b{display:inline;font-size:17px;margin-right:5px}
+  .steps-foot .btn{padding:9px 12px;font-size:14px}
+}

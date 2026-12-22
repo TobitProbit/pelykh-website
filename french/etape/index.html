@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L'entracte · Le Salon</title>
+<meta name="description" content="The checkpoint at the end of each act: 20 mixed questions from every lesson of the act.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css?v=2026-12-22">
+<script src="/french/salon.js?v=2026-12-22"></script>
+<script src="/french/assets/practice.js?v=2026-12-22"></script>
+<script src="/french/assets/bank.js?v=2026-12-22"></script>
+<style>
+.qz{max-width:720px;margin:0 auto}
+.qz .q{font:600 clamp(21px,3vw,28px)/1.35 var(--display);margin:14px 0 16px}
+.qz .opts{display:grid;gap:10px}
+.qz .opt{width:100%;padding:13px 16px;font-size:17px}
+.qz input{font:inherit;font-size:19px;padding:11px 14px;border:1.5px solid #cfc3ab;border-radius:12px;background:#fff;width:100%}
+.qz .fb{margin-top:14px;border-radius:14px;padding:12px 16px;background:var(--green-soft)}
+.qz .fb.no{background:var(--red-soft)}
+.marks{display:flex;gap:4px;margin:0 0 6px}
+.marks i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.marks i.y{background:var(--green)}.marks i.n{background:var(--red)}.marks i.c{background:var(--gold)}
+.pick a{text-decoration:none;color:var(--ink)}.pick a[aria-current]{color:var(--cream)}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.score-big{font:800 clamp(64px,13vw,120px)/1 var(--display);letter-spacing:-.04em}
+.bl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;text-align:left;margin:16px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="tool-h">
+    <p class="kick" id="kick"></p>
+    <h1>L'entracte</h1>
+    <p class="lede" lang="en">Twenty questions from every lesson of the act, shuffled. Mixing is harder than practising one topic at a time, and it shows what you really know. Aim for 80 %.</p>
+  </header>
+  <div class="pick" id="pick" role="group" aria-label="Choisir un acte"></div>
+  <div class="panel" id="stage"></div>
+</div>
+<script>
+(function(){
+var S=Salon,P=SalonPractice,esc=S.esc,B=window.SALON_BANK||{},N=20;
+var id=new URLSearchParams(location.search).get("a"),st=document.getElementById("stage");
+if(!S.UNITS.some(function(u){return u.id===id;}))id=S.act().id;
+function chips(){document.getElementById("pick").innerHTML=S.UNITS.map(function(u){var a=S.actInfo(u.id);return '<a class="chip" href="?a='+u.id+'"'+(u.id===id?' aria-pressed="true" aria-current="page"':'')+'>'+u.t+(a.quiz?" · "+a.quiz+" %":"")+'</a>';}).join("");}
+var u=S.unitOf(id);document.getElementById("kick").textContent=u.t+" · "+u.s;chips();
+/* the same number of questions from each lesson, then shuffled so that topics alternate */
+function draw(){
+  var ls=S.lessonsOf(id).filter(function(l){return (B[l.slug]||[]).length;}),pools=ls.map(function(l){return P.shuffle(B[l.slug]).map(function(q){return Object.assign({l:l.slug},q);});}),out=[],i=0;
+  while(out.length<N&&pools.some(function(p){return p.length>i;})){pools.forEach(function(p){if(p[i]&&out.length<N)out.push(p[i]);});i++;}
+  return P.shuffle(out);
+}
+var qs,i,res;
+function intro(){
+  var a=S.actInfo(id);
+  st.innerHTML='<div class="done-box"><span class="big">'+u.t.replace("Acte ","")+'</span><b>'+esc(u.s)+'</b><p class="mini" lang="en">'+N+' questions · about 6 minutes · each mistake becomes a review card</p>'+(a.ready?"":'<p class="mini" lang="en">Some lessons of this act are still new to you. Take the test anyway: it shows you where to start.</p>')+'<div class="modes"><button type="button" class="btn solid go">'+(a.quiz?"Refaire l'entracte":"Commencer")+'</button><a class="btn" href="/french/#'+id+'">Revoir les leçons</a></div></div>';
+  st.querySelector(".go").onclick=start;
+}
+function start(){qs=draw();i=0;res=[];ask();}
+function marks(){return '<div class="marks" aria-hidden="true">'+qs.map(function(q,k){return '<i class="'+(k<res.length?(res[k]?"y":"n"):k===i?"c":"")+'"></i>';}).join("")+'</div>';}
+function ask(){
+  if(i>=qs.length)return end();
+  var q=qs[i],typed=!q.o,done=false;
+  st.innerHTML='<div class="qz">'+marks()+'<div class="rv-top"><span>'+(i+1)+' / '+qs.length+'</span></div><div class="q">'+q.q.replace(/_{3,}/g,'<span style="letter-spacing:.05em">……</span>')+'</div>'+
+    (typed?'<input type="text" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Votre réponse"><div class="acts" style="margin-top:12px"><button type="button" class="btn solid ck">Vérifier</button><button type="button" class="btn ghost dk">Je ne sais pas</button></div>'
+     :'<div class="opts">'+P.shuffle(q.o).map(function(o){return '<button type="button" class="opt">'+o+'</button>';}).join("")+'</div>')+'<div class="out" aria-live="polite"></div></div>';
+  var out=st.querySelector(".out"),ans=[].concat(q.a);
+  function verdict(ok,near){
+    if(done)return;done=true;res.push(ok);S.answer(q.l,ok,{key:q.k,xp:ok?8:2,card:ok?null:{q:q.q,a:q.o?ans[0]:ans,n:q.n}});
+    st.querySelector(".marks").outerHTML=marks();
+    out.innerHTML='<div class="fb'+(ok?"":" no")+'"><b>'+(near?"Juste, mais attention aux accents : ":ok?"✓ Exact. ":"✗ ")+'</b>'+(ok&&!near?"":"<b>"+ans[0]+"</b>. ")+(q.n?'<span lang="en">'+q.n+'</span> ':'')+'<div class="mini">'+P.lessonLink(q.l)+'</div></div><div class="modes" style="margin-top:14px"><button type="button" class="btn solid nx">'+(i===qs.length-1?"Voir le résultat":"Suivante →")+'</button></div>';
+    var n=out.querySelector(".nx");n.onclick=function(){i++;ask();};setTimeout(function(){n.focus();},40);
+  }
+  if(typed){
+    var inp=st.querySelector("input");inp.after(P.accentBar(inp));setTimeout(function(){inp.focus();},30);
+    var go=function(){var r=P.check(inp.value,ans);if(r==="empty"){inp.focus();return;}lock();verdict(r!=="bad",r==="near");},lock=function(){inp.disabled=true;st.querySelectorAll(".acts button,.accents button").forEach(function(b){b.disabled=true;});};
+    st.querySelector(".ck").onclick=go;st.querySelector(".dk").onclick=function(){lock();verdict(false);};
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();e.stopPropagation();go();}});
+  }else st.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var ok=S.plain(b.innerHTML)===S.plain(ans[0]);st.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(S.plain(x.innerHTML)===S.plain(ans[0]))x.classList.add("ok");else if(x===b)x.classList.add("bad");else x.classList.add("dim");});verdict(ok);};});
+}
+function end(){
+  var ok=res.filter(Boolean).length,pct=Math.round(100*ok/qs.length),pass=pct>=80,by={};
+  S.checkpoint(id,{q:pct});if(pass)S.xp(30);chips();
+  qs.forEach(function(q,k){var b=by[q.l]=by[q.l]||[0,0];b[1]++;if(res[k])b[0]++;});
+  var weak=Object.keys(by).sort(function(a,b){return by[a][0]/by[a][1]-by[b][0]/by[b][1];});
+  st.innerHTML='<div class="qz" style="text-align:center"><div class="score-big" style="color:var(--'+(pass?"green":"red")+')">'+pct+' %</div><h3 style="margin-top:0">'+(pass?"Entracte réussi !":"Pas encore. Vous savez maintenant quoi revoir.")+'</h3>'+
+    '<div class="bl">'+weak.map(function(l){return '<span>'+P.lessonLink(l)+'</span><b>'+by[l][0]+' / '+by[l][1]+'</b>';}).join("")+'</div>'+
+    '<div class="modes">'+(pass?'<a class="btn solid" href="/french/scene/?a='+id+'">🎭 Monter sur scène</a>':'<a class="btn solid" href="'+S.BY[weak[0]].href+'">Revoir « '+esc(S.BY[weak[0]].t)+' »</a>')+'<button type="button" class="btn again">Refaire (autres questions)</button><a class="btn ghost" href="/french/#'+id+'">Le Salon</a></div></div>';
+  st.querySelector(".again").onclick=start;
+}
+intro();
+})();
+</script>
+</body>
+</html>

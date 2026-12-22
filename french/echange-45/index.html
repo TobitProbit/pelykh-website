@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="/french/assets/salon.css">
-<script src="/french/salon.js"></script>
+<link rel="stylesheet" href="/french/assets/salon.css?v=2026-12-22">
+<script src="/french/salon.js?v=2026-12-22"></script>
 <style>
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
 .stats div{background:rgba(255,248,236,.08);border-radius:14px;padding:10px 16px}
@@ -86,7 +86,7 @@
     </tbody></table></div>
 </main>
 
-<script src="/french/assets/kit.js"></script>
+<script src="/french/assets/kit.js?v=2026-12-22"></script>
 <script>
 (function(){
 var L=Kit.LESSONS;
@@ -135,7 +135,7 @@ var ITEMS=[
 ];
 Kit.mount({diag:{type:"choice",title:"Échauffement",instr:"Answer quickly: no peeking, no dictionary.",items:ITEMS,keep:false,done:function(res){
   /* each miss was already filed as a card in its own lesson (item.lesson) by the kit */
-  var bad={};res.forEach(function(r){if(!r.ok){bad[r.it.l]=(bad[r.it.l]||0)+1;}});
+  var bad={};res.forEach(function(r){if(!r.ok){var k=(Salon.BY[r.it.lesson]||{slug:r.it.l}).slug.replace(/^echange-\d+-/,"");bad[k]=(bad[k]||0)+1;}});
   var order=L.map(function(l){return l.slug;}).filter(function(s){return bad[s];});
   var box=document.getElementById("reco");
   if(!order.length){box.innerHTML='<div class="callout green" lang="en"><span class="tip-t">12/12. Impressive.</span>Go straight to the <b>Défis</b> and <b>Parler</b> tabs in each lesson: your next step is speed and speaking.</div>';}

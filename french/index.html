@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Salon · French practice · Pelykh</title>
-<meta name="description" content="Le Salon: the Pelykh family's French practice room. A daily 15-minute session, one spaced-repetition deck for every lesson, a speaking studio with a hands-free commute mode, and lessons on the subjunctive, pronouns, questions, time expressions, the causative, the past conditional, money, work and kitchen verbs, and idioms.">
+<meta name="description" content="Le Salon: the Pelykh family's French practice room. Five acts from the foundations to giving a talk in French, a daily 15-minute session, one spaced-repetition deck, a speaking studio and a rehearsal stage.">
 <meta name="theme-color" content="#1d2b4f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="/french/assets/salon.css">
-<script src="/french/salon.js"></script>
+<link rel="stylesheet" href="/french/assets/salon.css?v=2026-12-22">
+<script src="/french/salon.js?v=2026-12-22"></script>
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;font-size:14.5px;color:var(--muted)}
 .top a{text-decoration:none;color:inherit}.top a:hover{text-decoration:underline}
@@ -30,7 +30,7 @@
     <div>
       <p class="kick">Entrez, on vous attendait.</p>
       <h1>Le <em>Salon</em></h1>
-      <p class="lede" lang="en">Our family's French practice room. One short session a day: what you're about to forget, a few lines out loud, then the next lesson.</p>
+      <p class="lede" lang="en">Our family's French practice room. A play in five acts, fifteen minutes a day, and a real talk in French at the end.</p>
       <p class="date" id="date"></p>
     </div>
 
@@ -57,11 +57,34 @@
   </header>
 
   <nav class="tools" aria-label="Outils">
+    <a class="tool" href="/french/scene/"><span class="ic">🎭</span><span><b>La Scène</b><span lang="en">Rehearse a talk in French: timer, recording, and an audience that asks questions.</span></span></a>
     <a class="tool" href="/french/seance/"><span class="ic">☕</span><span><b>Séance du jour</b><span lang="en">Review, speak, then one lesson step. About fifteen minutes.</span></span></a>
     <a class="tool" href="/french/revision/"><span class="ic">🔁</span><span><b>Révision</b><span lang="en"><em id="tDue">0</em> cards due. Every mistake from every lesson, brought back just before you forget it.</span></span></a>
     <a class="tool" href="/french/parler/"><span class="ic">🗣</span><span><b>Parler</b><span lang="en"><em id="tOral">All</em> speaking prompts in one studio, with a hands-free mode.</span></span></a>
     <a class="tool" href="/french/lexique/"><span class="ic">📖</span><span><b>Lexique</b><span lang="en">Every word and expression in the Salon. Search, listen, add to review.</span></span></a>
   </nav>
+
+  <section class="sec" aria-labelledby="pathH" id="parcours">
+    <div class="sec-h">
+      <h2 id="pathH">Cinq actes</h2>
+      <p lang="en">Each act builds on the one before and ends with an entracte: a mixed test and a short talk. Nothing is locked, so go wherever you like.</p>
+    </div>
+    <ol class="route" id="route" aria-label="Progression"></ol>
+    <div class="filters" role="group" aria-label="Filtrer les leçons" id="filters">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Tout</button>
+      <button class="chip" type="button" data-f="grammaire" aria-pressed="false">Grammaire</button>
+      <button class="chip" type="button" data-f="vocabulaire" aria-pressed="false">Vocabulaire</button>
+      <button class="chip" type="button" data-f="expressions" aria-pressed="false">Expressions</button>
+      <button class="chip" type="button" data-f="e43" aria-pressed="false">Éch. 43</button>
+      <button class="chip" type="button" data-f="e45" aria-pressed="false">Éch. 45</button>
+      <button class="chip" type="button" data-f="e47" aria-pressed="false">Éch. 47</button>
+      <button class="chip" type="button" data-f="e48" aria-pressed="false">Éch. 48</button>
+      <button class="chip" type="button" data-f="due" aria-pressed="false">À revoir</button>
+      <button class="chip" type="button" data-f="todo" aria-pressed="false">Pas encore solide</button>
+    </div>
+    <p class="mini" id="cours" lang="en" hidden></p>
+    <div id="path"></div>
+  </section>
 
   <section class="mot" aria-labelledby="motTag">
     <span class="tag" id="motTag">Le mot du jour</span>
@@ -79,25 +102,10 @@
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="pathH" id="parcours">
-    <div class="sec-h">
-      <h2 id="pathH">Le parcours</h2>
-      <p lang="en">Five units in order. The bars under each lesson show its level (Découvert → Familier → Solide → Maîtrisé) and how many of its exercises you've got right.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Filtrer les leçons" id="filters">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">Tout</button>
-      <button class="chip" type="button" data-f="grammaire" aria-pressed="false">Grammaire</button>
-      <button class="chip" type="button" data-f="vocabulaire" aria-pressed="false">Vocabulaire</button>
-      <button class="chip" type="button" data-f="expressions" aria-pressed="false">Expressions</button>
-      <button class="chip" type="button" data-f="due" aria-pressed="false">À revoir</button>
-      <button class="chip" type="button" data-f="todo" aria-pressed="false">Pas encore solide</button>
-    </div>
-    <div id="path"></div>
-  </section>
 
-  <section class="sec how" aria-labelledby="howH" id="methode">
+  <section class="sec"><details class="set-box"><summary>Mode d'emploi · how to use the Salon</summary><div class="how" style="margin-top:14px" id="methode">
     <div>
-      <h2 id="howH">Mode d'emploi</h2>
+      <h3 style="margin-top:0">Mode d'emploi</h3>
       <p lang="en" style="color:var(--ink-2)">For anyone in the family. No account, no app, nothing to install. Each person keeps their own progress in their own browser.</p>
       <p class="mini" lang="en">How it's built: practice testing and spaced practice are the two techniques with the strongest evidence for long-term memory; mixing topics comes next. The Salon is organised around them.</p>
     </div>
@@ -105,7 +113,7 @@
       <ol class="steps">
         <li><b>One séance a day, about 15 minutes</b><p>Press the yellow button. It gives you the cards that are due, five lines to say out loud, then the next step of your lesson. Any practice keeps the streak alive, and every 7-day streak earns a rest day (❄️) that covers one missed day.</p></li>
         <li><b>Say it out loud, every time</b><p>Speaking is the goal, so answer aloud before you reveal the model, then shadow the audio (repeat with it, same rhythm). Turn on the pronunciation check in the settings below to get a score on what the browser heard.</p></li>
-        <li><b>Mistakes come back at the right moment</b><p>Every mistake, anywhere, becomes a card in one deck. It returns a few minutes later, then after days, then weeks, timed for just before you'd forget it (the FSRS scheduler used by Anki). Grade honestly: "Encore" if you didn't have it.</p></li>
+        <li><b>Mistakes come back at the right moment</b><p>Lessons come in short series: ① Découvrir, ② Pratiquer, and ③ Polir a few days later. Every mistake, anywhere, becomes a card in one deck. It returns a few minutes later, then after days, then weeks, timed for just before you'd forget it (the FSRS scheduler used by Anki). Grade honestly: "Encore" if you didn't have it.</p></li>
         <li><b>Mix it up</b><p>The séance and each lesson's mixed run interleave topics on purpose. It feels harder than doing one thing at a time, and that is why it sticks.</p></li>
         <li><b>Aim for "Solide", then "Maîtrisé"</b><p><i>Familier</i>: 15+ answers at 70%. <i>Solide</i>: 40+ answers at 80% on two different days. <i>Maîtrisé</i>: practised on three days at least a week apart, with no failed card waiting.</p></li>
       </ol>
@@ -113,10 +121,10 @@
         <div class="card"><div class="ic">🖥️</div><h4>Weekdays, at the desk</h4><p>The séance du jour: 5 minutes of review, 3 of speaking, 10 on the lesson.</p></div>
         <div class="card"><div class="ic">🚗</div><h4>On the commute</h4><p><a href="/french/parler/#trajet">Mode trajet</a>: it reads a situation, leaves you time to answer aloud, then says the model twice. Hands-free.</p></div>
         <div class="card"><div class="ic">🏋️</div><h4>At the gym</h4><p><a href="/french/parler/#ecoute">Écoute</a>: model sentences, normal then slow. Listening only, the screen stays on.</p></div>
-        <div class="card"><div class="ic">☕</div><h4>Weekend, 30–45 min</h4><p>Clear the review deck, then push one lesson from "Familier" to "Solide". Try a 60-second challenge.</p></div>
+        <div class="card"><div class="ic">☕</div><h4>Weekend, 30–45 min</h4><p>Push one lesson to "Solide", then ten minutes on <a href="/french/scene/">La Scène</a>: say your talk, listen back, say it again.</p></div>
       </div>
     </div>
-  </section>
+  </div></details></section>
 
   <section class="sec" aria-labelledby="setH" id="reglages">
     <details class="set-box">
@@ -268,33 +276,43 @@ function drawToday(){
     document.getElementById("ctaT").textContent=(st.due?Math.min(st.due,15)+" cartes · ":"")+"5 phrases · "+nx.info.lesson.t; }
 }
 
-/* ---------- the path ---------- */
-var filter="all";
+/* ---------- the path: five acts ---------- */
+var filter="all",opened={};
 function pips(lv){var h='<span class="pips'+(lv<2?" l1":"")+'" aria-hidden="true">';for(var k=1;k<=4;k++)h+='<i'+(k<=lv?' class="on"':'')+'></i>';return h+"</span>";}
 function ago(ts){if(!ts)return "";var d=Math.floor((Date.now()-ts)/864e5);return d<1?"aujourd'hui":d<2?"hier":"il y a "+d+" j";}
 function drawPath(){
-  var s=S.read(), rec=S.next(s), html="";
-  S.UNITS.forEach(function(u,ui){
-    var ls=S.lessonsOf(u.id), infos=ls.map(function(l){return S.lessonInfo(l.slug,s);}), solid=infos.filter(function(x){return x.level>=3;}).length;
-    var rows=infos.map(function(x){
+  var s=S.read(), rec=S.next(s), now_=S.act(s), acts=S.UNITS.map(function(u){return S.actInfo(u.id,s);}), pastAll=true;
+  document.getElementById("route").innerHTML=acts.map(function(a,i){var past=pastAll&&i>0;if(!a.done)pastAll=false;
+    return '<li class="'+(past?"past ":"")+(a.id===now_.id?"on ":"")+(a.done?"done":"")+'"><a href="#'+a.id+'" data-open="'+a.id+'" aria-label="'+esc(a.unit.t+", "+a.unit.s+", "+a.pct+" %")+'"><div class="nd" style="--p:'+a.pct+'"><span>'+(a.done?"✓":a.unit.t.replace("Acte ",""))+'</span></div><b>'+esc(a.unit.s)+'</b><small>'+a.pct+' %</small></a></li>';}).join("")+
+    '<li class="fin'+(pastAll?" past":"")+'"><a href="/french/scene/?a=a5" aria-label="La grande présentation"><div class="nd"><span>🎭</span></div><b>La grande présentation</b><small>5 minutes</small></a></li>';
+  var html="";
+  acts.forEach(function(a){
+    var u=a.unit, n=0, rows=a.lessons.map(function(x){
       var l=x.lesson, isRec=rec.info.slug===l.slug;
-      var show=filter==="all"||l.cat===filter||(filter==="due"&&x.due>0)||(filter==="todo"&&x.level<3);
-      return '<a class="lrow'+(isRec?" rec":"")+'" href="'+l.href+'" data-cat="'+l.cat+'"'+(show?"":" hidden")+' style="--c1:'+l.c1+';--c2:'+l.c2+'">'+
+      var show=filter==="all"||l.cat===filter||l.ex.indexOf(filter)>-1||(filter==="due"&&x.due>0)||(filter==="todo"&&x.level<3); if(show)n++;
+      return '<a class="lrow'+(isRec?" rec":"")+'" href="'+l.href+'"'+(show?"":" hidden")+' style="--c1:'+l.c1+';--c2:'+l.c2+'">'+
         '<span class="glyph" aria-hidden="true">'+esc(l.big)+'</span>'+
-        '<span><h4>'+esc(l.t)+'</h4><span class="sub">'+esc(l.s)+' · '+l.min+' min</span>'+
+        '<span><h4>'+esc(l.t)+l.ex.map(function(e){return '<span class="ex">Éch. '+e.slice(1)+'</span>';}).join("")+'</h4><span class="sub">'+esc(l.s)+'</span>'+
         '<span class="meta">'+pips(x.level)+'<span>'+S.LEVELS[x.level]+'</span>'+
-        (x.total?'<span class="cov" title="'+x.right+' / '+x.total+' exercices réussis"><u style="width:'+Math.round(x.cov*100)+'%"></u></span><span>'+Math.round(x.cov*100)+'%</span>':'')+
+        (x.total&&x.level?'<span class="cov" title="'+x.right+' / '+x.total+' exercices réussis"><u style="width:'+Math.round(x.cov*100)+'%"></u></span><span>'+Math.round(x.cov*100)+' %</span>':'')+
         (x.last?'<span>· '+ago(x.last)+'</span>':'')+'</span></span>'+
         '<span class="side">'+(isRec?'<span class="recb">'+esc(rec.why)+'</span>':'')+(x.cards?'<span class="due'+(x.due?'':' zero')+'">'+(x.due?x.due+" à revoir":"À jour")+'</span>':'')+'</span></a>';
     }).join("");
-    html+='<div class="unit" id="u-'+u.id+'"><div class="unit-h"><span class="unit-n" aria-hidden="true">'+(ui+1)+'</span>'+
-      '<div><span class="src">'+esc(u.src)+'</span><h3>'+esc(u.t)+' · <em>'+esc(u.s)+'</em></h3><p lang="en">'+esc(u.d)+'</p>'+
-      (u.hub?'<a class="unit-hub" href="'+u.hub+'">'+(/^e\d/.test(u.id)?"Échauffement et plan de l'unité →":"Vue d'ensemble →")+'</a>':'')+'</div>'+
-      '<div class="unit-p"><b>'+solid+'/'+ls.length+'</b>solides</div></div>'+rows+
-      (u.id==="e48"?'<div class="soon" lang="en">Next: <b>Échange 49</b> will be added here after the class, with exercises built from the course examples.</div>':'')+'</div>';
+    if(!n)return;
+    var isNow=a.id===now_.id, open=filter!=="all"||(opened[a.id]!=null?opened[a.id]:isNow);
+    html+='<details class="acte'+(isNow?" now":"")+'" id="'+a.id+'"'+(open?" open":"")+'><summary><span class="no" aria-hidden="true">'+u.t.replace("Acte ","")+'</span>'+
+      '<div><h3>'+esc(u.s)+'</h3><p lang="en">'+esc(u.d)+'</p></div><div class="pc"><b>'+a.pct+' %</b>'+a.solid+' / '+a.lessons.length+' solides</div>'+
+      '<div class="prog"><i style="width:'+a.pct+'%"></i></div></summary>'+rows+
+      (filter==="all"?'<div class="entr"><a href="/french/etape/?a='+a.id+'"'+(a.ready&&a.quiz<80?' class="hot"':'')+'><b>'+(a.quiz>=80?"✓ ":"")+'L\'entracte</b><span>'+(a.quiz?"Meilleur score : "+a.quiz+" %":"20 questions mélangées · objectif 80 %")+'</span></a>'+
+        '<a href="/french/scene/?a='+a.id+'"'+(a.quiz>=80&&!a.oral?' class="hot"':'')+'><b>'+(a.oral?"✓ ":"")+'🎭 '+esc(u.mission)+'</b><span>'+(a.oral?"Déjà joué. Rejouez pour gagner en aisance.":"Votre mission à l\'oral pour cet acte")+'</span></a></div>':'')+'</details>';
   });
-  document.getElementById("path").innerHTML=html;
+  document.getElementById("path").innerHTML=html||'<p class="mini">Aucune leçon pour ce filtre. Bravo !</p>';
+  document.querySelectorAll(".acte>summary").forEach(function(x){x.addEventListener("click",function(){var d=x.parentNode;opened[d.id]=!d.open;});});
+  var c=/^e\d/.test(filter)&&S.unitOf(filter),el=document.getElementById("cours");el.hidden=!c;
+  if(c)el.innerHTML="Swiss French School · <b>"+esc(c.t)+"</b>, "+esc(c.s)+(c.hub?'. <a href="'+c.hub+'">Open the unit page with its warm-up →</a>':"");
 }
+function openAct(id){if(!S.unitOf(id))return;opened[id]=true;drawPath();var e=document.getElementById(id);if(e)e.scrollIntoView();}
+document.getElementById("route").addEventListener("click",function(e){var a=e.target.closest("[data-open]");if(a){e.preventDefault();history.replaceState(null,"","#"+a.dataset.open);openAct(a.dataset.open);}});
 var chips=document.querySelectorAll("#filters .chip");
 chips.forEach(function(c){c.addEventListener("click",function(){chips.forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false");});filter=c.dataset.f;drawPath();});});
 
@@ -354,6 +372,7 @@ document.getElementById("reset").onclick=function(){
 
 function all(){drawToday();drawPath();}
 all(); drawSettings(); S.on(all);
+if(/^#a\d$/.test(location.hash))openAct(location.hash.slice(1));
 window.addEventListener("pageshow",function(e){if(e.persisted)all();});
 })();
 </script>

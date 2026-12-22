@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="/french/assets/salon.css">
-<script src="/french/salon.js"></script>
+<link rel="stylesheet" href="/french/assets/salon.css?v=2026-12-22">
+<script src="/french/salon.js?v=2026-12-22"></script>
 <style>
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
 .stats div{background:rgba(255,248,236,.08);border-radius:14px;padding:10px 16px}
@@ -67,10 +67,10 @@
   <h2 style="margin-top:1.4em">Le plan de la semaine</h2>
   <p class="lead" lang="en">The three grammar lessons build on each other: do them in order. The three vocabulary lessons can go anywhere.</p>
   <div class="plan" lang="en">
-    <div class="card"><div class="ic">🖥️</div><h4>Mon–Wed, 15–20 min</h4><p>Lessons 1, 2, 3 in order: the first tab, then Exercices. Lesson 3 (<b>Le carrefour des modes</b>) is the one to repeat: its "Quelle route ?" challenge every day until your record stops moving.</p></div>
+    <div class="card"><div class="ic">🖥️</div><h4>Mon–Wed, 15–20 min</h4><p>Lessons 1, 2, 3 in order: the first tab, then Exercices. Lesson 3 (<b>L'atelier des modes</b>) is the one to repeat: its "Quelle route ?" challenge every day until your record stops moving.</p></div>
     <div class="card"><div class="ic">📧</div><h4>Thu–Fri, at the desk</h4><p>Lesson 5 before you write your next French email: flip the <b>curseur de registre</b> and steal the formal lines. Lesson 4's article over coffee.</p></div>
     <div class="card"><div class="ic">🚗</div><h4>On the road</h4><p><b>Parler</b> → <b>Mode trajet</b>. Best in the car: lesson 3 (two moods in one sentence) and lesson 5 (phone calls and dictated emails).</p></div>
-    <div class="card"><div class="ic">☕</div><h4>Weekend, 30 min</h4><p>Révision in each lesson (red badges), then "Correct ou faux ?" in lesson 1 and lesson 6 just for fun.</p></div>
+    <div class="card"><div class="ic">☕</div><h4>Weekend, 30 min</h4><p>Révision in each lesson (red badges), then "Correct ou faux ?" in the first lesson and lesson 6 just for fun.</p></div>
   </div>
 
   <h2 style="margin-top:1.4em">Les fils rouges</h2>
@@ -88,7 +88,7 @@
     </tbody></table></div>
 </main>
 
-<script src="/french/assets/kit.js"></script>
+<script src="/french/assets/kit.js?v=2026-12-22"></script>
 <script>
 (function(){
 var L=Kit.LESSONS,N=L.length;
@@ -128,7 +128,7 @@ var ITEMS=[
  D("comme-un-pied","Je déteste qu'on me mette ___.",["au pied du mur","sur pied","les pieds dans le plat"],"au pied du mur","= back me into a corner.")
 ];
 Kit.mount({e48diag:{type:"choice",title:"Échauffement",instr:"Answer quickly: no peeking, no dictionary.",items:ITEMS,done:function(res){
-  var bad={};res.forEach(function(r){if(!r.ok){bad[r.it.l]=(bad[r.it.l]||0)+1;}});
+  var bad={};res.forEach(function(r){if(!r.ok){var k=(Salon.BY[r.it.lesson]||{slug:r.it.l}).slug.replace(/^echange-\d+-/,"");bad[k]=(bad[k]||0)+1;}});
   var order=L.map(function(l){return l.slug;}).filter(function(s){return bad[s];}).sort(function(a,b){return bad[b]-bad[a];});
   var box=document.getElementById("reco");
   if(!order.length){box.innerHTML='<div class="callout green" lang="en"><span class="tip-t">12/12. Très fort.</span>Go straight to the <b>Défis</b> and <b>Parler</b> tabs in each lesson: your next step is speed and speaking.</div>';}

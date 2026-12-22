@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avec des si · hypothèses, regrets, rumeurs · Le Salon</title>
+<meta name="description" content="The French si clauses and the past conditional: polite questions, unconfirmed news, regrets and rewriting history, with a si machine, a newspaper to decode and over 200 exercises.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css?v=2026-12-22">
+<script src="/french/salon.js?v=2026-12-22"></script>
+<style>
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 clamp(18px,2.4vw,22px)/1.3 var(--display);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0 14px}
+.formula .bx{border-radius:10px;padding:4px 10px}
+.formula .a{background:var(--plum-soft)} .formula .b{background:var(--gold-soft)}
+.conj td,.conj th{text-align:left}
+.conj td b{color:var(--plum)}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:10px 0}
+.use{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:14px}
+.use .ic{font-size:28px}
+.use h3{margin:4px 0 6px;font-size:20px}
+.use p{margin:.35em 0;font-size:15.5px}
+.use .fr{font:700 17px/1.35 var(--display)}
+.paper{background:#fffef9;border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,30px);box-shadow:0 14px 30px -22px rgba(29,43,79,.5);font-family:Georgia,serif;max-width:720px}
+.paper .mast{font:800 clamp(22px,3vw,30px)/1 var(--display);border-bottom:3px double var(--ink);padding-bottom:6px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.paper .mast small{font:400 12px var(--body);color:var(--muted)}
+.paper h3{font-size:clamp(22px,2.8vw,28px);margin:.2em 0 .4em}
+.paper p{font-size:17px;line-height:1.65}
+.paper .cd,.paper .fa{transition:background .3s,box-shadow .3s;border-radius:3px}
+.paper.show .cd{background:var(--plum-soft);box-shadow:0 0 0 2px var(--plum-soft)}
+.paper.show .fa{background:var(--green-soft);box-shadow:0 0 0 2px var(--green-soft)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin:10px 0}
+.legend span{border-radius:8px;padding:3px 9px}
+.fic{font:italic 13px var(--body);color:var(--muted)}
+.sitab td,.sitab th{text-align:left;vertical-align:top}
+.sitab .t{font:700 15px var(--body);white-space:nowrap}
+.sitab .si{background:var(--blue-soft);border-radius:6px;padding:1px 6px}
+.sitab .mc{background:var(--plum-soft);border-radius:6px;padding:1px 6px}
+.machine{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.machine .row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;align-items:center}
+.machine .lab{font-size:13px;color:var(--muted);min-width:70px}
+.machine .seg button{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:6px 12px;font-size:15px}
+.machine .seg button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.machine .out{font:700 clamp(19px,2.6vw,24px)/1.4 var(--display);padding:12px 14px;border-radius:12px;background:var(--cream);min-height:3em}
+.machine .out .si{color:var(--blue)} .machine .out .mc{color:var(--plum)}
+.machine .en{font-size:15px;color:var(--muted);margin-top:6px}
+.machine .why{font-size:15px;margin-top:6px}
+.agree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:10px 0}
+.agree .card{margin:0}
+.agree .fr{font:700 17px/1.4 var(--display)}
+.agree u{text-decoration:none;background:var(--gold-soft);border-radius:4px;padding:0 3px}
+</style>
+</head>
+<body data-slug="hypotheses" data-lesson="hypotheses">
+
+<header class="hdr" data-big="si">
+  <div class="in">
+    <div class="crumbs"><span></span><span class="xp" id="xp"></span></div>
+    <p class="kick">Avec des si, on mettrait Paris en bouteille</p>
+    <h1>Avec des <em>si…</em></h1>
+    <p class="lede" lang="en">One question runs through this lesson: <b>is it possible, imagined, or over?</b> Learn the three <i>si</i> patterns and the mixed one, then the past conditional and its four jobs. Two or three series a day is plenty.</p>
+    <nav class="tabs" aria-label="Sections de la leçon">
+      <a href="#comprendre">Comprendre</a>
+      <a href="#machine">La machine à si</a>
+      <a href="#gazette">La Gazette</a>
+      <a href="#decouvrir">① Découvrir</a>
+      <a href="#pratiquer">② Pratiquer</a>
+      <a href="#polir">③ Polir</a>
+      <a href="#defis">Défis</a>
+      <a href="#parler">Parler</a>
+      <a href="#revision">Révision <span class="badge" data-review-badge hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view" id="comprendre">
+  <h2>Les trois si (et le mixte)</h2>
+  <p class="lead" lang="en">Ask one question first: <b>can it still happen?</b> Yes → type 1. It's imagination → type 2. It's over → type 3.</p>
+  <div class="card tw"><table class="sitab">
+    <thead><tr><th lang="en">Type</th><th>si + …</th><th lang="en">main clause</th><th lang="en">Example</th></tr></thead>
+    <tbody>
+      <tr><td class="t" lang="en">1 · real</td><td><span class="si">présent</span></td><td><span class="mc">futur / présent / impératif</span></td><td><span class="tts">Si j'ai le temps, je viendrai.</span></td></tr>
+      <tr><td class="t" lang="en">2 · unreal now</td><td><span class="si">imparfait</span></td><td><span class="mc">conditionnel présent</span></td><td><span class="tts">Si j'étais toi, je lirais ce polar.</span></td></tr>
+      <tr><td class="t" lang="en">3 · unreal past</td><td><span class="si">plus-que-parfait</span></td><td><span class="mc">conditionnel passé</span></td><td><span class="tts">Si nous avions su, nous aurions investi.</span></td></tr>
+      <tr><td class="t" lang="en">mixed · past cause, present result</td><td><span class="si">plus-que-parfait</span></td><td><span class="mc">conditionnel présent</span></td><td><span class="tts">Si on avait signé en mars, on serait déjà rentables.</span></td></tr>
+    </tbody></table></div>
+  <div class="grid g2">
+    <div class="callout red" lang="en"><span class="tip-t">⛔ The golden rule</span>
+      Never a conditional straight after <b>si</b> (= if). <i>✗ Si j'aurais su</i> is everywhere in casual speech, and always wrong. The conditional lives in the <b>other</b> half of the sentence.</div>
+    <div class="callout plum" lang="en"><span class="tip-t">🇺🇦🇵🇱 Your languages blur types 2 and 3</span>
+      <span class="bridge"><b>Gdybym wygrał, kupiłbym…</b> · <b>Якби я виграв, я б купив…</b> works for "if I won" and "if I had won". French makes you choose. If it's over, step one tense back on <b>both</b> sides: <i>avais gagné → aurais acheté</i>.</span></div>
+  </div>
+
+  <h2 style="margin-top:1.1em">Construire les deux formes du passé</h2>
+  <div class="formula"><span class="bx b">avoir / être à l'imparfait</span> + participe → <span class="tts">j'avais vu</span> · <span class="tts">elle était partie</span> <span class="mini">plus-que-parfait</span></div>
+  <div class="formula"><span class="bx a">avoir / être au conditionnel</span> + participe → <span class="tts">j'aurais vu</span> · <span class="tts">elle serait partie</span> <span class="mini">conditionnel passé</span></div>
+  <div class="grid g2">
+    <div class="card tw"><table class="conj">
+      <thead><tr><th>avoir</th><th>être</th></tr></thead>
+      <tbody>
+        <tr><td>j'<b>aurais</b> vu</td><td>je <b>serais</b> venu(e)</td></tr>
+        <tr><td>tu <b>aurais</b> vu</td><td>tu <b>serais</b> venu(e)</td></tr>
+        <tr><td>il / elle <b>aurait</b> vu</td><td>il <b>serait</b> venu · elle <b>serait</b> venue</td></tr>
+        <tr><td>nous <b>aurions</b> vu</td><td>nous <b>serions</b> venu(e)s</td></tr>
+        <tr><td>vous <b>auriez</b> vu</td><td>vous <b>seriez</b> venu(e)(s)</td></tr>
+        <tr><td>ils / elles <b>auraient</b> vu</td><td>ils <b>seraient</b> venus · elles <b>seraient</b> venues</td></tr>
+      </tbody></table></div>
+    <div class="callout plum" lang="en"><span class="tip-t">Avoir or être? Same as the passé composé</span>
+      <b>être</b>: movement and change of state (<i>aller, venir, partir, arriver, entrer, sortir, rester, tomber, naître, mourir, devenir…</i>) and <b>every pronominal verb</b> (<i>se tromper, s'enfuir</i>). Everything else: <b>avoir</b>.<br><br>
+      ⚠️ <b>rester</b> takes être: <span class="tts">je serais resté</span>.<br>⚠️ <b>disparaître</b> and <b>être</b> take avoir: <span class="tts">Le tableau aurait disparu.</span> <span class="tts">Vous auriez été jaloux.</span></div>
+  </div>
+
+  <h2 style="margin-top:1.1em">Quatre usages du conditionnel passé</h2>
+  <div class="uses">
+    <div class="use" style="--c:var(--blue)"><span class="ic">🎩</span><h3>La politesse</h3>
+      <p class="fr"><span class="tts">Auriez-vous vu mon stylo ?</span></p>
+      <p lang="en">Softer than <i>Avez-vous vu…?</i> The pronoun goes after the <b>auxiliary</b>: <i>Aurait-il oublié ? Vous seriez-vous trompé ?</i> Add <i>par hasard</i> to soften it more.</p></div>
+    <div class="use" style="--c:var(--plum)"><span class="ic">📰</span><h3>La rumeur</h3>
+      <p class="fr"><span class="tts">Le voleur serait entré par la porte de derrière.</span></p>
+      <p lang="en">"Reportedly". Present conditional for now (<i>le suspect <b>serait</b> un employé</i>), past conditional for what happened. <i>Il y a eu</i> becomes <i>il y <b>aurait eu</b></i>.</p></div>
+    <div class="use" style="--c:var(--red)"><span class="ic">😔</span><h3>Le regret, le reproche</h3>
+      <p class="fr"><span class="tts">J'aurais dû appeler.</span> <span class="tts">Tu aurais pu me prévenir !</span></p>
+      <p lang="en"><i>j'aurais dû</i> = I should have · <i>tu aurais pu</i> = you could have · <i>j'aurais aimé</i> = I'd have liked · <i>il aurait fallu</i> = it would have been necessary.</p></div>
+    <div class="use" style="--c:var(--gold)"><span class="ic">🔮</span><h3>Refaire l'histoire</h3>
+      <p class="fr"><span class="tts">Si Napoléon avait gagné à Waterloo, l'Europe aurait été différente.</span></p>
+      <p lang="en">Also without <i>si</i>: <i>sans toi, j'aurais échoué · à ta place, je n'aurais rien dit</i>.</p></div>
+  </div>
+
+  <h2 style="margin-top:1.1em">L'accord qu'on n'entend pas</h2>
+  <div class="agree">
+    <div class="card"><h4>être → agree with the subject</h4><p class="fr">Pascale se serait ennuy<u>ée</u>.</p><p class="fr">Les gens se seraient rassembl<u>és</u>.</p></div>
+    <div class="card"><h4>avoir → no agreement…</h4><p class="fr">Martha aurait surveill<u>é</u> sa sœur.</p></div>
+    <div class="card"><h4>…unless the object comes first</h4><p class="fr">Si Martha l'avait surveill<u>ée</u>…</p><p class="mini" lang="en"><i>l'</i> = sa sœur, feminine, placed before the verb.</p></div>
+    <div class="card"><h4>Grammatically feminine nouns</h4><p class="fr">La victime ne se serait pas enfu<u>ie</u>.</p><p class="mini" lang="en"><i>victime, personne, vedette, recrue</i> are always feminine, even for a man.</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="callout red" lang="en"><span class="tip-t">⚠️ <i>-ais</i> or <i>-ai</i>?</span>
+      <i>j'aur<b>ais</b> fini</i> = I would have finished · <i>j'aur<b>ai</b> fini</i> = I will have finished. Many speakers in Romandie say them the same way, so decide by meaning: a condition, regret, politeness or rumour → <b>-ais</b>. A deadline (<i>d'ici vendredi, dès que, quand</i>) → <b>-ai</b>.</div>
+    <div class="callout" lang="en"><span class="tip-t">📌 Three press traps</span>
+      <b>Personne n'aurait…</b>: no <i>pas</i> with <i>personne</i>. · <b>Ils s'en seraient aperçus</b>: être, so it agrees. · <b>Il paraît que</b> + indicative already says "rumour"; the conditional adds distance.</div>
+    <div class="callout plum" lang="en"><span class="tip-t">🇺🇦🇵🇱 Politeness and rumour</span>
+      <span class="bridge">Polite past: <b>Ви б не бачили моєї ручки?</b> · <b>Nie widziałby Pan mojego długopisu?</b> Same logic, with <b>би / by</b>. For rumours, Ukrainian adds <b>нібито</b> and Polish <b>podobno</b>; French hides that word in the verb ending.</span></div>
+    <div class="callout blue" lang="en"><span class="tip-t">💼 At work</span>
+      <span class="tts">Auriez-vous eu le temps de regarder notre proposition ?</span> · <span class="tts">Avec le recul, il aurait fallu commencer par un seul pays.</span> · <span class="tts">Si on avait testé le prix plus tôt, on aurait évité la baisse de marge.</span> · <span class="tts">Selon nos sources, le concurrent aurait lancé une gamme au Royaume-Uni.</span></div>
+  </div>
+  <p><a href="#machine" data-go="machine" class="btn solid">Essayer la machine à si →</a></p>
+</section>
+
+<section class="view" id="machine">
+  <h2>La machine à si</h2>
+  <p class="lead" lang="en">Pick a situation and a type. Watch which tenses change, say the sentence out loud, then switch type and say it again. Ten minutes of this beats a page of rules.</p>
+  <div class="machine">
+    <div class="row"><span class="lab">Situation</span><div class="seg" id="mSit"></div></div>
+    <div class="row"><span class="lab">Type</span><div class="seg" id="mType"></div></div>
+    <div class="out" id="mOut"></div>
+    <div class="en" id="mEn" lang="en"></div>
+    <div class="why" id="mWhy" lang="en"></div>
+    <div class="toolbar" style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn sm solid" id="mSay">▶ Écouter</button><button type="button" class="btn sm ghost" id="mAll">▶ Les quatre types à la suite</button></div>
+  </div>
+  <div class="callout" lang="en"><span class="tip-t">How to drill it</span>Cover the screen, say the type-3 version from memory, then check. When that is easy, go from type 2 to type 3 without looking: Polish and Ukrainian use one form for both, so this is the step to automate.</div>
+</section>
+<section class="view" id="gazette">
+  <h2>La Gazette du Lac</h2>
+  <p class="lead" lang="en">Read the article out loud (▶ to hear it first). Then press the button: what the journalist <b>knows</b> turns green, what they <b>don't know yet</b> turns purple. Finally, answer the questions below.</p>
+  <article class="paper" id="paper">
+    <div class="mast"><span>La Gazette du Lac</span><small>Mardi · Riviera · Article inventé pour l'exercice</small></div>
+    <h3>Vol au musée du Belvédère : une toile aurait disparu</h3>
+    <p><span class="fa">Le musée du Belvédère est fermé depuis ce matin.</span> Selon une source proche de l'enquête, un paysage de 1905 <span class="cd">aurait disparu</span> pendant la nuit. Les voleurs <span class="cd">seraient entrés</span> par la porte de derrière et <span class="cd">auraient découpé</span> la toile au cutter.</p>
+    <p>Personne n'<span class="cd">aurait donné</span> l'alarme : les gardiens ne s'en <span class="cd">seraient aperçus</span> qu'à l'ouverture. D'après plusieurs témoins, une camionnette blanche <span class="cd">serait restée</span> garée devant le musée jusqu'à trois heures du matin.</p>
+    <p><span class="fa">La police a confirmé l'ouverture d'une enquête</span> et <span class="fa">a fouillé le bâtiment toute la matinée</span>. <span class="fa">Le directeur a refusé de commenter.</span> Le tableau <span class="cd">vaudrait</span> plusieurs millions de francs.</p>
+  </article>
+  <div class="legend" lang="en"><span style="background:var(--green-soft)">Confirmed: indicative</span><span style="background:var(--plum-soft)">Not confirmed: conditional</span></div>
+  <div class="toolbar" style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="btn solid" id="hl">Surligner faits et rumeurs</button>
+    <button type="button" class="btn" id="readA">▶ Écouter l'article</button>
+    <button type="button" class="btn ghost" id="readS">🐢 Lentement</button>
+  </div>
+  <p class="fic" lang="en">Note <i>vaudrait</i>: present conditional, because the value is a present estimate, not a past event.</p>
+  <div data-set="cp_gazette"></div>
+</section>
+
+<section class="view" id="decouvrir" data-steps>
+  <h2>① Découvrir</h2>
+  <p class="lead" lang="en">Recognise the patterns and build the forms. Short series: stop after any of them, the page remembers where you were.</p>
+  <div data-set="ph_0e_c"></div>
+  <div data-set="ph_0e_f"></div>
+  <div data-set="cp_cours"></div>
+  <div data-set="e48si_qui"></div>
+  <div data-set="cp_forme"></div>
+  <div data-set="ph_1e_c"></div>
+  <div data-set="ph_1e_f"></div>
+  <div data-set="ph_2e_f"></div>
+</section>
+
+<section class="view" id="pratiquer" data-steps>
+  <h2>② Pratiquer</h2>
+  <p class="lead" lang="en">One use at a time: politeness, regret, rumour, history rewritten, and the agreements.</p>
+  <div data-set="cp_politesse"></div>
+  <div data-set="e48si_poli"></div>
+  <div data-set="e48si_dictee"></div>
+  <div data-set="e48si_ciel"></div>
+  <div data-set="e48si_cours"></div>
+  <div data-set="e48si_accord"></div>
+  <div data-set="cp_aurai"></div>
+  <div data-set="cp_si"></div>
+  <div data-set="e48si_type"></div>
+  <div data-set="ph_3e_c"></div>
+  <div data-set="ph_3e_f"></div>
+</section>
+
+<section class="view" id="polir" data-steps>
+  <h2>③ Polir</h2>
+  <p class="lead" lang="en">Come back to this part a few days later. Everything is mixed, with no hints from the title: this is what makes it stick.</p>
+  <div data-set="e48si_ordre"></div>
+  <div data-set="ph_0q_c"></div>
+  <div data-set="ph_0q_f"></div>
+  <div data-set="ph_1q_f"></div>
+  <div data-set="ph_2q_f"></div>
+  <div data-set="ph_3q_c"></div>
+  <div data-set="ph_3q_f"></div>
+  <div data-set="ph_sq_c"></div>
+  <div data-set="ph_sq_f"></div>
+</section>
+
+<section class="view" id="defis" data-steps>
+  <h2>Défis</h2>
+  <p class="lead" lang="en">60 seconds each, one a day. "Quel usage ?" makes you recognise the job before you think about the form.</p>
+  <div data-set="cp_usage"></div>
+  <div data-set="e48si_faux"></div>
+  <div data-set="e48si_quel"></div>
+  <div data-set="cp_rumeur"></div>
+  <div data-set="cp_auxi"></div>
+  <div data-set="e48si_aux"></div>
+</section>
+
+<section class="view" id="parler" data-steps>
+  <h2>Parler</h2>
+  <p class="lead" lang="en">Say it before you look. In the car: <b>Mode trajet</b>.</p>
+  <div data-set="cp_oral"></div>
+  <div data-set="e48si_oral"></div>
+</section>
+
+<section class="view" id="revision">
+  <h2>Révision</h2>
+  <div data-review></div>
+</section>
+</main>
+
+<script src="/french/assets/kit.js?v=2026-12-22"></script>
+<script>
+(function(){
+var paper=document.getElementById("paper"),hl=document.getElementById("hl");
+hl.onclick=function(){var on=paper.classList.toggle("show");hl.textContent=on?"Enlever le surlignage":"Surligner faits et rumeurs";if(on)Kit.gain(2);};
+function txt(){return [].slice.call(paper.querySelectorAll("h3,p")).map(function(p){return p.textContent;}).join(" ");}
+document.getElementById("readA").onclick=function(){Kit.say(txt(),.95);};
+document.getElementById("readS").onclick=function(){Kit.say(txt(),.7);};
+if(!("speechSynthesis" in window)){document.getElementById("readA").hidden=true;document.getElementById("readS").hidden=true;}
+
+var mini=function(s){return ' <span class="mini">('+s+')</span>'};
+var CF=["Confirmé","Pas confirmé"];
+Kit.define({
+ cp_gazette:{type:"choice",title:"Qu'est-ce qu'on sait vraiment ?",instr:"According to the article, is this confirmed, or not yet?",o:CF,keep:true,items:[
+  {q:"Le musée est fermé.",a:"Confirmé",n:"est fermé: indicative."},
+  {q:"Un tableau a disparu.",a:"Pas confirmé",n:"aurait disparu."},
+  {q:"Les voleurs sont entrés par la porte de derrière.",a:"Pas confirmé",n:"seraient entrés."},
+  {q:"La police a ouvert une enquête.",a:"Confirmé",n:"a confirmé l'ouverture d'une enquête."},
+  {q:"Les gardiens n'ont rien vu avant l'ouverture.",a:"Pas confirmé",n:"ne s'en seraient aperçus qu'à l'ouverture."},
+  {q:"La police a fouillé le bâtiment.",a:"Confirmé",n:"a fouillé."},
+  {q:"Une camionnette est restée devant le musée.",a:"Pas confirmé",n:"serait restée, d'après des témoins."},
+  {q:"Le tableau vaut plusieurs millions.",a:"Pas confirmé",n:"vaudrait: an estimate."}
+ ]},
+ cp_cours:{type:"fill",src:"D'après le cours · Échange 47",title:"Un vol de tableau",instr:"The news isn't confirmed: put the verb in the past conditional.",items:[
+  {q:"Il paraît qu'un tableau ___ du musée."+mini("disparaître"),a:["aurait disparu"],n:"disparaître takes avoir."},
+  {q:"Le voleur ___ la toile au cutter."+mini("découper"),a:["aurait découpé"]},
+  {q:"Personne n'___ l'alarme."+mini("donner"),a:["aurait donné"],n:"Personne n'…: no pas."},
+  {q:"Les gardiens ne s'en ___ qu'au matin."+mini("apercevoir"),a:["seraient aperçus"],n:"Pronominal → être, agreement with les gardiens."},
+  {q:"Le voleur ___ caché dans le musée toute la soirée."+mini("rester"),a:["serait resté"]},
+  {q:"La police ___ tout le quartier."+mini("fouiller"),a:["aurait fouillé"]}
+ ]},
+ cp_forme:{type:"fill",title:"La forme juste",instr:"Past conditional. Choose the auxiliary, then agree if it's être.",items:[
+  {q:"Vous ___ me prévenir !"+mini("pouvoir"),a:["auriez pu"],n:"A reproach."},
+  {q:"Sans la grève, nous ___ à l'heure."+mini("arriver"),a:["serions arrivés","serions arrivées"]},
+  {q:"Selon la presse, la ministre ___ hier."+mini("démissionner"),a:["aurait démissionné"]},
+  {q:"Ils ___ de route."+mini("se tromper"),a:["se seraient trompés"]},
+  {q:"J'___ vous présenter les chiffres du trimestre."+mini("aimer"),a:["aurais aimé"],n:"j'aurais aimé = I'd have liked."},
+  {q:"Tu ___ me le dire plus tôt."+mini("devoir"),a:["aurais dû"]},
+  {q:"Le concurrent ___ dix millions de francs."+mini("lever"),a:["aurait levé"],n:"lever des fonds = to raise money."},
+  {q:"Elle ___ avec nous si elle avait pu."+mini("venir"),a:["serait venue"]},
+  {q:"Les ventes ___ de 10 % au premier trimestre."+mini("baisser"),a:["auraient baissé"]},
+  {q:"Il ___ partir plus tôt."+mini("falloir"),a:["aurait fallu"],n:"il aurait fallu = we should have."}
+ ]},
+ cp_politesse:{type:"fill",title:"Plus poli, s'il vous plaît",instr:"Make the question more polite with the conditional (present or past).",items:[
+  {q:"Avez-vous vu mon stylo ? → ___-vous vu mon stylo ?",a:["Auriez"]},
+  {q:"As-tu déjà pris ton petit déjeuner ? → ___-tu déjà pris ton petit déjeuner ?",a:["Aurais"]},
+  {q:"Avez-vous reçu notre devis ? → ___-vous reçu notre devis ?",a:["Auriez"]},
+  {q:"Avez-vous eu le temps de lire la proposition ? → ___-vous eu le temps de la lire ?",a:["Auriez"]},
+  {q:"Pouvez-vous ouvrir la fenêtre ? → ___-vous ouvrir la fenêtre ?",a:["Pourriez"]},
+  {q:"Savez-vous où se trouve la gare ? → ___-vous où se trouve la gare ?",a:["Sauriez"]},
+  {q:"Je veux un croissant. → Je ___ un croissant, s'il vous plaît.",a:["voudrais"]},
+  {q:"Avez-vous encore de la baguette ? → ___-vous encore de la baguette ?",a:["Auriez"]}
+ ]},
+ cp_aurai:{type:"choice",title:"-ai ou -ais ?",instr:"Future (a deadline) or conditional (a condition, a regret, politeness)?",items:[
+  {q:"Demain à midi, j'___ fini le rapport.",o:["aurai","aurais"],a:"aurai",n:"A future deadline → futur antérieur."},
+  {q:"Si j'avais su, j'___ fini plus tôt.",o:["aurais","aurai"],a:"aurais"},
+  {q:"Quand tu ___ lu le dossier, appelle-moi.",o:["auras","aurais"],a:"auras"},
+  {q:"Tu ___ pu me prévenir !",o:["aurais","auras"],a:"aurais",n:"A reproach."},
+  {q:"Dès que j'___ reçu le devis, je vous l'envoie.",o:["aurai","aurais"],a:"aurai"},
+  {q:"J'___ aimé être là.",o:["aurais","aurai"],a:"aurais"},
+  {q:"D'ici vendredi, j'___ tout relu.",o:["aurai","aurais"],a:"aurai"},
+  {q:"Sans toi, je ne m'en ___ jamais sorti.",o:["serais","serai"],a:"serais"}
+ ]},
+ cp_si:{type:"order",title:"Refaire l'histoire",instr:"Build the sentence: si + plus-que-parfait, then the past conditional.",items:[
+  {t:"If Napoleon had won at Waterloo, Europe would have been different.",seq:["Si Napoléon","avait gagné","à Waterloo,","l'Europe","aurait été","différente"]},
+  {t:"If we had known, we would have invested.",seq:["Si nous","avions su,","nous","aurions","investi"]},
+  {t:"If you had warned me, I would have come.",seq:["Si tu","m'avais","prévenu,","je","serais","venu"]},
+  {t:"If we had launched earlier, we would have won market share.",seq:["Si on","avait lancé","plus tôt,","on","aurait gagné","des parts de marché"]},
+  {t:"Without you, I would have failed.",seq:["Sans toi,","j'","aurais","échoué"]}
+ ]},
+ cp_usage:{type:"stream",title:"Quel usage ?",instr:"Politeness, rumour, regret or hypothesis?",buckets:["Politesse","Rumeur","Regret","Hypothèse"],items:[
+  {t:"Auriez-vous vu mon stylo ?",b:0},{t:"J'aurais dû appeler.",b:2},{t:"Le suspect aurait fui.",b:1},
+  {t:"Si j'avais su, je serais venu.",b:3},{t:"Tu aurais pu me prévenir !",b:2,n:"A reproach is a regret aimed at someone else."},
+  {t:"Auriez-vous eu le temps de regarder ?",b:0},{t:"Selon l'AFP, l'accord aurait été signé.",b:1},
+  {t:"Sans ton aide, j'aurais échoué.",b:3},{t:"J'aurais aimé vous rencontrer.",b:2},
+  {t:"Aurais-tu déjà pris ton café ?",b:0},{t:"Avec le recul, on aurait dû lancer plus tôt.",b:2},
+  {t:"À ta place, je n'aurais rien dit.",b:3},{t:"Le concurrent aurait levé dix millions.",b:1},
+  {t:"Il aurait fallu le savoir avant.",b:2},{t:"Si Napoléon avait gagné, l'Europe aurait été différente.",b:3},
+  {t:"Auriez-vous reçu notre devis ?",b:0},{t:"Les voleurs seraient entrés par le toit.",b:1}
+ ]},
+ cp_rumeur:{type:"stream",title:"Fait ou rumeur ?",instr:"Read it like a journalist: is this stated as fact?",buckets:["Fait","Rumeur"],items:[
+  {t:"Le ministre a démissionné.",b:0},{t:"Le ministre aurait démissionné.",b:1},
+  {t:"Selon nos informations, le PDG serait malade.",b:1},{t:"L'entreprise a été rachetée.",b:0},
+  {t:"L'entreprise aurait été rachetée par un fonds.",b:1},{t:"Le suspect serait un ancien employé.",b:1},
+  {t:"La police a arrêté deux hommes.",b:0},{t:"Les voleurs seraient partis en Italie.",b:1},
+  {t:"Il paraît que le concurrent a levé dix millions.",b:1,n:"il paraît que marks hearsay even with the indicative."},
+  {t:"Le marché représenterait deux milliards.",b:1,n:"An estimate."},{t:"Le marché représente deux milliards.",b:0},
+  {t:"D'après la presse, la grève serait terminée.",b:1},{t:"La grève est terminée.",b:0},
+  {t:"Le directeur a refusé de commenter.",b:0},{t:"Le tableau vaudrait des millions.",b:1}
+ ]},
+ cp_auxi:{type:"stream",title:"Avoir ou être ?",instr:"Which auxiliary in the past conditional?",buckets:["avoir","être"],items:[
+  {t:"disparaître",s:"il … disparu",b:0,n:"il aurait disparu: the classic trap."},{t:"rester",s:"il … resté",b:1},{t:"s'apercevoir",s:"il s'en … aperçu",b:1},
+  {t:"partir",b:1},{t:"entrer",b:1},{t:"découper",b:0},{t:"fouiller",b:0},{t:"tomber",b:1},{t:"courir",b:0},
+  {t:"naître",b:1},{t:"mourir",b:1},{t:"arriver",b:1},{t:"devenir",b:1},{t:"voyager",b:0},{t:"se tromper",b:1},
+  {t:"démissionner",b:0},{t:"venir",b:1},{t:"réussir",b:0},{t:"marcher",b:0},{t:"retourner",b:1},{t:"s'enfuir",b:1},{t:"fuir",b:0}
+ ]},
+ cp_oral:{type:"speak",title:"Situations",instr:"Say it out loud, then compare.",items:[
+  {p:"Vous avez envoyé une proposition à un client la semaine dernière. Relancez-le poliment.",m:"Auriez-vous eu le temps de regarder notre proposition ?",t:"The perfect polite follow-up."},
+  {p:"Demandez à la réception si quelqu'un a vu votre parapluie.",m:"Excusez-moi, vous n'auriez pas vu un parapluie noir ?",t:"The negative makes it even softer."},
+  {p:"Partagez une rumeur : le concurrent aurait lancé une gamme au Royaume-Uni.",m:"Selon nos sources, le concurrent aurait lancé une gamme au Royaume-Uni.",t:""},
+  {p:"Donnez une estimation non confirmée : le marché fait environ deux milliards.",m:"Le marché représenterait environ deux milliards.",t:"Present conditional: an estimate."},
+  {p:"Lors d'un bilan, dites qu'avec le recul, il aurait fallu lancer plus tôt.",m:"Avec le recul, on aurait dû lancer plus tôt.",t:"il aurait fallu works too."},
+  {p:"Votre collègue ne vous a pas dit que la réunion était annulée. Faites-lui un reproche gentil.",m:"Tu aurais pu me prévenir que la réunion était annulée !",t:""},
+  {p:"Dites que vous auriez aimé présenter les chiffres vous-même.",m:"J'aurais aimé présenter les chiffres moi-même.",t:""},
+  {p:"Refaites l'histoire : si vous aviez appris le français plus tôt…",m:"Si j'avais appris le français plus tôt, j'aurais pu présenter en français dès le début.",t:"si + plus-que-parfait, then the past conditional."},
+  {p:"À la radio : le suspect serait un ancien employé. Répétez la nouvelle.",m:"D'après la radio, le suspect serait un ancien employé.",t:""},
+  {p:"Expliquez que sans l'aide de votre équipe, le projet aurait échoué.",m:"Sans l'aide de mon équipe, le projet aurait échoué.",t:"Hypothesis without si."},
+  {p:"Un ami a raté un bon investissement. Dites ce que vous auriez fait à sa place.",m:"À ta place, j'aurais acheté tout de suite.",t:""},
+  {p:"Demandez poliment à un collègue s'il a déjà reçu le contrat.",m:"Tu aurais déjà reçu le contrat, par hasard ?",t:"par hasard adds even more softness."}
+ ]}
+});
+})();
+</script>
+<script>
+(function(){
+/* ---------- la machine à si ---------- */
+var SIT=[
+ {k:"Le loto",en:["If I win the lottery, I'll buy you a car.","If I won the lottery, I'd buy you a car.","If I had won the lottery, I'd have bought you a car.","If I had won the lottery, I'd be driving a new car now."],
+  s:[["Si je <b>gagne</b> au loto,","je t'<b>achèterai</b> une voiture."],["Si je <b>gagnais</b> au loto,","je t'<b>achèterais</b> une voiture."],["Si j'<b>avais gagné</b> au loto,","je t'<b>aurais acheté</b> une voiture."],["Si j'<b>avais gagné</b> au loto,","je <b>conduirais</b> une nouvelle voiture aujourd'hui."]]},
+ {k:"L'anniversaire",en:["If he tells us he's coming, we'll make a cake.","If he told us he was coming, we'd make a cake.","If he had told us he was coming, we'd have made a cake.","If he had told us, there'd be a cake on the table now."],
+  s:[["S'il nous <b>dit</b> qu'il vient,","nous <b>ferons</b> un gâteau."],["S'il nous <b>disait</b> qu'il vient,","nous <b>ferions</b> un gâteau."],["S'il nous <b>avait dit</b> qu'il venait,","nous <b>aurions fait</b> un gâteau."],["S'il nous l'<b>avait dit</b>,","il y <b>aurait</b> un gâteau sur la table."]]},
+ {k:"Le lancement",en:["If we launch in March, we'll be profitable in the autumn.","If we launched in March, we'd be profitable in the autumn.","If we had launched in March, we'd have been profitable in the autumn.","If we had launched in March, we'd already be profitable."],
+  s:[["Si on <b>lance</b> en mars,","on <b>sera</b> rentables à l'automne."],["Si on <b>lançait</b> en mars,","on <b>serait</b> rentables à l'automne."],["Si on <b>avait lancé</b> en mars,","on <b>aurait été</b> rentables à l'automne."],["Si on <b>avait lancé</b> en mars,","on <b>serait</b> déjà rentables."]]},
+ {k:"Le bateau",en:["If the sea is calm, she'll stay on deck.","If the sea were calm, she'd stay on deck.","If the sea had been calm, she'd have stayed on deck.","If she had taken a tablet, she wouldn't feel sick now."],
+  s:[["Si la mer <b>est</b> calme,","elle <b>restera</b> sur le pont."],["Si la mer <b>était</b> calme,","elle <b>resterait</b> sur le pont."],["Si la mer <b>avait été</b> calme,","elle <b>serait restée</b> sur le pont."],["Si elle <b>avait pris</b> un cachet,","elle n'<b>aurait</b> pas mal au cœur maintenant."]]}
+];
+var TY=[["1 · réel","présent → futur","Possible and open: it may still happen."],["2 · irréel présent","imparfait → conditionnel présent","Imagined now or in the future: unlikely or unreal."],["3 · irréel passé","plus-que-parfait → conditionnel passé","It's over, it didn't happen. Regret or relief."],["mixte","plus-que-parfait → conditionnel présent","Past cause, present consequence: what we'd have now."]];
+var si=0,ty=2,sitB=document.getElementById("mSit"),tyB=document.getElementById("mType");
+SIT.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.textContent=s.k;b.onclick=function(){si=i;draw();};sitB.appendChild(b);});
+TY.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.textContent=t[0];b.onclick=function(){ty=i;draw();Kit.gain(1);};tyB.appendChild(b);});
+function sent(i,t){var p=SIT[i].s[t];return '<span class="si">'+p[0]+'</span> <span class="mc">'+p[1]+'</span>';}
+function plainS(i,t){return Kit.plain(SIT[i].s[t].join(" "));}
+function draw(){
+  [].forEach.call(sitB.children,function(b,i){b.setAttribute("aria-pressed",i===si);});
+  [].forEach.call(tyB.children,function(b,i){b.setAttribute("aria-pressed",i===ty);});
+  document.getElementById("mOut").innerHTML=sent(si,ty);
+  document.getElementById("mEn").textContent=SIT[si].en[ty];
+  document.getElementById("mWhy").innerHTML="<b>"+TY[ty][1]+"</b>. "+TY[ty][2];
+}
+draw();
+document.getElementById("mSay").onclick=function(){Kit.say(plainS(si,ty),.9);};
+document.getElementById("mAll").onclick=function(){var k=0;(function nx(){if(k>3)return;Kit.say(plainS(si,k),.9,function(){k++;setTimeout(nx,700);});})();};
+if(!("speechSynthesis" in window)){document.getElementById("mSay").hidden=true;document.getElementById("mAll").hidden=true;}
+
+var mini=function(s){return ' <span class="mini">('+s+')</span>'};
+var CO=["Correct","Faux"];
+Kit.define({
+ e48si_qui:{type:"choice",src:"D'après le cours · Échange 48",title:"Qu'aurais-tu fait ?",instr:"Which verb goes with each subject? Endings first, then the apostrophe.",o:["aurais cueilli","serais morte","se serait défendu","aurions eu peur","auriez été content","se seraient enfuies"],items:[
+  {q:"j' ___",a:"aurais cueilli",n:"j' needs a vowel."},
+  {q:"tu ___",a:"serais morte",n:"The -e: said to a woman."},
+  {q:"il ___",a:"se serait défendu"},
+  {q:"nous ___",a:"aurions eu peur"},
+  {q:"vous ___",a:"auriez été content",n:"être takes avoir. No -s: polite vous to one man."},
+  {q:"elles ___",a:"se seraient enfuies",n:"Pronominal → être, agreement: -ies."}
+ ]},
+ e48si_poli:{type:"fill",src:"D'après le cours · Échange 48",title:"Un interrogatoire poli",instr:"Replace the passé composé with the past conditional, keeping the inversion.",items:[
+  {q:"Avez-vous goûté ce vin ? → ___ ce vin ?",a:["Auriez-vous goûté"]},
+  {q:"Avez-vous répondu à ma lettre ? → ___ à ma lettre ?",a:["Auriez-vous répondu"]},
+  {q:"As-tu emprunté mon stylo ? → ___ mon stylo ?",a:["Aurais-tu emprunté"],n:"Polite, with a hint of suspicion."},
+  {q:"A-t-il oublié la réunion ? → ___ la réunion ?",a:["Aurait-il oublié"],n:"aurait already ends in t: no extra -t-."},
+  {q:"Avez-vous vu mes clés, par hasard ? → ___ mes clés, par hasard ?",a:["Auriez-vous vu"]},
+  {q:"Vous êtes-vous trompé ? → ___ ?",a:["Vous seriez-vous trompé","Vous seriez-vous trompée","Vous seriez-vous trompés"],n:"The reflexive pronoun stays in front."},
+  {q:"Avons-nous oublié quelque chose ? → ___ quelque chose ?",a:["Aurions-nous oublié"],n:"The soft way to say \"did we miss something?\" in a meeting."},
+  {q:"Avez-vous eu le temps de regarder le document ? → ___ le temps de le regarder ?",a:["Auriez-vous eu"]}
+ ]},
+ e48si_dictee:{type:"choice",src:"D'après le cours · Échange 48",title:"Une traversée en bateau",instr:"Listen (▶), then choose the right spelling. The sounds are almost identical: decide by meaning and agreement.",items:[
+  {audio:"Nous serions venus volontiers.",q:"Nous ___ volontiers.",o:["serions venus","serons venus","serions venu"],a:"serions venus",n:"A polite \"we'd have loved to\". nous → -s."},
+  {audio:"Pascale se serait certainement ennuyée.",q:"Pascale ___ certainement ___.",o:["se serait · ennuyée","se sera · ennuyée","se serait · ennuyé"],a:"se serait · ennuyée",n:"Pronominal → être, Pascale → -e. You can't hear it, so you work it out."},
+  {audio:"Ils auraient eu mal au cœur en bateau.",q:"Ils ___ mal au cœur en bateau.",o:["auraient eu","auront eu","auraient été"],a:"auraient eu",n:"avoir mal au cœur = to feel sick, not heartache."},
+  {audio:"Vous auriez été aussi malade.",q:"Vous ___ aussi malade.",o:["auriez été","seriez été","aurez été"],a:"auriez été",n:"être takes avoir: auriez été, never seriez été."},
+  {audio:"Je serais resté sur le pont toute la nuit.",q:"Je ___ sur le pont toute la nuit.",o:["serais resté","aurais resté","serai resté"],a:"serais resté",n:"rester takes être. A hypothesis → -ais."},
+  {audio:"Le bateau aurait accosté à l'aube.",q:"Le bateau ___ à l'aube.",o:["aurait accosté","aura accosté","serait accosté"],a:"aurait accosté",n:"accoster = to dock."},
+  {audio:"Nous aurions pris le petit-déjeuner sur le port d'Ajaccio.",q:"Nous ___ le petit-déjeuner sur le port.",o:["aurions pris","aurons pris","aurions prit"],a:"aurions pris"},
+  {audio:"Demain à midi, j'aurai fini le rapport.",q:"Demain à midi, j'___ le rapport.",o:["aurai fini","aurais fini"],a:"aurai fini",n:"A deadline in the future → futur antérieur (-ai). The odd one out on purpose."}
+ ]},
+ e48si_ciel:{type:"fill",src:"D'après le cours · Échange 48",title:"Le ciel illuminé",instr:"Nothing is confirmed: put the verb in the past conditional.",items:[
+  {q:"Il paraît qu'il y ___ beaucoup d'étoiles filantes cette nuit."+mini("avoir"),a:["aurait eu"],h:"il y a → il y a eu → il y … eu",n:"Without eu it's the present: there would be."},
+  {q:"Partout, les gens se ___ pour les regarder."+mini("rassembler"),a:["seraient rassemblés"],h:"Pronominal: être + participle that agrees with les gens",n:"Never the infinitive after the auxiliary."},
+  {q:"D'abord, on ___ voir des OVNI."+mini("croire"),a:["aurait cru"],h:"Participle of croire: cr…",n:"on aurait cru = you'd have thought. A fixed phrase."},
+  {q:"Mais alors, ça ___ une véritable invasion d'extraterrestres !"+mini("être"),a:["aurait été"]},
+  {q:"Même une éclipse n'___ un tel spectacle."+mini("égaler"),a:["aurait égalé","aurait pas égalé"],n:"ne alone without pas is literary. In speech: n'aurait pas égalé."}
+ ]},
+ e48si_cours:{type:"fill",src:"D'après le cours · Échange 48",title:"Avec des si…",instr:"si + plus-que-parfait, then the past conditional. Fill the missing half.",items:[
+  {q:"Si elle avait été à Paris, nous ___ nous voir."+mini("pouvoir"),a:["aurions pu"]},
+  {q:"Si j'___ au loto, je t'aurais acheté une nouvelle voiture."+mini("gagner"),a:["avais gagné"]},
+  {q:"S'il nous avait dit qu'il venait, nous ___ un gâteau."+mini("faire"),a:["aurions fait"]},
+  {q:"Si vous ___ que c'était son anniversaire, vous auriez apporté un cadeau."+mini("savoir"),a:["aviez su"]},
+  {q:"Si elles avaient pu venir, elles l'___."+mini("faire"),a:["auraient fait"],n:"le = the whole idea: they would have done so."},
+  {q:"Si tu lui ___, tu l'aurais su."+mini("téléphoner"),a:["avais téléphoné"],n:"téléphoner à → lui."},
+  {q:"Si elle avait lu le journal, elle ___ la nouvelle."+mini("apprendre"),a:["aurait appris"],n:"apprendre la nouvelle = to hear the news."}
+ ]},
+ e48si_accord:{type:"fill",title:"L'accord qu'on n'entend pas",instr:"Write the participle with the right agreement (or none).",items:[
+  {q:"Si Martha l'avait ___, sa sœur n'aurait pas disparu."+mini("surveiller · l' = sa sœur"),a:["surveillée"],n:"avoir + object before the verb → agreement."},
+  {q:"Martha aurait ___ sa sœur toute la nuit."+mini("surveiller"),a:["surveillé"],n:"The object comes after: no agreement."},
+  {q:"La victime ne se serait pas ___."+mini("enfuir · la victime est un homme"),a:["enfuie"],n:"victime is always feminine."},
+  {q:"Anna, tu serais ___ plus longtemps ?"+mini("rester"),a:["restée"]},
+  {q:"Les cambrioleurs auraient ___ arrêtés."+mini("être"),a:["été"],n:"Passive: auraient été + participle that agrees."},
+  {q:"Les cambrioleurs auraient été ___."+mini("arrêter"),a:["arrêtés"]},
+  {q:"Elles se seraient bien ___ à la fête."+mini("amuser"),a:["amusées"]},
+  {q:"Les photos ? Je les aurais ___ si j'avais eu mon téléphone."+mini("prendre"),a:["prises"],n:"les = les photos, before the verb → prises."}
+ ]},
+ e48si_type:{type:"choice",title:"Quel si ?",instr:"Choose the form that fits the meaning given in brackets.",items:[
+  {q:"Si j'___ le temps demain, je passerai te voir. (possible)",o:["ai","avais","avais eu"],a:"ai"},
+  {q:"Si j'___ le temps, je passerais te voir… mais je ne l'ai pas. (unreal now)",o:["avais","ai","aurais"],a:"avais"},
+  {q:"Si j'___ le temps hier, je serais passé te voir. (it's over)",o:["avais eu","avais","aurais eu"],a:"avais eu"},
+  {q:"Si on avait signé en mars, on ___ déjà rentables. (past cause, result now)",o:["serait","aurait été","sera"],a:"serait",n:"The mixed type: plus-que-parfait → conditionnel présent."},
+  {q:"Si j'étais toi, je ___ ce roman policier.",o:["lirais","lirai","aurais lu"],a:"lirais",n:"The advice formula: si j'étais toi / à ta place."},
+  {q:"Avec des si, on ___ Paris en bouteille.",o:["mettrait","mettra","aurait mis"],a:"mettrait",n:"A timeless type 2: avec des si = si on avait des si."},
+  {q:"Si la police ___ plus tôt, les cambrioleurs auraient été arrêtés.",o:["était arrivée","serait arrivée","arrivait"],a:"était arrivée",n:"Never the conditional after si."},
+  {q:"S'il pleut samedi, nous ___ au cinéma.",o:["irons","irions","serions allés"],a:"irons"}
+ ]},
+ e48si_ordre:{type:"order",src:"D'après le cours · Échange 48",title:"Les petites histoires",instr:"Build the sentence: the si-half, then the result.",items:[
+  {t:"If Martha had watched her, her sister wouldn't have disappeared.",seq:["Si Martha","l'avait surveillée,","sa sœur","n'aurait pas","disparu"]},
+  {t:"If the thieves had bought better equipment, they'd have pulled off the burglary.",seq:["Si les voleurs","avaient acheté","du meilleur matériel,","ils auraient réussi","leur cambriolage"]},
+  {t:"If my brother had wanted to, he could have become a lawyer.",seq:["Si mon frère","avait voulu,","il aurait pu","devenir","avocat"]},
+  {t:"If the door hadn't been opened by chance, the victim wouldn't have escaped.",seq:["Si la porte","n'avait pas été ouverte","par hasard,","la victime","ne se serait pas enfuie"]},
+  {t:"If I were you, I'd read this crime novel.",seq:["Si","j'étais","toi,","je lirais","ce roman policier"]}
+ ]},
+ e48si_faux:{type:"stream",title:"Correct ou faux ?",instr:"Is the sentence correct? Answer fast, then read the note on the mistakes.",buckets:CO,items:[
+  {t:"Si j'aurais su, je serais venu.",b:1,n:"si + plus-que-parfait: si j'avais su."},{t:"Si j'avais su, je serais venu.",b:0},
+  {t:"Je serais resté plus longtemps.",b:0},{t:"J'aurais resté plus longtemps.",b:1,n:"rester takes être."},
+  {t:"Vous auriez été content.",b:0},{t:"Vous seriez été content.",b:1,n:"être takes avoir: auriez été."},
+  {t:"Il paraît qu'il y aurait eu un accident.",b:0},{t:"Il paraît qu'il y aurait un accident hier.",b:1,n:"Past event: il y aurait eu."},
+  {t:"Les gens se seraient rassemblés.",b:0},{t:"Les gens se seraient rassembler.",b:1,n:"Participle, not infinitive."},
+  {t:"Elles se seraient enfuies.",b:0},{t:"Elles se seraient enfui.",b:1,n:"être → agreement: enfuies."},
+  {t:"Si on avait lancé en mars, on serait déjà rentables.",b:0,n:"The mixed type: correct."},
+  {t:"Auriez-vous goûté ce vin ?",b:0},{t:"Auriez goûté-vous ce vin ?",b:1,n:"Pronoun after the auxiliary."},
+  {t:"Aurait-t-il oublié ?",b:1,n:"aurait already ends in t: Aurait-il."},{t:"A-t-il oublié ?",b:0},
+  {t:"On aurait cru voir des OVNI.",b:0},{t:"On aurait croi voir des OVNI.",b:1,n:"croire → cru."},
+  {t:"Si la victime s'était enfuie, on l'aurait retrouvée.",b:0}
+ ]},
+ e48si_quel:{type:"stream",title:"Quel type de si ?",instr:"Real, unreal now, unreal past or mixed?",buckets:["Réel","Irréel présent","Irréel passé","Mixte"],items:[
+  {t:"Si tu viens, on ira au lac.",b:0},{t:"Si tu venais, on irait au lac.",b:1},{t:"Si tu étais venu, on serait allés au lac.",b:2},
+  {t:"Si tu étais venu, tu connaîtrais Mathieu.",b:3},{t:"S'il fait beau, je prends mon appareil.",b:0},
+  {t:"Si j'avais gagné au loto, je t'aurais acheté une voiture.",b:2},{t:"Si j'étais toi, je lirais ce polar.",b:1},
+  {t:"Si on avait signé en mars, on serait déjà rentables.",b:3},{t:"Si vous avez une question, appelez-moi.",b:0},
+  {t:"Si elle parlait allemand, elle aurait le poste.",b:1},{t:"Si elle avait appris l'allemand, elle aurait le poste.",b:3},
+  {t:"Si elle avait appris l'allemand, elle aurait eu le poste.",b:2},{t:"Avec des si, on mettrait Paris en bouteille.",b:1},
+  {t:"Si nous avions su, nous aurions investi.",b:2},{t:"Si tu réussis ton permis, tu auras une voiture.",b:0}
+ ]},
+ e48si_aux:{type:"stream",title:"aurais ou serais ?",instr:"Which auxiliary in the past conditional?",buckets:["aurais","serais"],items:[
+  {t:"dormir",s:"j'… dormi",b:0},{t:"rester",s:"je … resté",b:1},{t:"s'amuser",s:"je me … amusé",b:1},{t:"bronzer",s:"j'… bronzé",b:0},
+  {t:"être jaloux",s:"j'… été jaloux",b:0,n:"être takes avoir."},{t:"s'enfuir",b:1},{t:"cueillir",b:0},{t:"mourir",b:1},{t:"avoir peur",b:0},
+  {t:"se défendre",b:1},{t:"accoster",b:0},{t:"venir",b:1},{t:"croire",b:0},{t:"s'ennuyer",b:1},{t:"égaler",b:0},
+  {t:"se rassembler",b:1},{t:"téléphoner",b:0},{t:"arriver",b:1},{t:"apprendre",b:0},{t:"se perdre",b:1}
+ ]},
+ e48si_oral:{type:"speak",title:"Situations",instr:"Say it out loud, then compare with the model.",items:[
+  {p:"You turned down a dinner invitation. Say you'd have gladly come.",m:"Nous serions venus volontiers, mais nous étions déjà pris.",t:"The elegant way to decline after the fact."},
+  {p:"Your colleague hasn't sent the figures. Ask very politely whether he has had time.",m:"Auriez-vous eu le temps de regarder les chiffres ?",t:""},
+  {p:"Your pen has disappeared. Ask your teenager, with a hint of suspicion.",m:"Tu n'aurais pas emprunté mon stylo, par hasard ?",t:"par hasard + the conditional: polite suspicion."},
+  {p:"Post-mortem: if we had tested the price earlier, we'd have avoided the margin drop.",m:"Si on avait testé le prix plus tôt, on aurait évité la baisse de marge.",t:"Type 3."},
+  {p:"Mixed: if we had signed in March, we'd already be profitable now.",m:"Si on avait signé en mars, on serait déjà rentables.",t:"Past cause, present result."},
+  {p:"Pass on a rumour: apparently there were lots of shooting stars last night.",m:"Il paraît qu'il y aurait eu beaucoup d'étoiles filantes cette nuit.",t:"il y aurait eu."},
+  {p:"Give advice to a friend: if you were him, you'd read this crime novel.",m:"Si j'étais toi, je lirais ce polar. Il est génial !",t:""},
+  {p:"Holiday regret: you would have stayed longer.",m:"Moi, je serais resté plus longtemps.",t:"rester → être."},
+  {p:"Someone in the meeting keeps going on about what could have been. Cut it short with the proverb.",m:"Avec des si, on mettrait Paris en bouteille. Regardons plutôt la suite.",t:""},
+  {p:"Say that, if you had known it was her birthday, you'd have brought a present.",m:"Si j'avais su que c'était son anniversaire, j'aurais apporté un cadeau.",t:""}
+ ]}
+});
+})();
+</script>
+<script>
+Kit.define({
+ ph_0e_c:{"type":"choice","src":"B1 → B2","title":"Reconnaître les trois si · choisir",items:[
+  {"q":"Identify the type: « Si tu viens demain, on prendra un café. »","k":"si-type-3/overview/ex/0","o":["Type 1","Type 2","Type 3","Mixed"],"a":"Type 1"},
+  {"q":"Identify the type: « Si j'avais le temps, je viendrais. »","k":"si-type-3/overview/ex/1","o":["Type 1","Type 2","Type 3","Mixed"],"a":"Type 2"},
+  {"q":"Identify the type: « Si j'avais eu le temps, je serais venu. »","k":"si-type-3/overview/ex/2","o":["Type 1","Type 2","Type 3","Mixed"],"a":"Type 3"},
+  {"q":"« Si la valorisation avait été plus basse, nous ___ l'accord plus rapidement. » (Type 3)","k":"si-type-3/overview/ex/3","o":["conclurions (cond prés)","aurions conclu (cond passé)","conclurons (futur)","concluons (présent)"],"a":"aurions conclu (cond passé)","n":"Type 3 → main clause = cond passé."},
+  {"q":"Pick the form: « Si les taux baissent, nous ___ augmenter le capital. »","k":"si-type-3/overview/ex/4","o":["pouvons (prés)","pourrons (futur)","pourrions (cond prés)","aurions pu (cond passé)"],"a":"pourrons (futur)","n":"Type 1: présent in si clause → futur in main clause."},
+  {"q":"SPOT THE ERROR: « Si nous aurions su, nous aurions investi. »","k":"si-type-3/overview/ex/5","o":["The si clause should be plus-que-parfait (avions su).","The main clause should be cond présent.","Both clauses are correct.","Si never takes plus-que-parfait."],"a":"The si clause should be plus-que-parfait (avions su).","n":"Never put a conditional in the si clause."},
+  {"q":"Which is the ONLY tense NOT allowed in a si clause?","k":"si-type-3/overview/ex/6","o":["présent","imparfait","plus-que-parfait","conditionnel"],"a":"conditionnel"},
+  {"q":"Which sentence is Mixed (past condition, present consequence)?","k":"si-type-3/overview/ex/10","o":["Si tu venais, on dînerait ensemble.","Si tu étais venu, on aurait dîné ensemble.","Si tu m'avais écouté, tu serais riche maintenant.","Si tu viens, on dîne ensemble."],"a":"Si tu m'avais écouté, tu serais riche maintenant."},
+  {"q":"Identify the type: « Si tu m'avais écouté, tu n'aurais pas ces problèmes aujourd'hui. »","k":"si-type-3/overview/ex/12","o":["Type 1","Type 2","Type 3","Mixed"],"a":"Mixed"}
+ ]},
+ ph_0e_f:{"type":"fill","src":"B1 → B2","title":"Reconnaître les trois si · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Type 1 (présent + futur): « Si tu ___ (travailler) bien, tu auras une promotion. »","k":"si-type-3/overview/ex/7","a":"travailles"},
+  {"q":"Type 2 (imparfait + cond prés): « Si je ___ (être) directeur, je changerais beaucoup de choses. »","k":"si-type-3/overview/ex/8","a":"étais"},
+  {"q":"Type 3 (PQP + cond passé): « Si tu ___ (étudier) médecine, tu serais médecin. » (Wait — this is Mixed!)","k":"si-type-3/overview/ex/9","a":"avais étudié","h":"« serais » is conditionnel présent, so this is Mixed type: PQP in si"},
+  {"q":"Type 3 — fill: « Si nous ___ (analyser) les marges plus tôt, nous aurions évité l'erreur. »","k":"si-type-3/overview/ex/11","a":"avions analysé"},
+  {"q":"Type 2: « Si je ___ (savoir) la réponse, je te la dirais. »","k":"si-type-3/overview/ex/13","a":"savais"},
+  {"q":"Type 1 (présent + impératif): « Si tu ___ (avoir) faim, mange quelque chose. »","k":"si-type-3/overview/ex/14","a":"as"}
+ ]},
+ ph_1e_c:{"type":"choice","src":"B1 → B2","title":"Le plus-que-parfait · choisir",items:[
+  {"q":"Past participle of « écrire »:","k":"si-type-3/plus-que-parfait/ex/10","o":["écris","écrit","écrivé","écrié"],"a":"écrit"},
+  {"q":"Past participle of « comprendre »:","k":"si-type-3/plus-que-parfait/ex/11","o":["comprendu","comprends","compris","comprenu"],"a":"compris"}
+ ]},
+ ph_1e_f:{"type":"fill","src":"B1 → B2","title":"Le plus-que-parfait · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"PQP of « parler » for « j' »: ___","k":"si-type-3/plus-que-parfait/ex/0","a":"j'avais parlé","h":"j' + avais + parlé"},
+  {"q":"PQP of « finir » for « nous »: ___","k":"si-type-3/plus-que-parfait/ex/1","a":"nous avions fini"},
+  {"q":"PQP of « aller » for « elle »: ___ (agreement!)","k":"si-type-3/plus-que-parfait/ex/2","a":"elle était allée"},
+  {"q":"PQP of « venir » for « ils »: ___ (agreement!)","k":"si-type-3/plus-que-parfait/ex/3","a":"ils étaient venus"},
+  {"q":"PQP of « savoir » for « tu »: ___","k":"si-type-3/plus-que-parfait/ex/4","a":"tu avais su"},
+  {"q":"PQP of « voir » for « vous »: ___","k":"si-type-3/plus-que-parfait/ex/5","a":"vous aviez vu"},
+  {"q":"PQP of « conclure » for « nous »: ___","k":"si-type-3/plus-que-parfait/ex/6","a":"nous avions conclu"},
+  {"q":"PQP of « se lever » for « je » (féminin): ___","k":"si-type-3/plus-que-parfait/ex/7","a":"je m'étais levée"},
+  {"q":"Fill the PQP: « Avant la réunion, j' ___ (analyser) toutes les marges. »","k":"si-type-3/plus-que-parfait/ex/8","a":"avais analysé"},
+  {"q":"« Quand je suis arrivé, ils ___ (partir) déjà. »","k":"si-type-3/plus-que-parfait/ex/9","a":"étaient partis"},
+  {"q":"Past participle of « devoir »: ___","k":"si-type-3/plus-que-parfait/ex/12","a":"dû","h":"Special: takes a circumflex to distinguish from « du »"},
+  {"q":"Fill: « Les contrats que nous ___ (signer) la veille étaient déjà obsolètes. »","k":"si-type-3/plus-que-parfait/ex/13","a":"avions signés","h":"Direct object « les contrats » before verb → agreement -s"},
+  {"q":"Fill: « Elle ___ (rentrer) tard la nuit précédente. » (être-aux + agreement)","k":"si-type-3/plus-que-parfait/ex/14","a":"était rentrée"}
+ ]},
+ ph_2e_f:{"type":"fill","src":"B1 → B2","title":"Le conditionnel passé","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Cond passé of « investir » for « j' »: ___","k":"si-type-3/conditionnel-passe/ex/0","a":"j'aurais investi"},
+  {"q":"Cond passé of « finir » for « nous »: ___","k":"si-type-3/conditionnel-passe/ex/1","a":"nous aurions fini"},
+  {"q":"Cond passé of « venir » for « elle » (agreement!): ___","k":"si-type-3/conditionnel-passe/ex/2","a":"elle serait venue"},
+  {"q":"Cond passé of « partir » for « ils »: ___","k":"si-type-3/conditionnel-passe/ex/3","a":"ils seraient partis"},
+  {"q":"Cond passé of « conclure » for « nous »: ___","k":"si-type-3/conditionnel-passe/ex/4","a":"nous aurions conclu"},
+  {"q":"Cond passé of « savoir » for « tu »: ___","k":"si-type-3/conditionnel-passe/ex/5","a":"tu aurais su"},
+  {"q":"Cond passé of « voir » for « vous »: ___","k":"si-type-3/conditionnel-passe/ex/6","a":"vous auriez vu"},
+  {"q":"Cond passé of « se lever » for « je » (féminin): ___","k":"si-type-3/conditionnel-passe/ex/7","a":"je me serais levée"},
+  {"q":"Regret: « J' ___ (devoir) partir plus tôt. » (I should have left earlier.)","k":"si-type-3/conditionnel-passe/ex/8","a":"aurais dû"},
+  {"q":"Reproach: « Tu ___ (pouvoir) me prévenir. » (You could have warned me.)","k":"si-type-3/conditionnel-passe/ex/9","a":"aurais pu"},
+  {"q":"Type 3 main clause: « Si j'avais su, je ___ (agir) différemment. »","k":"si-type-3/conditionnel-passe/ex/10","a":"aurais agi"},
+  {"q":"Type 3 main clause: « Si tu m'avais écouté, tu ___ (éviter) ce piège. »","k":"si-type-3/conditionnel-passe/ex/11","a":"aurais évité"},
+  {"q":"Reported speech: « Le PDG ___ (démissionner) hier soir. »","k":"si-type-3/conditionnel-passe/ex/12","a":"aurait démissionné","h":"Journalism use — unconfirmed"},
+  {"q":"Cond passé of « se rendre compte » for « je »: ___","k":"si-type-3/conditionnel-passe/ex/13","a":"je me serais rendu compte","h":"« compte » is the direct object — no agreement on « rendu »"},
+  {"q":"Cond passé of « écrire » for « nous »: ___","k":"si-type-3/conditionnel-passe/ex/14","a":"nous aurions écrit"}
+ ]},
+ ph_3e_c:{"type":"choice","src":"B1 → B2","title":"Le type 3 complet · choisir",items:[
+  {"q":"SPOT THE ERROR: « Si nous aurions su, nous aurions investi. »","k":"si-type-3/combining/ex/7","o":["The si clause should be « avions su » (PQP), not cond passé.","The main clause should be cond présent.","Both clauses are wrong.","No error."],"a":"The si clause should be « avions su » (PQP), not cond passé."},
+  {"q":"SPOT THE ERROR: « Si nous avions su, nous investirions. »","k":"si-type-3/combining/ex/8","o":["No error — this is a valid sentence.","If meaning is Type 3 counterfactual, main clause should be cond passé (aurions investi).","Si clause is wrong.","Investirions is the wrong verb."],"a":"If meaning is Type 3 counterfactual, main clause should be cond passé (aurions investi).","n":"« investirions » = cond présent, which means « we would be investing right now » — different meaning from Type 3."}
+ ]},
+ ph_3e_f:{"type":"fill","src":"B1 → B2","title":"Le type 3 complet · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Si nous ___ (savoir) plus tôt, nous aurions investi.","k":"si-type-3/combining/ex/0","a":"avions su"},
+  {"q":"Si tu m'avais prévenu, je ___ (venir).","k":"si-type-3/combining/ex/1","a":"serais venu"},
+  {"q":"Si la valorisation ___ (être) plus basse, nous aurions conclu plus rapidement.","k":"si-type-3/combining/ex/2","a":"avait été","h":"plus-que-parfait after si"},
+  {"q":"Si la valorisation avait été plus basse, nous ___ (conclure) plus rapidement.","k":"si-type-3/combining/ex/3","a":"aurions conclu","h":"conditionnel passé in the main clause"},
+  {"q":"Si j' ___ (étudier) plus, je serais médecin maintenant. (Mixed)","k":"si-type-3/combining/ex/4","a":"avais étudié"},
+  {"q":"Si j'avais étudié plus, je ___ (être) médecin maintenant. (Mixed)","k":"si-type-3/combining/ex/5","a":"serais"},
+  {"q":"Rewrite without changing meaning, swap clause order: « Si tu étais venu, on aurait dîné ensemble. »","k":"si-type-3/combining/ex/6","a":"On aurait dîné ensemble si tu étais venu."},
+  {"q":"M&A retrospective: « Si nous ___ (analyser) les marges en amont, nous aurions identifié le risque. »","k":"si-type-3/combining/ex/9","a":"avions analysé"},
+  {"q":"M&A retrospective: « Si nous avions analysé les marges, nous ___ (identifier) le risque. »","k":"si-type-3/combining/ex/10","a":"aurions identifié"},
+  {"q":"Personal regret: « Si tu m' … (écouter), tu … (éviter) ces problèmes. » (Type 3, both blanks)","k":"si-type-3/combining/ex/11","a":"avais écouté, aurais évité","h":"Type your answer as: « avais écouté, aurais évité » with a comma between"},
+  {"q":"Strategy: « Si nos concurrents … (être) plus agressifs, nous … (perdre) ce contrat. » (Type 3)","k":"si-type-3/combining/ex/12","a":"avaient été, aurions perdu","h":"Two blanks, comma-separated answer"},
+  {"q":"Mixed: « Si Microsoft n'avait pas racheté LinkedIn, le marché ___ (être) très différent aujourd'hui. »","k":"si-type-3/combining/ex/13","a":"serait"},
+  {"q":"Translate to French (Type 3): « If you had told me, I would have come earlier. »","k":"si-type-3/combining/ex/14","a":"Si tu m'avais dit, je serais venu plus tôt.","h":"Si + plus-que-parfait, conditionnel passé"}
+ ]},
+ ph_0q_c:{"type":"choice","src":"B1 → B2 · Quiz","title":"Reconnaître les trois si, de mémoire · choisir",items:[
+  {"q":"Pick the form: « Si tu viens, on ___ ensemble. » (Type 1)","k":"si-type-3/overview/quiz/0","o":["dînons (prés)","dînerons (futur)","dînerions (cond prés)","aurions dîné (cond passé)"],"a":"dînerons (futur)"},
+  {"q":"Pick the form: « Si j'avais le temps, je ___ . » (Type 2)","k":"si-type-3/overview/quiz/1","o":["voyage (prés)","voyagerai (futur)","voyagerais (cond prés)","aurais voyagé (cond passé)"],"a":"voyagerais (cond prés)"},
+  {"q":"Pick the form: « Si j'avais eu le temps, je ___ . » (Type 3)","k":"si-type-3/overview/quiz/2","o":["voyage","voyagerai","voyagerais","aurais voyagé"],"a":"aurais voyagé"},
+  {"q":"Which tense is FORBIDDEN in the si clause?","k":"si-type-3/overview/quiz/4","o":["présent","imparfait","plus-que-parfait","conditionnel passé"],"a":"conditionnel passé"}
+ ]},
+ ph_0q_f:{"type":"fill","src":"B1 → B2 · Quiz","title":"Reconnaître les trois si, de mémoire · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"« Si la valorisation avait été plus basse, nous ___ (conclure) l'accord plus rapidement. »","k":"si-type-3/overview/quiz/3","a":"aurions conclu"},
+  {"q":"Mixed: « Si j'avais étudié à HEC, je ___ (être) PDG maintenant. »","k":"si-type-3/overview/quiz/5","a":"serais"},
+  {"q":"Type 1: « Si tu ___ (vouloir) ce poste, candidate maintenant. »","k":"si-type-3/overview/quiz/6","a":"veux"}
+ ]},
+ ph_1q_f:{"type":"fill","src":"B1 → B2 · Quiz","title":"Le plus-que-parfait, de mémoire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"PQP of « voir » for « j' »: ___","k":"si-type-3/plus-que-parfait/quiz/0","a":"j'avais vu"},
+  {"q":"PQP of « partir » for « ils »: ___","k":"si-type-3/plus-que-parfait/quiz/1","a":"ils étaient partis"},
+  {"q":"Past participle of « prendre »: ___","k":"si-type-3/plus-que-parfait/quiz/2","a":"pris"},
+  {"q":"Past participle of « conclure »: ___","k":"si-type-3/plus-que-parfait/quiz/3","a":"conclu"},
+  {"q":"Fill: « Avant qu'il arrive, nous ___ (finir) le rapport. »","k":"si-type-3/plus-que-parfait/quiz/4","a":"avions fini"},
+  {"q":"Fill: « Elle ___ (arriver) en retard ce matin-là. » (être-aux)","k":"si-type-3/plus-que-parfait/quiz/5","a":"était arrivée"},
+  {"q":"Fill: « Les options que j' ___ (proposer) n'étaient pas retenues. » (avoir-aux, agreement)","k":"si-type-3/plus-que-parfait/quiz/6","a":"avais proposées"}
+ ]},
+ ph_2q_f:{"type":"fill","src":"B1 → B2 · Quiz","title":"Le conditionnel passé, de mémoire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"Cond passé of « investir » for « nous »: ___","k":"si-type-3/conditionnel-passe/quiz/0","a":"nous aurions investi"},
+  {"q":"Cond passé of « partir » for « elle » (agreement!): ___","k":"si-type-3/conditionnel-passe/quiz/1","a":"elle serait partie"},
+  {"q":"Cond passé of « conclure » for « ils »: ___","k":"si-type-3/conditionnel-passe/quiz/2","a":"ils auraient conclu"},
+  {"q":"Regret: « Nous ___ (devoir) anticiper. »","k":"si-type-3/conditionnel-passe/quiz/3","a":"aurions dû"},
+  {"q":"Type 3 main clause: « Si tu m'avais prévenu, je ___ (venir). »","k":"si-type-3/conditionnel-passe/quiz/4","a":"serais venu"},
+  {"q":"Type 3 main clause: « Si nous avions su, nous ___ (refuser) cette acquisition. »","k":"si-type-3/conditionnel-passe/quiz/5","a":"aurions refusé"},
+  {"q":"Reported speech: « Selon les rumeurs, l'entreprise ___ (perdre) un client majeur. »","k":"si-type-3/conditionnel-passe/quiz/6","a":"aurait perdu"}
+ ]},
+ ph_3q_c:{"type":"choice","src":"B1 → B2 · Quiz","title":"Le type 3 complet, de mémoire · choisir",items:[
+  {"q":"SPOT THE ERROR: « Si nous aurions investi, nous serions riches. »","k":"si-type-3/combining/quiz/4","o":["The si clause should use plus-que-parfait, not cond passé.","The main clause is wrong.","No error.","Both are wrong."],"a":"The si clause should use plus-que-parfait, not cond passé."}
+ ]},
+ ph_3q_f:{"type":"fill","src":"B1 → B2 · Quiz","title":"Le type 3 complet, de mémoire · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"« Si la valorisation avait été plus basse, nous ___ (conclure) l'accord plus rapidement. »","k":"si-type-3/combining/quiz/0","a":"aurions conclu"},
+  {"q":"Type 3 si clause: « Si tu m' ___ (prévenir), je serais venu. »","k":"si-type-3/combining/quiz/1","a":"avais prévenu"},
+  {"q":"Type 3: « Si nous ___ (savoir), nous aurions changé de stratégie. »","k":"si-type-3/combining/quiz/2","a":"avions su"},
+  {"q":"Type 3 main: « Si tu avais signé hier, l'accord ___ (être) bouclé. »","k":"si-type-3/combining/quiz/3","a":"aurait été"},
+  {"q":"Mixed type: « Si j'avais étudié à HEC, je ___ (être) peut-être PDG maintenant. »","k":"si-type-3/combining/quiz/5","a":"serais"},
+  {"q":"Translate to French (Type 3): « If we had analysed the margins, we would not have launched. » (start: « Si nous… »)","k":"si-type-3/combining/quiz/6","a":"Si nous avions analysé les marges, nous n'aurions pas lancé."}
+ ]},
+ ph_sq_c:{"type":"choice","src":"B1 → B2 · Quiz final","title":"Le grand mélange · choisir",items:[
+  {"q":"Identify: « Si tu viens demain, je te montrerai les chiffres. »","k":"si-type-3/section/quiz/0","o":["Type 1","Type 2","Type 3","Mixed"],"a":"Type 1"},
+  {"q":"Identify: « Si j'avais le temps, je voyagerais. »","k":"si-type-3/section/quiz/1","o":["Type 1","Type 2","Type 3","Mixed"],"a":"Type 2"},
+  {"q":"Identify: « Si nous avions su, nous aurions investi. »","k":"si-type-3/section/quiz/2","o":["Type 1","Type 2","Type 3","Mixed"],"a":"Type 3"},
+  {"q":"Which tense is FORBIDDEN in the si clause?","k":"si-type-3/section/quiz/8","o":["présent","imparfait","plus-que-parfait","conditionnel"],"a":"conditionnel"},
+  {"q":"SPOT THE ERROR: « Si nous aurions su, nous aurions investi. »","k":"si-type-3/section/quiz/9","o":["Si clause should be PQP (« avions su »).","Main clause should be cond présent.","Both are correct.","Si never takes PQP."],"a":"Si clause should be PQP (« avions su »)."}
+ ]},
+ ph_sq_f:{"type":"fill","src":"B1 → B2 · Quiz final","title":"Le grand mélange · écrire","instr":"Write the missing words. Accents count.",items:[
+  {"q":"« Si la valorisation avait été plus basse, nous ___ (conclure) l'accord plus rapidement. »","k":"si-type-3/section/quiz/3","a":"aurions conclu"},
+  {"q":"Type 3 si clause: « Si tu ___ (étudier) plus, tu aurais réussi. »","k":"si-type-3/section/quiz/4","a":"avais étudié"},
+  {"q":"Type 1: « Si les taux baissent, nous ___ (pouvoir) augmenter le capital. »","k":"si-type-3/section/quiz/5","a":"pourrons","h":"présent + futur"},
+  {"q":"Type 2: « Si nous ___ (être) plus nombreux, nous pourrions ouvrir un second bureau. »","k":"si-type-3/section/quiz/6","a":"étions"},
+  {"q":"Mixed: « Si j'avais étudié médecine, je ___ (être) chirurgien aujourd'hui. »","k":"si-type-3/section/quiz/7","a":"serais"},
+  {"q":"Regret: « Tu ___ (devoir) me prévenir. » (You should have warned me.)","k":"si-type-3/section/quiz/10","a":"aurais dû"},
+  {"q":"Type 3: « Si tu m'avais écouté, tu ___ (éviter) ce piège. »","k":"si-type-3/section/quiz/11","a":"aurais évité"},
+  {"q":"Translate (Type 3): « If we had known, we would have refused. » (start: « Si nous… »)","k":"si-type-3/section/quiz/12","a":"Si nous avions su, nous aurions refusé."},
+  {"q":"Type 3 both blanks (comma-separated answer): « Si nous … (analyser) les marges, nous n' … pas (lancer) ce produit. »","k":"si-type-3/section/quiz/13","a":"avions analysé, aurions lancé","h":"Format: « avions analysé, aurions lancé »"},
+  {"q":"Mixed: « Si Microsoft n'avait pas racheté LinkedIn, le marché ___ (être) très différent aujourd'hui. »","k":"si-type-3/section/quiz/14","a":"serait"}
+ ]}
+});
+Kit.mount();
+</script>
+</body>
+</html>

@@ -10,8 +10,8 @@
 var SA = window.Salon;
 var B = document.body, SLUG = B.dataset.slug || "";
 var LID = B.dataset.lesson || (SLUG ? "echange-45-" + SLUG : "");
-var UNIT = B.dataset.unit || (LID && SA.BY[LID] ? SA.BY[LID].unit : "e45");
-var U = SA.unitOf(UNIT) || { t: "Échange 45", hub: "/french/echange-45/" };
+var UNIT = LID && SA.BY[LID] ? SA.BY[LID].unit : (B.dataset.unit || "e45");
+var U = SA.unitOf(UNIT) || SA.UNITS[0];
 var LESSONS = SA.lessonsOf(UNIT).map(function (l) {
   return { slug: l.slug.replace(/^echange-\d+-/, ""), id: l.slug, t: l.t, s: l.s, href: l.href };
 });
@@ -129,7 +129,7 @@ function rChoice(el, def, id) {
   var items = def.shuffle ? shuffle(def.items) : def.items;
   var sh = shell(el, def, items.length), st = sh.st;
   items.forEach(function (it, i) {
-    var key = id + ":" + (def.items.indexOf(it));
+    var key = it._k;
     var opts = it.o || def.o, d = document.createElement("div"); d.className = "item";
     var hasAudio = it.audio != null;
     d.innerHTML = '<p class="q"><span class="num">' + (i + 1) + ".</span>" +
@@ -166,13 +166,13 @@ function rFill(el, def, id) {
   var items = def.shuffle ? shuffle(def.items) : def.items;
   var sh = shell(el, def, items.length), st = sh.st;
   items.forEach(function (it, i) {
-    var key = id + ":" + def.items.indexOf(it), tries = 0, closed = false;
+    var key = it._k, tries = 0, closed = false;
     var d = document.createElement("div"); d.className = "item";
     var parts = String(it.q).split(/_{3,}/);
     var w = Math.max.apply(null, arr(it.a).map(function (a) { return a.length; }));
     var inp = '<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" lang="fr" aria-label="Réponse"' +
       (parts.length > 1 ? ' style="--w:' + Math.min(Math.max(w * 11 + 40, 110), 420) + 'px"' : ' class="wide"') + ">";
-    d.innerHTML = '<div class="q"><span class="num">' + (i + 1) + ".</span>" +
+    d.innerHTML = '<div class="q"><span class="num">' + (i + 1) + ".</span>" + (it.audio ? '<button type="button" class="btn sm solid au">▶ Écouter</button> ' : "") +
       (parts.length > 1 ? '<span class="fill">' + parts[0] + inp + parts.slice(1).join("") + "</span>" : parts[0] + '<div class="fill" style="margin-top:8px">' + inp + "</div>") +
       '</div><div class="acts"><button type="button" class="btn sm solid ck">Vérifier</button><button type="button" class="btn sm ghost hn">Indice</button><button type="button" class="btn sm ghost sl">Solution</button></div><div class="note"></div>';
     var input = d.querySelector("input"), note = d.querySelector(".note");
@@ -202,6 +202,7 @@ function rFill(el, def, id) {
     }
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check(); } });
     d.querySelector(".ck").onclick = check;
+    if (it.audio) d.querySelector(".au").onclick = function () { say(it.audio, .85); input.focus(); };
     d.querySelector(".hn").onclick = function () {
       var a = arr(it.a)[0]; note.innerHTML = "💡 " + (it.h || ("Ça commence par « " + a.slice(0, Math.max(2, Math.ceil(a.length / 4))) + "… »")); note.classList.add("on"); input.focus();
     };
@@ -299,7 +300,7 @@ function rStream(el, def, id) {
     }
     function choose(k) {
       if (locked) return; locked = true;
-      var it = deck[i], good = it.b === k, key = id + ":" + def.items.indexOf(it); seen++;
+      var it = deck[i], good = it.b === k, key = it._k; seen++;
       card.className = "flash-card " + (good ? "good" : "wrong");
       if (good) { ok++; gain(timed ? 4 : 6); right(); hit(key); }
       else { wrong(); misses.push(it); miss(key, { q: it.t + (it.s ? " (" + plain(it.s) + ")" : "") + " → " + def.buckets.join(" / ") + " ?", a: plain(def.buckets[it.b]), n: it.n }); }
@@ -338,7 +339,7 @@ function rStream(el, def, id) {
 function rOrder(el, def, id) {
   var sh = shell(el, def, def.items.length), st = sh.st;
   def.items.forEach(function (it, i) {
-    var key = id + ":" + i, d = document.createElement("div"), closed = false; d.className = "item";
+    var key = it._k, d = document.createElement("div"), closed = false; d.className = "item";
     d.innerHTML = '<p class="q"><span class="num">' + (i + 1) + ".</span>" + it.t + "</p>" +
       '<div class="slots"><span class="ph">Touchez les mots dans l\'ordre…</span></div>' + (it.lo ? '<div class="scale-ends"><span>← ' + it.lo + "</span><span>" + it.hi + " →</span></div>" : "") +
       '<div class="pool"></div><div class="acts"><button type="button" class="btn sm solid ck">Vérifier</button><button type="button" class="btn sm ghost cl">Effacer</button></div><div class="note"></div>';
@@ -391,18 +392,19 @@ function rSpeak(el, def, id) {
     $(".model").classList.remove("on"); $(".model .fr").innerHTML = it.m; $(".tip").innerHTML = it.t || "";
     $(".pv").disabled = i === 0; $(".nx").disabled = i === items.length - 1;
   }
-  $(".hear").onclick = function () { say(items[i].p, .9); };
+  function sayP(cb) { if (def.pl === "en" || SA.isEn(items[i].p)) SA.sayEn(items[i].p, cb); else say(items[i].p, .9, cb); }
+  $(".hear").onclick = function () { sayP(); };
   $(".rv").onclick = function () { $(".model").classList.add("on"); say(items[i].m, .95); };
   $(".p1").onclick = function () { say(items[i].m, .95); };
   $(".p2").onclick = function () { say(items[i].m, .65); };
-  $(".ez").onclick = function () { gain(6); hit(id + ":" + i); if (i < items.length - 1) { i++; show(); } else toast("Toutes les situations faites. Bravo !"); };
-  $(".hd").onclick = function () { var it = items[i]; miss(id + ":" + i, { q: "🗣 " + plain(it.p), a: plain(it.m), n: it.t, k: "o" }); toast("Ajouté à la révision."); if (i < items.length - 1) { i++; show(); } };
+  $(".ez").onclick = function () { gain(6); hit(items[i]._k); if (i < items.length - 1) { i++; show(); } else toast("Toutes les situations faites. Bravo !"); };
+  $(".hd").onclick = function () { var it = items[i]; miss(it._k, { q: "🗣 " + plain(it.p), a: plain(it.m), n: it.t, k: "o" }); toast("Ajouté à la révision."); if (i < items.length - 1) { i++; show(); } };
   $(".pv").onclick = function () { if (i > 0) { i--; show(); } };
   $(".nx").onclick = function () { if (i < items.length - 1) { i++; show(); } };
   function stop() { auto = false; clearTimeout(timer); if (SP) speechSynthesis.cancel(); $(".tj").textContent = "🎧 Mode trajet (mains libres)"; }
   function loop() {
     if (!auto) return; show();
-    say(items[i].p, .9, function () {
+    sayP(function () {
       if (!auto) return;
       timer = setTimeout(function () {
         if (!auto) return; $(".model").classList.add("on");
@@ -440,11 +442,11 @@ function rFlash(el, def, id) {
     fl.onclick = flip; fl.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } };
     sh.body.querySelector(".au").onclick = function () { say(def.sayBack ? c.b + ". " + (c.x || "") : c.f + ". " + (c.x || ""), .95); };
     sh.body.querySelector(".kn").onclick = function () {
-      var k = id + ":" + def.cards.indexOf(c); gain(3);
+      var k = c._k; gain(3);
       if (LID && !SA.srs.has(LID, k)) SA.srs.add(LID, k, { q: c.f, a: plain(c.b), n: c.x ? plain(c.x) : "", k: "v" }, 3);
       hit(k); i++; draw();
     };
-    sh.body.querySelector(".no").onclick = function () { miss(id + ":" + def.cards.indexOf(c), { q: c.f, a: plain(c.b), n: c.x ? plain(c.x) : "", k: "v" }); i++; draw(); };
+    sh.body.querySelector(".no").onclick = function () { miss(c._k, { q: c.f, a: plain(c.b), n: c.x ? plain(c.x) : "", k: "v" }); i++; draw(); };
     if (!SP) sh.body.querySelector(".au").hidden = true;
   }
   start();
@@ -489,11 +491,55 @@ function pager() {
   var i = -1; LESSONS.forEach(function (l, k) { if (l.id === LID) i = k; });
   if (i < 0) return;
   var p = LESSONS[i - 1], n = LESSONS[i + 1], nav = document.createElement("nav");
-  nav.className = "pager"; nav.setAttribute("aria-label", "Leçons de l'unité " + U.t);
+  nav.className = "pager"; nav.setAttribute("aria-label", "Leçons : " + U.t);
   nav.innerHTML = (p ? '<a href="' + p.href + '"><small>← Leçon ' + i + "</small><strong>" + p.t + "</strong></a>" : "<span></span>") +
     '<a class="hub" href="' + (U.hub || "/french/") + '"><strong>' + U.t + "</strong></a>" +
-    (n ? '<a class="nx" href="' + n.href + '"><small>Leçon ' + (i + 2) + " →</small><strong>" + n.t + "</strong></a>" : '<a class="nx" href="/french/"><small>Fin de l\'unité →</small><strong>Le Salon</strong></a>');
+    (n ? '<a class="nx" href="' + n.href + '"><small>Leçon ' + (i + 2) + " →</small><strong>" + n.t + "</strong></a>" : '<a class="nx" href="/french/etape/?a=' + UNIT + '"><small>Fin de l\'acte →</small><strong>L\'entracte</strong></a>');
   var m = document.querySelector("main"); if (m) m.appendChild(nav);
+}
+
+/* ---------- steps: a tab with several sets shows them as short series, one at a time ---------- */
+var PART = 12;
+function solved(def) {
+  var k = LID ? (SA.read().les[LID] || {}).k || [] : [], n = 0, all = def.items || def.pairs || def.cards || [];
+  all.forEach(function (it, i) { if (k.indexOf(SA.hash(it._k || def._id + ":" + i)) > -1) n++; });
+  return n;
+}
+function steps(sec) {
+  var els = [].slice.call(sec.querySelectorAll("[data-set]")).filter(function (e) { return DEFS[e.getAttribute("data-set")]; });
+  if (els.length < 2 && !els.some(function (e) { return (DEFS[e.getAttribute("data-set")].items || []).length > PART + 4; })) return false;
+  var list = [];
+  els.forEach(function (e) {
+    var id = e.getAttribute("data-set"), def = DEFS[id], n = (def.items || []).length;
+    e.hidden = true;
+    if ((def.type === "choice" || def.type === "fill") && n > PART + 4) {
+      var parts = Math.ceil(n / PART), size = Math.ceil(n / parts);
+      for (var p = 0; p < parts; p++) list.push({ id: id, def: Object.assign({}, def, { items: def.items.slice(p * size, (p + 1) * size), title: def.title + ' <small class="pt">' + (p + 1) + "/" + parts + "</small>" }), t: plain(def.title) + " " + (p + 1) + "/" + parts });
+    } else list.push({ id: id, def: def, t: plain(def.title) });
+  });
+  var nav = document.createElement("div"), box = document.createElement("div"), foot = document.createElement("div"), cur = 0, SKEY = "salon-step-" + (LID || SLUG) + "-" + sec.id;
+  nav.className = "steps-nav"; foot.className = "steps-foot";
+  els[0].parentNode.insertBefore(nav, els[0]); els[0].parentNode.insertBefore(box, els[0]); els[0].parentNode.insertBefore(foot, els[0]);
+  function state(x) { var n = countItems(x.def), k = solved(x.def); return { n: n, k: k, done: n && k / n >= .8 }; }
+  function drawNav() {
+    var fin = 0;
+    var chips = list.map(function (x, i) { var st = state(x); if (st.done) fin++; return '<option value="' + i + '"' + (i === cur ? " selected" : "") + ">" + (st.done ? "✓ " : "") + (i + 1) + ". " + esc(x.t) + " (" + st.k + "/" + st.n + ")</option>"; }).join("");
+    nav.innerHTML = '<div class="sn-dots" aria-hidden="true">' + list.map(function (x, i) { var st = state(x); return '<i class="' + (i === cur ? "cur " : "") + (st.done ? "ok" : st.k ? "part" : "") + '"></i>'; }).join("") + "</div>" +
+      '<label><span>Série ' + (cur + 1) + " sur " + list.length + " · " + fin + " acquise" + (fin > 1 ? "s" : "") + '</span><select aria-label="Choisir une série">' + chips + "</select></label>";
+    nav.querySelector("select").onchange = function () { go(+this.value); };
+    foot.innerHTML = (cur ? '<button type="button" class="btn ghost pv">← Série précédente</button>' : "<span></span>") + (cur < list.length - 1 ? '<button type="button" class="btn solid nx">Série suivante →</button>' : '<span class="mini">Dernière série de cette partie. 👏</span>');
+    if (cur) foot.querySelector(".pv").onclick = function () { go(cur - 1, 1); };
+    if (cur < list.length - 1) foot.querySelector(".nx").onclick = function () { go(cur + 1, 1); };
+  }
+  function go(i, scroll) {
+    cur = Math.max(0, Math.min(list.length - 1, i)); put(SKEY, cur); if (SP) speechSynthesis.cancel();
+    var el = document.createElement("div"); el.setAttribute("data-set", list[cur].id); box.innerHTML = ""; box.appendChild(el);
+    render(el, list[cur].def); drawNav();
+    if (scroll) nav.scrollIntoView({ block: "start" });
+  }
+  SA.on(drawNav);
+  var st0 = get(SKEY, null); if (st0 == null) { st0 = 0; list.some(function (x, i) { if (!state(x).done) { st0 = i; return true; } }); }
+  go(st0); return true;
 }
 
 /* ---------- mount ---------- */
@@ -506,16 +552,22 @@ function countItems(def) {
   if (def.cards) return def.cards.length;
   return 0;
 }
+/* items keep a stable key for the review deck: their own "k" when they moved from an older page, else set:index */
+function define(sets) {
+  for (var k in sets) { var d = DEFS[k] = sets[k]; d._id = k; (d.items || d.cards || []).forEach(function (it, i) { it._k = it.k || k + ":" + i; }); }
+}
 function mount(sets) {
-  for (var k in sets) DEFS[k] = sets[k];
-  if (LID) { var n = 0; for (var k2 in sets) n += countItems(sets[k2]); SA.total(LID, n); }
+  define(sets || {});
+  if (LID) { var n = 0; for (var k2 in DEFS) n += countItems(DEFS[k2]); SA.total(LID, n); }
+  document.querySelectorAll("section.view#exercices,section.view[data-steps]").forEach(steps);
   SA.on(badge);
   document.querySelectorAll("[data-set]").forEach(function (el) {
+    if (el.hidden || el.closest(".steps-done,.set") || el.childNodes.length) return;
     var def = DEFS[el.getAttribute("data-set")];
     if (def && R[def.type]) render(el, def);
   });
   wireTts(document); renderXP(); badge(); tabs(); pager();
 }
 
-window.Kit = { _defs: DEFS, mount: mount, say: say, toast: toast, LESSONS: LESSONS, LID: LID, UNIT: UNIT, get: get, put: put, gain: gain, plain: plain, sayBtn: sayBtn };
+window.Kit = { _defs: DEFS, define: define, mount: mount, say: say, toast: toast, LESSONS: LESSONS, LID: LID, UNIT: UNIT, get: get, put: put, gain: gain, plain: plain, sayBtn: sayBtn };
 })();

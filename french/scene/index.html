@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Scène · Le Salon</title>
+<meta name="description" content="Rehearse a talk in French: a plan, a timer, a recording that stays on your device, and an audience that asks questions out loud.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Crect x='7' y='9' width='6' height='14' fill='%233b6fd8'/%3E%3Crect x='13' y='9' width='6' height='14' fill='%23fff8ec'/%3E%3Crect x='19' y='9' width='6' height='14' fill='%23d8483b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/french/assets/salon.css?v=2026-12-22">
+<script src="/french/salon.js?v=2026-12-22"></script>
+<style>
+body{background:#1a1420;color:#fbf5ea}
+.wrap{max-width:900px;padding-bottom:80px}
+main a,.wrap a{color:#f0c56f}
+.sc-h{padding:30px 0 4px}
+.sc-h .kick{font:italic 500 19px/1.3 var(--display);color:var(--gold);margin:0}
+.sc-h h1{font-size:clamp(50px,10vw,104px);font-weight:800;letter-spacing:-.035em;margin:0}
+.sc-h p{max-width:56ch;color:#d9cfd6}
+.acts5{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.wrap .acts5 a{color:#fbf5ea;text-decoration:none;border:1.5px solid #55424f;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14.5px}
+.wrap .acts5 a[aria-current]{background:var(--gold);border-color:var(--gold);color:#1a1420}
+.theatre{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse 75% 60% at 50% 100%,#6b4a2c 0,#3a2524 55%,#241a26 100%);min-height:430px;border:6px solid #b98a3c;scroll-margin-top:60px}
+.theatre .val{position:absolute;left:0;right:0;top:0;height:34px;background:radial-gradient(circle at 24px 0,#a82a2a 23px,transparent 24px) 0 0/48px 34px repeat-x;z-index:3}
+.curt{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#7c1a1f 0,#a82a2a 14px,#8f2025 26px,#6b151a 38px);transition:transform 1.4s cubic-bezier(.6,0,.2,1);z-index:2}
+.curt.l{left:0;transform-origin:left}.curt.r{right:0;transform-origin:right}
+.open .curt.l,.open .curt.r{transform:scaleX(.07)}
+.play{position:relative;z-index:1;padding:54px clamp(34px,8vw,84px) 28px;min-height:418px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;visibility:hidden}
+.open .play{visibility:visible}
+.front{position:absolute;inset:34px 0 0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px}
+.open .front{display:none}
+.front h2{font-size:clamp(30px,6vw,54px);margin:0;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.front p{margin:0;font-size:18px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.clock{font:800 clamp(58px,14vw,112px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clock.over{color:#ffb4a8}
+.cue{font:600 clamp(20px,3.4vw,30px)/1.3 var(--display);max-width:26ch}
+.cue small{display:block;font:400 15.5px/1.45 var(--body);opacity:.85;margin-top:8px}
+.rowb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.wrap .bt{border:1.5px solid rgba(255,248,236,.45);background:rgba(26,20,32,.35);color:#fbf5ea;border-radius:999px;padding:11px 18px;font-weight:700;font-size:16px;text-decoration:none;display:inline-block}
+.bt:hover{background:rgba(255,248,236,.16)}
+.wrap .bt.g{background:var(--gold);border-color:var(--gold);color:#1a1420}
+.rescue{background:rgba(26,20,32,.65);border-radius:14px;padding:10px 16px;font-size:18px}
+.box{background:#251c2b;border:1px solid #463749;border-radius:18px;padding:18px clamp(14px,3vw,24px);margin:16px 0}
+.box h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px}
+.wrap .mini{color:#c9bcc7}
+.pl{list-style:none;margin:0;padding:0;counter-reset:p}
+.pl li{counter-increment:p;padding:12px 0 12px 44px;position:relative;border-top:1px solid #463749}
+.pl li::before{content:counter(p);position:absolute;left:4px;top:10px;font:800 26px/1 var(--display);color:var(--gold)}
+.pl b{font:700 18px/1.3 var(--display);display:block}
+.pl .ph{display:flex;gap:4px 8px;align-items:center;margin-top:6px;color:#e8dfe6}
+.pl .ph span{flex:1}
+.pl .ph button{border:1px solid #6a5668;background:none;color:inherit;border-radius:999px;min-width:38px;height:38px;font-size:14px;flex:none}
+textarea{width:100%;min-height:84px;font:inherit;border-radius:12px;border:1px solid #6a5668;background:#1a1420;color:#fbf5ea;padding:10px 12px}
+.crit{display:grid;gap:14px}
+.crit>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.crit button{width:42px;height:42px;border-radius:50%;border:1.5px solid #6a5668;background:none;color:#fbf5ea;font-weight:700;margin-right:4px}
+.crit button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1420}
+.hist{display:flex;align-items:flex-end;gap:8px;min-height:90px;margin-top:10px}
+.hist div{flex:1;max-width:54px;text-align:center;font-size:12px;color:#c9bcc7}
+.hist i{display:block;background:var(--gold);border-radius:6px 6px 0 0;margin-bottom:4px}
+.tk{display:flex;flex-wrap:wrap;gap:8px}.tk span{border:1px solid #6a5668;border-radius:999px;padding:4px 12px;font-size:14.5px}.tk span.y{background:#2d8059;border-color:#2d8059}
+audio{width:100%;margin:8px 0}
+.togg{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+.togg input{width:20px;height:20px;flex:none}
+@media (max-width:560px){.crit>div{grid-template-columns:1fr}.wrap .bt{padding:10px 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="sc-h">
+    <p class="kick">Le français se joue debout.</p>
+    <h1>La Scène</h1>
+    <p lang="en">Rehearse a real talk. Prepare a plan, not a script, speak against the clock, listen back, then face the audience. Five missions, from one minute to five.</p>
+  </header>
+  <nav class="acts5" id="acts" aria-label="Missions"></nav>
+
+  <div class="theatre" id="th">
+    <div class="val" aria-hidden="true"></div><div class="curt l" aria-hidden="true"></div><div class="curt r" aria-hidden="true"></div>
+    <div class="front" id="front"></div>
+    <div class="play" id="play" aria-live="polite"></div>
+  </div>
+
+  <div id="under"></div>
+</div>
+<script>
+(function(){
+var S=Salon,esc=S.esc;
+/* m: mission, s: target length, plan: [step, model phrase], struct: [label, pattern], q: [audience question, one possible answer] */
+var M={
+a1:{m:"Me présenter, présenter mon projet",s:60,en:"A stranger at a conference asks what you do. One minute: you, your work, one project, and why it matters to you.",
+ plan:[["Qui je suis","Je travaille à Lausanne depuis plusieurs années."],["Ce que je fais","Je m'occupe du développement de nouveaux marchés."],["Mon projet","En ce moment, je prépare un lancement. J'y pense jour et nuit !"],["Pourquoi ça compte","C'est un projet auquel je tiens beaucoup."],["Passer la parole","Et vous, de quoi est-ce que vous vous occupez ?"]],
+ struct:[["un pronom y ou en",/\b(j'y|j'en|nous y|nous en|on y|on en|vous en|vous y)\b/],["depuis / pendant / dans",/\b(depuis|pendant|dans)\b/],["un verbe avec se",/\b(je me|nous nous|on se|se)\b/],["une question",/est-ce que|qu'est-ce|et vous/]],
+ q:[["Depuis combien de temps est-ce que vous vivez en Suisse ?","J'y vis depuis plusieurs années, et je m'y plais beaucoup."],["Vous travaillez avec qui, au quotidien ?","Avec une petite équipe. Je lui parle tous les matins."],["Qu'est-ce qui vous plaît le plus dans votre travail ?","Ce qui me plaît, c'est de partir de zéro et de voir le projet grandir."],["Vous parlez souvent français au travail ?","Pas encore assez, mais je m'y mets sérieusement."],["Votre projet, il sort quand ?","S'il n'y a pas d'imprévu, il sortira dans quelques mois."],["Et si je veux en savoir plus, je vous écris où ?","Voici ma carte. Écrivez-moi, je vous répondrai rapidement."]]},
+a2:{m:"Convaincre avec des conditions",s:90,en:"You want a partner to say yes. State what you want, under which conditions, what would happen without the deal, and what you would do in their place.",
+ plan:[["Ce que je propose","J'aimerais que nous travaillions ensemble sur ce lancement."],["Mes conditions","Nous sommes prêts à signer, à condition que les délais soient respectés."],["Le risque","Au cas où les ventes seraient plus faibles, nous réduirions les volumes."],["Une leçon du passé","Si nous avions commencé plus tôt, nous aurions évité ce retard."],["Conclure","À votre place, je n'attendrais pas. Il faudrait que nous décidions cette semaine."]],
+ struct:[["que + subjonctif",/\b(il faut|il faudrait|j'aimerais|je voudrais|je veux|à condition|pour|bien|avant|à moins|je doute) qu/],["si + imparfait ou plus-que-parfait",/\bsi (j'|je|tu|il|on|nous|vous|ils|elle|elles|le|la|les)/],["un conditionnel",/\b\w+(rais|rait|rions|riez|raient)\b/],["au cas où",/au cas où/]],
+ q:[["Et si nous refusions, que feriez-vous ?","Nous chercherions un autre partenaire, mais je préférerais vraiment que ce soit vous."],["Qu'est-ce qui vous fait croire que ça marchera ?","Rien n'est certain, mais les premiers tests sont bons, et je doute que le marché change d'ici là."],["Vous accepteriez de baisser le prix ?","Oui, à condition que vous vous engagiez sur deux ans."],["Pourquoi est-ce que vous n'êtes pas venus nous voir plus tôt ?","Nous aurions dû le faire, vous avez raison. Il fallait d'abord que le produit soit prêt."],["Que se passera-t-il si le produit est en retard ?","Au cas où il y aurait un retard, vous seriez prévenus un mois à l'avance."],["À ma place, vous signeriez aujourd'hui ?","À votre place, je relirais le contrat ce soir et je signerais demain matin."]]},
+a3:{m:"Présenter un plan et son budget",s:120,en:"The committee gives you two minutes. Goal, steps, who does what, budget, and the decision you need today.",
+ plan:[["L'objectif","L'objectif est simple : être rentables d'ici la fin de l'année."],["Les étapes","Dans un premier temps, on teste. Ensuite, on élargit. Enfin, on évalue."],["Qui fait quoi","Nous ferons faire l'étude de marché par une agence."],["Le budget","Compte tenu des coûts, nous prévoyons une marge plus faible la première année."],["La décision attendue","Ce que nous vous demandons aujourd'hui, c'est un feu vert pour la phase de test."]],
+ struct:[["des étapes : d'abord, ensuite, enfin",/d'abord|dans un premier temps|ensuite|puis|enfin/],["faire + infinitif",/\b(fais|fait|faisons|font|ferai|ferons|fera|faire) (faire|\w+er|\w+ir)\b/],["un chiffre",/\d|pour cent|mille|million|cent/],["compte tenu de, grâce à, en raison de",/compte tenu|grâce|en raison|étant donné/]],
+ q:[["Combien est-ce que ça va coûter, au total ?","Je vous donne un ordre de grandeur maintenant, et le chiffre exact par écrit demain."],["Pourquoi passer par une agence ?","Parce qu'elle connaît le marché, et que nous gagnerons trois mois."],["Quand est-ce qu'on atteint le seuil de rentabilité ?","D'après nos calculs, au bout de dix-huit mois."],["Et si le chiffre d'affaires est inférieur aux prévisions ?","Dans ce cas, nous arrêtons après la phase de test. Le risque est limité."],["Qui est responsable du projet ?","C'est moi. Je vous ferai parvenir un point chaque mois."],["Vous pourriez résumer votre demande en une phrase ?","Oui : nous avons besoin de votre feu vert pour tester pendant six mois."]]},
+a4:{m:"Raconter, puis prendre position",s:180,en:"Tell a story from the news or your own past in three minutes, separate fact from rumour, then say what you think and why someone might disagree.",
+ plan:[["Planter le décor","Tout a commencé il y a quelques années, dans une petite ville."],["Les faits","Ce qu'on sait, c'est que l'entreprise a fermé du jour au lendemain."],["Ce qui se dit","Selon la presse, le directeur aurait été au courant."],["Mon avis","À mon avis, le vrai problème est ailleurs."],["L'autre point de vue, puis conclure","Certains diront que j'exagère. Il n'en reste pas moins que personne n'a réagi."]],
+ struct:[["passé composé et imparfait",/\b(était|étaient|avait|avaient|faisait|voulait)\b/],["une rumeur au conditionnel",/\b(aurait|auraient|serait|seraient)\b/],["mon avis",/à mon avis|selon moi|je trouve|je pense|je ne pense pas/],["une concession",/certains|cependant|pourtant|certes|même si|bien que|il n'en reste/]],
+ q:[["Comment est-ce que vous pouvez en être sûr ?","Je ne le suis pas. C'est ce que dit la presse, et j'attends la suite de l'enquête."],["Vous n'êtes pas un peu sévère ?","Peut-être, mais il faut que quelqu'un pose la question."],["Et vous, qu'est-ce que vous auriez fait ?","J'aurais prévenu tout le monde dès le premier jour."],["Est-ce que cette histoire pourrait se répéter ?","Malheureusement oui, à moins que les règles ne changent."],["Vous parlez d'un scandale, le mot n'est pas trop fort ?","Vous avez raison, disons plutôt une erreur grave."],["Quelle leçon est-ce que vous en tirez ?","Qu'il vaut mieux une vérité difficile qu'un silence confortable."]]},
+a5:{m:"La grande présentation",s:300,en:"Five minutes, standing up, as if the room were full. Your own subject: a plan, an idea, a product. This is the talk the four other acts prepared you for.",
+ plan:[["Accrocher la salle","Je vais vous poser une question à laquelle personne ne veut répondre."],["Le problème","Aujourd'hui, tout le monde s'en plaint, mais personne n'en parle."],["Ma proposition","Voici ce que je vous propose, en trois points."],["La preuve","Prenons un exemple concret."],["Les objections","Vous me direz que c'est risqué. C'est vrai, à condition de ne rien préparer."],["L'image finale et l'appel","Si nous attendons que tout soit parfait, nous attendrons longtemps. Commençons lundi."]],
+ struct:[["des étapes claires",/premièrement|d'abord|ensuite|enfin|en trois points/],["un exemple",/par exemple|prenons|imaginez/],["une concession",/vous me direz|certes|c'est vrai|bien que|même si|cependant|pourtant/],["que + subjonctif",/\b(il faut|il faudrait|pour|avant|bien|à condition|jusqu'à ce|j'aimerais|je voudrais) qu/],["un appel à agir",/commençons|allons-y|je vous invite|je vous propose/]],
+ q:[["C'est intéressant, mais en quoi est-ce différent de ce qui existe déjà ?","La différence, c'est que nous partons du besoin des clients, pas du produit."],["Quel est le plus grand risque, selon vous ?","Le plus grand risque serait de ne rien faire."],["Vous avez déjà essayé, ou c'est encore une idée ?","Nous avons fait un premier test, et les résultats nous encouragent à continuer."],["Je ne suis pas convaincu. Donnez-moi une seule bonne raison.","Parce que dans deux ans, quelqu'un d'autre l'aura fait à notre place."],["Combien de personnes est-ce que ça concerne ?","Je préfère ne pas inventer un chiffre. Je vous l'envoie cet après-midi."],["Vous pouvez reformuler votre deuxième point ? J'ai eu du mal à suivre.","Bien sûr. En d'autres termes, on commence petit et on apprend vite."],["Et concrètement, qu'est-ce que vous attendez de nous ?","Que vous testiez avec nous pendant un mois. Rien de plus."]]}
+};
+/* French spacing: no line break before ? ! : ; » or after « */
+function nb(t){return t.replace(/ ([?!:;»])/g,"\u00a0$1").replace(/« /g,"«\u00a0");}
+Object.keys(M).forEach(function(k){M[k].plan=M[k].plan.map(function(p){return p.map(nb);});M[k].q=M[k].q.map(function(p){return p.map(nb);});});
+var RESCUE=["Comment dire…","Autrement dit, …","Le mot m'échappe, mais c'est une sorte de…","Ce que je veux dire, c'est que…","Permettez-moi de reformuler.","Pour vous donner un exemple, …","J'y reviendrai dans un instant.","L'essentiel, c'est que…"];
+var BUY=["C'est une bonne question.","Si je comprends bien, vous me demandez si…","Laissez-moi réfléchir une seconde.","Je n'ai pas le chiffre en tête, je vous l'envoie demain."];
+var CR=["J'ai suivi mon plan","J'ai continué quand un mot me manquait","Mes phrases étaient complètes","Ma voix était claire et calme","J'ai compris les questions"];
+
+var id=new URLSearchParams(location.search).get("a");if(!M[id])id=S.act().id;
+var m=M[id],u=S.unitOf(id),$=function(i){return document.getElementById(i);},th=$("th"),front=$("front"),play=$("play"),under=$("under");
+var REC=window.SpeechRecognition||window.webkitSpeechRecognition,canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+var R={},live=false;
+function mmss(n){return Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");}
+function log(){return S.read().scene||[];}
+$("acts").innerHTML=S.UNITS.map(function(x){return '<a href="?a='+x.id+'"'+(x.id===id?' aria-current="page"':'')+'>'+x.t.replace("Acte ","")+" · "+esc(M[x.id].m)+(S.actInfo(x.id).oral?" ✓":"")+"</a>";}).join("");
+function hear(t,slow){return S.canSpeak?'<button type="button" data-hear="'+esc(t)+'"'+(slow?" data-slow":"")+' aria-label="Écouter">▶</button>':"";}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-hear]");if(b)S.say(b.getAttribute("data-hear"),b.hasAttribute("data-slow")?.7:.95);var a=e.target.closest("[data-card]");if(a){var p=m.plan[+a.dataset.card];S.srs.add(S.lessonsOf(id)[0].slug,"scene:"+p[1],{q:"🗣 "+m.m+" · "+p[0],a:p[1],k:"o"});a.textContent="✓";a.disabled=true;S.toast("Ajoutée à la révision orale.");}});
+
+/* ---------------------------------------------------------------- 1. les coulisses */
+function backstage(){
+  stopAll();th.classList.remove("open");play.innerHTML="";
+  front.innerHTML='<p>'+esc(u.t)+' · '+mmss(m.s)+'</p><h2>'+esc(m.m)+'</h2><button type="button" class="bt g" id="go">Lever le rideau</button><p class="mini" style="font-size:14px">'+(canRec?"Votre voix est enregistrée sur cet appareil seulement.":"Ce navigateur n'enregistre pas la voix : le chronomètre suffit.")+'</p>';
+  var L=log().filter(function(x){return x.a===id;}).slice(-8);
+  under.innerHTML='<section class="box"><h2>En coulisses</h2><p lang="en">'+esc(m.en)+'</p><p class="mini" lang="en">Take three minutes. Say each phrase once, then change it so it is about you. ▶ plays the model, + keeps it in your review deck.</p><ol class="pl">'+
+    m.plan.map(function(p,i){return '<li><b>'+esc(p[0])+'</b><div class="ph"><span>'+esc(p[1])+'</span>'+hear(p[1])+'<button type="button" data-card="'+i+'" aria-label="Ajouter à la révision">+</button></div></li>';}).join("")+'</ol></section>'+
+    '<section class="box"><h2>Mes mots-clés</h2><p class="mini" lang="en">Key words only, no sentences. Reading a text aloud is not speaking. They stay on this device.</p><textarea id="kw" lang="fr" aria-label="Mes mots-clés"></textarea>'+
+    (REC?'<label class="togg"><input type="checkbox" id="lv"><span lang="en">Also transcribe my talk to check which structures I used. The browser may send the audio to Google or Apple to do this. Works best in Chrome on a computer.</span></label>':'')+'</section>'+
+    (L.length?'<section class="box"><h2>Mes représentations</h2><div class="hist">'+L.map(function(x){return '<div><i style="height:'+Math.max(8,Math.round(80*Math.min(1,x.n/m.s)))+'px"></i>'+mmss(x.n)+'<br>'+esc(x.d.slice(8)+"."+x.d.slice(5,7))+'</div>';}).join("")+'</div><p class="mini" lang="en">Same talk, several times: each run gets smoother. Repeating a talk is one of the surest ways to build fluency.</p></section>':"");
+  var k=$("kw"),KK="salon-scene-kw-"+id;k.value=S.get(KK,"");k.oninput=function(){S.put(KK,k.value);};
+  if($("lv"))$("lv").checked=live,$("lv").onchange=function(){live=this.checked;};
+  $("go").onclick=curtain;
+}
+
+/* ---------------------------------------------------------------- 2. en scène */
+var wake=null;
+function stopAll(){clearInterval(R.tick);S.stop();if(R.sr){R.sr.stopd=true;try{R.sr.stop();}catch(e){}}if(R.mr&&R.mr.state!=="inactive")try{R.mr.stop();}catch(e){}if(R.st)R.st.getTracks().forEach(function(t){t.stop();});if(wake){try{wake.release();}catch(e){}wake=null;}}
+function curtain(){
+  $("go").disabled=true;S.stop();
+  if(!canRec)return onstage(null);
+  navigator.mediaDevices.getUserMedia({audio:true}).then(onstage).catch(function(){S.toast("Micro non autorisé : on joue sans enregistrement.",3500);onstage(null);});
+}
+function onstage(st){
+  if(R.url)URL.revokeObjectURL(R.url);
+  R={st:st,t0:Date.now(),chunks:[],text:"",step:0};
+  if(st)try{R.mr=new MediaRecorder(st);R.mr.ondataavailable=function(e){if(e.data.size)R.chunks.push(e.data);};R.mr.start(1000);}catch(e){R.mr=null;}
+  if(live&&REC)listen();
+  if("wakeLock" in navigator)navigator.wakeLock.request("screen").then(function(w){wake=w;}).catch(function(){});
+  under.innerHTML="";th.classList.add("open");
+  play.innerHTML='<div class="clock" id="ck">0:00</div><div class="cue" id="cue"></div><div class="rescue" id="rs" hidden></div><div class="rowb"><button type="button" class="bt" id="nx">Point suivant →</button><button type="button" class="bt" id="tr">Trou de mémoire ?</button></div><div class="rowb"><button type="button" class="bt g" id="fin">J\'ai terminé</button></div><p class="mini">'+(R.mr?"● Enregistrement · ":"")+"objectif "+mmss(m.s)+'</p>';
+  cue();
+  $("nx").onclick=function(){if(R.step<m.plan.length-1)R.step++;cue();};
+  $("tr").onclick=function(){var x=RESCUE[Math.floor(Math.random()*RESCUE.length)];$("rs").hidden=false;$("rs").textContent="« "+x+" »";};
+  $("fin").onclick=finish;
+  R.tick=setInterval(function(){var n=(Date.now()-R.t0)/1000,c=$("ck");if(!c)return;c.textContent=mmss(n);c.classList.toggle("over",n>m.s*1.2);},250);
+  th.scrollIntoView({block:"start"});
+}
+function cue(){var kw=S.get("salon-scene-kw-"+id,"");$("cue").innerHTML=esc(m.plan[R.step][0])+(kw?'<small>'+esc(kw).replace(/\n/g," · ")+'</small>':'');$("rs").hidden=true;$("nx").hidden=R.step>=m.plan.length-1;}
+function listen(){
+  var r=R.sr=new REC(),me=R;r.lang="fr-FR";r.continuous=true;r.interimResults=false;
+  r.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)me.text+=" "+e.results[i][0].transcript;};
+  r.onend=function(){if(!r.stopd)try{r.start();}catch(e){}};r.onerror=function(e){if(/not-allowed|service/.test(e.error))r.stopd=true;};
+  try{r.start();}catch(e){}
+}
+function finish(){
+  R.n=Math.round((Date.now()-R.t0)/1000);clearInterval(R.tick);
+  if(R.sr){R.sr.stopd=true;try{R.sr.stop();}catch(e){}}
+  var me=R;
+  if(R.mr&&R.mr.state!=="inactive"){R.mr.onstop=function(){me.url=URL.createObjectURL(new Blob(me.chunks,{type:me.mr.mimeType||"audio/webm"}));me.ext=/mp4/.test(me.mr.mimeType)?"m4a":"webm";var a=$("aud");if(a){a.src=me.url;$("dl").href=me.url;$("dl").download="la-scene-"+S.today()+"."+me.ext;}};R.mr.stop();}
+  if(R.st)R.st.getTracks().forEach(function(t){t.stop();});
+  R.qs=m.q.slice().sort(function(){return Math.random()-.5;}).slice(0,3);R.qi=0;
+  play.innerHTML='<div class="cue">Merci !<small>'+mmss(R.n)+' de français. La salle a trois questions.</small></div><div class="rowb"><button type="button" class="bt g" id="qgo">Écouter la première question</button><button type="button" class="bt" id="qno">Passer</button></div>';
+  $("qgo").onclick=question;$("qno").onclick=review;
+}
+
+/* ---------------------------------------------------------------- 3. les questions du public */
+function question(){
+  if(R.qi>=R.qs.length)return review();
+  var q=R.qs[R.qi],left=30,shown=!S.canSpeak;
+  play.innerHTML='<p class="mini" style="margin:0">Question '+(R.qi+1)+' sur 3</p><div class="cue" id="qt">'+(shown?esc(q[0]):"🙋 …")+'</div><div class="clock" id="qc" style="font-size:54px">30</div><div class="rescue">Pour gagner du temps : «\u00a0'+esc(BUY[R.qi%BUY.length])+'\u00a0»</div>'+
+    '<div class="rowb">'+(S.canSpeak?'<button type="button" class="bt" id="qr">Pardon ? (plus lentement)</button><button type="button" class="bt" id="qs">Voir la question</button>':'')+'<button type="button" class="bt g" id="qa">J\'ai répondu</button></div>';
+  function count(){clearInterval(R.tick);R.tick=setInterval(function(){left--;var c=$("qc");if(!c||left<0){clearInterval(R.tick);return;}c.textContent=left;},1000);}
+  if(S.canSpeak){S.say(q[0],1.08,count);$("qr").onclick=function(){S.say(q[0],.72);};$("qs").onclick=function(){$("qt").textContent=q[0];this.hidden=true;};}else count();
+  $("qa").onclick=function(){
+    clearInterval(R.tick);S.stop();
+    play.innerHTML='<div class="cue">'+esc(q[0])+'<small>Une réponse possible</small></div><div class="rescue">'+esc(q[1])+'</div><div class="rowb">'+(S.canSpeak?'<button type="button" class="bt" data-hear="'+esc(q[1])+'">▶ Écouter</button>':'')+'<button type="button" class="bt" id="qk">+ Révision</button><button type="button" class="bt g" id="qn">'+(R.qi<2?"Question suivante":"La critique")+'</button></div>';
+    $("qk").onclick=function(){S.srs.add(S.lessonsOf(id)[0].slug,"scene:"+q[0],{q:"🗣 "+q[0],a:q[1],k:"o"});this.textContent="✓ En révision";this.disabled=true;};
+    $("qn").onclick=function(){R.qi++;question();};
+  };
+}
+
+/* ---------------------------------------------------------------- 4. la critique */
+function review(){
+  S.stop();clearInterval(R.tick);
+  var marks=[0,0,0,0,0],words=R.text.trim().split(/\s+/).filter(Boolean).length,low=R.text.toLowerCase().replace(/’/g,"'");
+  play.innerHTML='<div class="cue">Rideau.<small>'+(R.n>=m.s*.8?"Vous avez tenu "+mmss(R.n)+". Bravo !":"Vous avez parlé "+mmss(R.n)+". La prochaine fois, visez "+mmss(m.s)+".")+'</small></div><div class="rowb"><button type="button" class="bt g" id="re">Rejouer</button><a class="bt" href="/french/#'+id+'">Retour au Salon</a></div>';
+  under.innerHTML='<section class="box"><h2>La critique</h2>'+
+    (R.mr?'<p lang="en">Listen back once, all the way. You are listening for one thing to improve, not ten.</p><audio id="aud" controls'+(R.url?' src="'+R.url+'"':'')+'></audio><p class="mini" lang="en">This recording disappears when you leave the page. <a id="dl"'+(R.url?' href="'+R.url+'" download="la-scene-'+S.today()+'.'+R.ext+'"':'')+'>Télécharger</a></p>':'')+
+    '<div class="crit" id="cr">'+CR.map(function(c,i){return '<div><span>'+c+'</span><span role="group" aria-label="'+esc(c)+'">'+[1,2,3,4].map(function(n){return '<button type="button" data-c="'+i+'" data-n="'+n+'" aria-pressed="false">'+n+'</button>';}).join("")+'</span></div>';}).join("")+'</div><p class="mini">1 : pas encore · 4 : oui, vraiment</p><div id="tip"></div></section>'+
+    '<section class="box"><h2>À placer la prochaine fois</h2>'+(words>5?'<p class="mini">'+words+' mots reconnus, environ '+Math.round(words/(R.n/60))+' par minute. En vert : ce que le navigateur a repéré, sans garantie.</p>':'<p class="mini" lang="en">Did you use each of these? If not, choose one and play again.</p>')+
+    '<div class="tk">'+m.struct.map(function(x){return '<span class="'+(words>5&&x[1].test(low)?"y":"")+'">'+esc(x[0])+'</span>';}).join("")+'</div>'+(words>5?'<details style="margin-top:12px"><summary>Lire la transcription</summary><p>'+esc(R.text.trim())+'</p></details>':'')+'</section>';
+  S.mut(function(s){s.scene=(s.scene||[]).concat([{a:id,d:S.today(),n:R.n}]).slice(-60);});
+  if(R.n>=m.s*.5)S.checkpoint(id,{o:1});
+  S.xp(Math.min(80,20+Math.round(R.n/5)));
+  var TIP=["Next time, keep the plan to one word per point and press « Point suivant » only when you have finished the idea.","Learn two rescue phrases by heart: « Comment dire… » and « Ce que je veux dire, c'est que… ». They keep you in French while you search.","Slow down and finish each sentence before you start the next. Short sentences are fine.","Breathe at each full stop. A two-second pause feels long to you and normal to the room.","Do ten minutes of <a href=\"/french/parler/#ecoute\">Écoute</a> without looking at the text, then come back to the questions."];
+  $("cr").onclick=function(e){var b=e.target.closest("button");if(!b)return;var c=+b.dataset.c;marks[c]=+b.dataset.n;$("cr").querySelectorAll('[data-c="'+c+'"]').forEach(function(x){x.setAttribute("aria-pressed",x===b);});
+    if(marks.every(Boolean)){var lo=marks.indexOf(Math.min.apply(null,marks));$("tip").innerHTML='<div class="rescue" style="margin-top:12px" lang="en"><b>One thing for next time.</b> '+TIP[lo]+'</div>';S.mut(function(s){var x=s.scene[s.scene.length-1];x.m=marks;});}};
+  $("re").onclick=function(){backstage();th.scrollIntoView();};
+}
+window.addEventListener("pagehide",stopAll);
+backstage();
+})();
+</script>
+</body>
+</html>
