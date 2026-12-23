@@ -71,7 +71,7 @@ npm install
 npm run build
 ```
 
-Then commit `assets/app.js` along with your change. GitHub Pages serves the repository as it is;
+Then commit `assets/app.js` along with your change, and bump its `?v=` in `index.html` so returning visitors get the new words. GitHub Pages serves the repository as it is;
 there is no build step on the server.
 
 ## History
