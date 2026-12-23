@@ -35,7 +35,7 @@ export const COPY = {
       'The surname is pronounced PEH-lykh, with the kh of “loch”. The management is not taking further questions.'
     ],
     elsewhereH: 'Elsewhere in the building',
-    curtainT: 'The other curtain', curtainD: '559 lights on a garden fence, and one casualty.',
+    curtainT: 'The New Year light show', curtainD: '559 lights on a garden fence, and one casualty.',
     archive1T: 'Pelykh was here', archive1D: 'The 2025 production. One photograph of a table, in two languages.',
     archive2T: 'The mountain table', archive2D: 'The 2026 revival, with a movable sun and a carving knife. Closed after twenty minutes.',
     courseT: 'Education department', courseD: 'A secret crash-course for young curious minds.',
@@ -78,7 +78,7 @@ export const COPY = {
       'Прізвище вимовляється Пе́лих, з наголосом на «е». Більше запитань адміністрація не приймає.'
     ],
     elsewhereH: 'Ще в цій будівлі',
-    curtainT: 'Інша завіса', curtainD: '559 вогників на садовому паркані й одна втрата. Англійською.',
+    curtainT: 'Новорічне світлове шоу', curtainD: '559 вогників на садовому паркані й одна втрата. Англійською.',
     archive1T: 'Тут був Пелих', archive1D: 'Постановка 2025 року. Одна фотографія стола, двома мовами.',
     archive2T: 'Стіл у горах', archive2D: 'Відновлена версія 2026 року, з рухомим сонцем і ножем для різьблення. Зійшла зі сцени за двадцять хвилин.',
     courseT: 'Освітній відділ', courseD: 'Таємний експрес-курс для юних допитливих умів.',
