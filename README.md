@@ -16,6 +16,7 @@ Switching to Ukrainian changes their costumes to П Е Л И Х and sends K on p
 | `src/voice.js` | The singing (Web Audio formant synthesis) and the score |
 | `src/copy.js` | Every word on the page, in English and Ukrainian |
 | `src/glyphs.js` | Letter outlines, generated from the font by `src/gen-glyphs.mjs` |
+| `light-curtain/` | **559 lights, one casualty**: the story of the light curtain on the garden fence. Plain HTML; `curtain.js` draws the 20 by 28 curtain and its acts |
 | `archive/` | Earlier versions of the home page, kept for history |
 | `valuation-course/` | The Young Investor's Guide: six interactive missions. Plain HTML and JS, no build step; all course text is in `app.js` |
 | `french/` | **Le Salon**, the family French practice room (`/french/`). See "Le Salon" below |

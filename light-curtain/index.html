@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>559 lights, one casualty. Pelykh</title>
+<meta name="description" content="Christmas lights on a garden fence: 20 plastic tubes, 559 LEDs and Pac-Man on the programme. There should be 560 LEDs.">
+<meta property="og:title" content="559 lights, one casualty">
+<meta property="og:description" content="Christmas lights on a garden fence: 20 plastic tubes, 559 LEDs and Pac-Man on the programme. There should be 560 LEDs.">
+<meta property="og:image" content="https://pelykh.co/light-curtain/images/poster.png">
+<meta property="og:url" content="https://pelykh.co/light-curtain/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#160826">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23160826'/%3E%3Cpath d='M8 26V6h9a7 7 0 0 1 0 14h-3v6z' fill='%23f5b301'/%3E%3Ccircle cx='12.5' cy='11' r='3' fill='%23fff'/%3E%3Ccircle cx='19.5' cy='11' r='3' fill='%23fff'/%3E%3Ccircle cx='13.3' cy='11.6' r='1.4'/%3E%3Ccircle cx='20.3' cy='11.6' r='1.4'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/rubik-mono-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Rubik Mono One"; src: url(../assets/fonts/rubik-mono-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; src: url(../assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 700; src: url(../assets/fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+
+  :root {
+    --plum: #160826;
+    --paper: #dce8b0;
+    --ink: #2330d8;
+    --pink: #ff3d8b;
+    --saffron: #f5b301;
+    --cream: #fff6e0;
+    --poster: "Rubik Mono One", "Arial Black", Impact, sans-serif;
+    --book: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --pad: clamp(1.1rem, 5vw, 4.5rem);
+    --text: clamp(1.4rem, 2.3vw, 1.95rem);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body { margin: 0; background: var(--plum); color: var(--cream); font-family: var(--book); font-weight: 500; font-size: var(--text); line-height: 1.22; overflow-x: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: inherit; text-underline-offset: .15em; }
+  img, video { display: block; width: 100%; height: auto; }
+  p { margin: 0; text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--saffron); outline-offset: 4px; }
+
+  /* ---------------- the curtain ---------------- */
+  .house { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: clamp(.7rem, 2vw, 1.3rem) var(--pad); font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+  .bar a { text-decoration: none; }
+  .bar a:hover { text-decoration: underline; }
+  .bar time { font-size: .85em; opacity: .85; white-space: nowrap; }
+  .hang { position: relative; flex: 1 1 0; min-height: 270px; }
+  .hang canvas, .fault canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .footlights { text-align: center; padding: .6rem var(--pad) clamp(2rem, 5vh, 3rem); }
+  h1 { font-family: var(--poster); font-weight: 400; margin: 0 0 1.1rem; font-size: clamp(1.75rem, 5.6vw, 4.6rem); line-height: .95; letter-spacing: -.03em; text-shadow: .055em .055em 0 var(--pink); text-wrap: balance; }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem .7rem; }
+  .pill {
+    font-family: var(--poster); font-size: clamp(.74rem, 1.4vw, .9rem); line-height: 1; padding: .95em 1.15em; border-radius: 999px;
+    border: 2px solid var(--cream); background: none; transition: transform .12s ease;
+  }
+  .pill:hover { transform: translateY(-2px) rotate(-1.5deg); }
+  .pill:active { transform: translateY(2px); }
+  .pill[aria-pressed="true"], .pill.go { background: var(--saffron); color: var(--plum); border-color: var(--saffron); box-shadow: 4px 4px 0 var(--pink); }
+
+  .marquee {
+    background: var(--pink); color: var(--plum); font-family: var(--poster); font-size: clamp(1rem, 2.4vw, 1.5rem); line-height: 1.3;
+    white-space: nowrap; overflow: hidden; padding: .7em 0; transform: rotate(-1.2deg) scale(1.04); position: relative; z-index: 2; box-shadow: 0 6px 0 var(--ink);
+  }
+  .marquee div { display: inline-flex; animation: slide 40s linear infinite; }
+  .marquee span { padding-right: .5em; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------------- the playbill ---------------- */
+  .playbill { background: var(--paper); color: var(--ink); overflow: hidden; }
+  .sheet { padding: clamp(3.5rem, 8vw, 6.5rem) var(--pad); }
+  h2 { font-family: var(--poster); font-weight: 400; margin: 0; font-size: clamp(2.1rem, 8.6vw, 7.4rem); line-height: .9; letter-spacing: -.03em; text-shadow: .055em .055em 0 var(--pink); }
+  figure { margin: 0; }
+  figcaption { font-style: italic; font-size: .86em; margin-top: .6rem; }
+
+  .opening p { max-width: 34ch; }
+  .opening p:first-child { font-size: clamp(1.8rem, 4vw, 3.3rem); line-height: 1.08; max-width: 25ch; font-style: italic; }
+  .opening p + p { margin: 1.6rem 0 0 clamp(0rem, 16vw, 16rem); }
+  .night { margin: clamp(1.8rem, 4vw, 3rem) calc(-1 * var(--pad)) 0; }
+  .night video { background: #000; }
+  .night figcaption { padding: 0 var(--pad); }
+  .day { margin: 0 calc(-1 * var(--pad)); }
+  .opening .day { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+  .day img { min-height: 200px; object-fit: cover; object-position: 68% 50%; }
+  .day figcaption { padding: 0 var(--pad); }
+
+  .cast { list-style: none; margin: clamp(2.2rem, 5vw, 4rem) 0 0; padding: 0; display: grid; gap: clamp(1.8rem, 4vw, 3.2rem); }
+  .cast li { max-width: 38ch; }
+  .cast li:nth-child(even) { margin-left: clamp(0rem, 24vw, 26rem); }
+  .cast li:nth-child(3) { margin-left: clamp(0rem, 9vw, 9rem); }
+  .cast b { display: block; font-family: var(--poster); font-weight: 400; font-size: clamp(1.4rem, 3.3vw, 2.6rem); line-height: 1; letter-spacing: -.02em; color: var(--c); text-shadow: .06em .06em 0 var(--ink); margin-bottom: .35em; }
+  .cast li:nth-child(1) { --c: #ff4f9a; }
+  .cast li:nth-child(2) { --c: #19b98d; }
+  .cast li:nth-child(3) { --c: #ff7a1a; }
+  .cast li:nth-child(4) { --c: var(--plum); --ink: var(--pink); }
+  .cast li:nth-child(4) { color: #2330d8; }
+
+  .drama { background: var(--plum); color: var(--cream); }
+  .scene { margin-top: clamp(3rem, 7vw, 5.5rem); }
+  .scene p { max-width: 36ch; }
+  .scene h3 { font-family: var(--poster); font-weight: 400; margin: 0 0 .6em; font-size: clamp(1.4rem, 3.6vw, 2.8rem); line-height: 1; letter-spacing: -.02em; color: var(--saffron); }
+  .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.8rem, 5vw, 5rem); align-items: center; }
+  .split.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .split.flip figure { order: -1; }
+  .split img { max-height: 34rem; object-fit: cover; object-position: 50% 70%; }
+  .faultbox { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .fault { position: relative; height: clamp(190px, 26vw, 340px); margin: 0 calc(-1 * var(--pad)); }
+  .faultbox .pill { display: block; margin: 1.2rem auto 0; }
+  .shorts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(2.4rem, 5vw, 4rem); }
+
+  .bill { background: var(--pink); color: var(--plum); }
+  .bill h2 { color: var(--paper); text-shadow: .055em .055em 0 var(--plum); }
+  .bill .cols { margin-top: clamp(1.8rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.4rem clamp(2rem, 6vw, 6rem); }
+  .bill .cols p { max-width: 36ch; }
+  .drawn { margin-top: clamp(2rem, 5vw, 3.5rem); max-width: 1100px; }
+  .photos { margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: clamp(1.4rem, 3vw, 2.4rem); }
+
+  .rules ul { list-style: none; margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding: 0; max-width: 40ch; display: grid; gap: 1.1rem; font-size: 1.1em; line-height: 1.16; }
+  .rules li { padding-left: 1.5em; position: relative; }
+  .rules li::before { content: "★"; position: absolute; left: 0; top: .08em; color: var(--pink); font-size: .9em; }
+  .rules li:nth-child(odd) { margin-left: clamp(0rem, 8vw, 7rem); }
+
+  footer { background: var(--ink); color: var(--paper); padding: 2rem var(--pad) 2.4rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: 1.2rem; }
+  footer .wink { font-style: italic; }
+
+  @media (min-width: 761px) { .cast b { white-space: nowrap; } }
+  @media (max-width: 760px) {
+    .split, .split.flip { grid-template-columns: minmax(0, 1fr); }
+    .split.flip figure { order: 0; }
+    .cast li:nth-child(n), .rules li:nth-child(odd), .opening p + p { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee div { animation: none; }
+    .pill { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="house">
+  <div class="bar"><a href="/">The One-Surname Theatre</a><time datetime="2026-12-23">23 December 2026</time></div>
+  <div class="hang"><canvas id="curtain" role="img" aria-label="A drawing of the light curtain: 20 tubes with 28 lights each, playing its patterns. The last light in the bottom right corner is missing."></canvas></div>
+  <div class="footlights">
+    <h1>559 lights, one casualty</h1>
+    <div class="acts" id="acts" role="group" aria-label="Choose what the curtain plays"></div>
+  </div>
+</header>
+
+<main class="playbill">
+  <div class="marquee" aria-hidden="true"><div><span></span><span></span></div></div>
+
+  <section class="sheet opening">
+    <p>I asked Claude for Christmas lights on my garden fence, with one instruction: “execute it with such coolness that neighbours would envy”.</p>
+    <p>Eighteen days later, 20 plastic tubes hang on the fence, with 559 LEDs inside and Pac-Man on the programme. There should be 560 LEDs. We will get to that.</p>
+    <figure class="day">
+      <img src="images/fence-by-day.jpg" width="1600" height="444" alt="The 20 tubes hanging on the garden fence in daylight">
+      <figcaption>By day it looks like plumbing.</figcaption>
+    </figure>
+    <figure class="night">
+      <video src="images/night-show.mp4" poster="images/night-show.jpg" width="1920" height="800" muted loop playsinline controls preload="none" data-film aria-label="The light curtain at night, showing each of its 18 patterns for two seconds"></video>
+      <figcaption>By night, a ghost chases Pac-Man across my garden.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sheet company" style="padding-top:0">
+    <h2>The company</h2>
+    <ul class="cast">
+      <li><b>Me.</b> The hands. Soldering, wiring, silicone, shopping.</li>
+      <li><b>Claude Opus 5.5.</b> Head of design. Did the parts list, the wiring diagram and an illustrated assembly guide. The first edition of the guide was for a project we were no longer building.</li>
+      <li><b>Claude Opus 5.6.</b> Electrician without hands. Told me what to measure, set up the controller over my home network, drew our own patterns and wrote a camera app to watch the result. Also drafted this page.</li>
+      <li><b>LED number 1.</b> The villain.</li>
+    </ul>
+  </section>
+
+  <section class="sheet drama">
+    <h2>The drama</h2>
+
+    <article class="scene">
+      <div class="split">
+        <div>
+          <h3>The villain.</h3>
+          <p>First switch-on of the right half: 280 LEDs, zero light. No bad smell, no sparks, nothing. Claude first told me dark was normal. It was not. Three hours of measuring later we had it: the very first LED was dead, and the signal has to pass through each one to reach the next. One dead LED, ten dark tubes. I cut it off, and the rest lit up.</p>
+        </div>
+        <figure>
+          <img src="images/solder-joint.jpg" width="1000" height="1127" loading="lazy" alt="A soldered strip end with white, green and red wires">
+          <figcaption>The culprit, photographed while we were still looking for it.</figcaption>
+        </figure>
+      </div>
+      <div class="faultbox">
+        <div class="fault"><canvas id="fault" role="img" aria-label="The curtain with its right half dark, because the first light in the chain is dead."></canvas></div>
+        <button type="button" class="pill go" id="cut">Cut off LED number 1</button>
+      </div>
+    </article>
+
+    <article class="scene split flip">
+      <div>
+        <h3>The ghost.</h3>
+        <p>In the middle of a very serious test in plain white, I saw green letters in the tubes. Claude confessed: “The green letters were me, not a fault, sorry!” It had been saying HELLO.</p>
+      </div>
+      <figure>
+        <video data-film src="images/rehearsal.mp4" poster="images/rehearsal.jpg" width="720" height="538" muted loop playsinline controls preload="none" aria-label="The tubes, coiled over two chairs indoors, lit in purple, green and blue"></video>
+        <figcaption>Dress rehearsal, indoors.</figcaption>
+      </figure>
+    </article>
+
+    <div class="scene shorts">
+      <article>
+        <h3>The whisky.</h3>
+        <p>You clean solder joints with alcohol. I asked if whisky would do. Claude: “Save the whisky for the toast!”</p>
+      </article>
+      <article>
+        <h3>The camera.</h3>
+        <p>Claude’s app let it watch the curtain through my MacBook. It crashed after about a minute. Once fixed, its first good picture was of me. That evening in the garden it was me again, standing in front of the curtain. Once I moved, Claude decided that Pac-Man looked like two yellow bars, and redrew him over Wi-Fi.</p>
+      </article>
+      <article>
+        <h3>The mystery.</h3>
+        <p>The controller restarted by itself at least three times while we were loading the show. During the tuning in the garden, not once. Nobody has confessed.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sheet bill">
+    <h2>On the bill tonight</h2>
+    <div class="cols">
+      <p>The original plan was the Swiss Alps in lights: Eiger, Mönch, Jungfrau, Matterhorn. The Alps did not survive rehearsals. Now we have Pac-Man, a pair of eyes that watches you, a candy cane, a snowstorm, a strand of DNA and eight flags. The equalizer danced to every noise I made, and was let go the same evening.</p>
+      <p>I asked for our own patterns at 09:09 on the morning of the 23rd. By 09:18 the first 18 were on the controller. The full show runs about five minutes, on repeat, every evening from 18:30 to 21:30. Latecomers are admitted.</p>
+    </div>
+    <figure class="drawn">
+      <img src="images/patterns.png" width="1580" height="740" loading="lazy" alt="Six patterns drawn as 20 columns of dots: Christmas tree, Pac-Man, 20 candles, Swiss flag, watching eyes and aurora">
+      <figcaption>Six of the acts, as first drawn. Yes, that Pac-Man is two yellow bars.</figcaption>
+    </figure>
+    <div class="photos">
+      <figure><img src="images/night-watching-eyes.jpg" width="1920" height="620" loading="lazy" alt="Two large green eyes on the curtain at night"><figcaption>The eyes. They watch the garden, and possibly the neighbours.</figcaption></figure>
+      <figure><img src="images/night-candy-cane.jpg" width="1920" height="620" loading="lazy" alt="Red and white candy cane stripes on the curtain at night"><figcaption>The candy cane. No calories.</figcaption></figure>
+      <figure><img src="images/night-swiss-flag.jpg" width="1920" height="620" loading="lazy" alt="The Swiss flag on the curtain at night"><figcaption>The Swiss flag, by way of apology to the Alps.</figcaption></figure>
+      <figure><img src="images/night-christmas-tree.jpg" width="1920" height="620" loading="lazy" alt="A green tree with coloured lights on the curtain at night"><figcaption>The Christmas tree.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sheet rules">
+    <h2>House rules</h2>
+    <ul>
+      <li>Want one? <a href="https://claude.ai/artifact/UZsQjV3rVuVvhHwoqiKFhX">The assembly guide</a> has the parts, the wires and the steps.</li>
+      <li>The box runs on 230 V. Unplug it before you open it, and if mains wiring is not your thing, call an electrician. This one is not a joke.</li>
+      <li>Light up every LED before you glue anything.</li>
+      <li>5% brightness is enough. We started at 25% and kept going down. At 45% I could not watch for long.</li>
+      <li>Whisky is for the toast.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 <a href="/">Pelykh</a></p>
+  <p class="wink">No neighbours were harmed. Their envy is still being measured.</p>
+</footer>
+
+<script src="curtain.js"></script>
+</body>
+</html>
